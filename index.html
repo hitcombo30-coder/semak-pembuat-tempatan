@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semak Pembuat Tempatan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Semak Pembuat Tempatan</h1>
+          <p class="subtitle">Carian pantas item &amp; pengilang tempatan (Ada / Tiada dalam senarai)</p>
+        </div>
+        <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
+      </div>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Taip nama produk, bahan aktif, peralatan, atau nama pengilang..."
+          autocomplete="off"
+        />
+        <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
+      </div>
+
+      <div class="filters" id="filterGroup">
+        <button class="chip active" data-cat="ALL" type="button">Semua</button>
+        <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
+        <button class="chip" data-cat="Peranti / Produk MDA" type="button">Peranti / Produk MDA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="statusBanner" class="status-banner status-idle">
+      <div class="status-title" id="statusTitle">Sedia untuk carian</div>
+      <div class="status-desc" id="statusDesc">Memuatkan senarai produk...</div>
+    </section>
+
+    <section id="resultsList" class="results-list"></section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Butiran Rekod</h2>
+        <button id="closeModalBtn" class="btn btn-ghost" type="button">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="copyModalBtn" class="btn btn-primary" type="button">Salin Info</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
