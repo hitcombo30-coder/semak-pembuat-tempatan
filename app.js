@@ -1,12 +1,9 @@
 const QUEST3_URL = "https://quest3plus.bpfk.gov.my/pmo2/index.php";
-const LOCAL_OVERRIDE_KEY = "semak_open_bluebook_overrides_v1";
 
 const state = {
   baseData: [],
-  openBluebookSeed: [],
   liveContractData: [],
   data: [],
-  overrides: {},
   query: "",
   cat: "ALL",
   origin: "ALL",
@@ -28,59 +25,15 @@ const els = {
   syncLiveBtn: document.getElementById("syncLiveBtn"),
   liveSheetUrlInput: document.getElementById("liveSheetUrlInput"),
   liveSyncBadge: document.getElementById("liveSyncBadge"),
-  uploadDataBtn: document.getElementById("uploadDataBtn"),
-  dataFileInput: document.getElementById("dataFileInput"),
   modalBackdrop: document.getElementById("modalBackdrop"),
   modalTitle: document.getElementById("modalTitle"),
   modalBody: document.getElementById("modalBody"),
-  fukkmInput: document.getElementById("fukkmInput"),
-  indicationInput: document.getElementById("indicationInput"),
-  saveFukkmBtn: document.getElementById("saveFukkmBtn"),
-  exportJsonBtn: document.getElementById("exportJsonBtn"),
   closeModalBtn: document.getElementById("closeModalBtn"),
   copyModalBtn: document.getElementById("copyModalBtn")
 };
 
-function loadOverrides() {
-  try {
-    const raw = localStorage.getItem(LOCAL_OVERRIDE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveOverrides() {
-  try {
-    localStorage.setItem(LOCAL_OVERRIDE_KEY, JSON.stringify(state.overrides));
-  } catch {}
-}
-
-function findSeedMatch(item) {
-  const hay = `${item.title} ${item.subtitle || ""} ${item.fukkmStatus || ""}`.toLowerCase();
-  for (const s of state.openBluebookSeed) {
-    const key = (s.matchKey || "").toLowerCase().trim();
-    if (key && hay.includes(key)) {
-      return s;
-    }
-  }
-  return null;
-}
-
-function enrichItem(item) {
-  const ov = state.overrides[item.id] || {};
-  const seed = findSeedMatch(item);
-  return {
-    ...item,
-    fukkmStatus: ov.fukkmStatus || item.fukkmStatus || (seed ? seed.fukkmStatus : "") || "",
-    indication: ov.indication || item.indication || (seed ? seed.indication : "") || ""
-  };
-}
-
 function rebuildCombinedData() {
-  const mergedBase = state.baseData.map(enrichItem);
-  const mergedLive = state.liveContractData.map(enrichItem);
-  state.data = [...mergedBase, ...mergedLive];
+  state.data = [...state.baseData, ...state.liveContractData];
 }
 
 function parseCsvLine(line) {
@@ -152,8 +105,7 @@ function mapContractRows(rows) {
       contractNo,
       contractEnd,
       risk,
-      fukkmStatus: fukkmGroup,
-      indication: ""
+      fukkmStatus: fukkmGroup
     };
   }).filter(Boolean);
 }
@@ -188,26 +140,17 @@ async function syncLiveSheet() {
     els.liveSyncBadge.className = "sync-pill live-ok";
     render();
   } catch (err) {
-    els.liveSyncBadge.textContent = "Data Asas + Seed Sedia";
+    els.liveSyncBadge.textContent = "Data Asas Dimuatkan";
     els.liveSyncBadge.className = "sync-pill live-err";
     render();
   }
 }
 
 async function init() {
-  state.overrides = loadOverrides();
   try {
     const prodRes = await fetch("./data/products.json");
     if (!prodRes.ok) throw new Error("Gagal memuatkan data");
     state.baseData = await prodRes.json();
-
-    try {
-      const bbRes = await fetch("./data/open_bluebook.json");
-      if (bbRes && bbRes.ok) {
-        state.openBluebookSeed = await bbRes.json();
-      }
-    } catch {}
-
     rebuildCombinedData();
     render();
     syncLiveSheet();
@@ -228,19 +171,18 @@ function originLabel(origin) {
 function formatSummaryText(item) {
   return [
     `Item: ${item.title}`,
-    item.subtitle ? `Info Tambahan: ${item.subtitle}` : null,
+    item.subtitle ? `Kekuatan / Bentuk / Jenama: ${item.subtitle}` : null,
     `Status Pembuat: ${originLabel(item.origin)}`,
-    `Status FUKKM / Formulari: ${item.fukkmStatus || "Belum diisi"}`,
-    `Indikasi (Open Bluebook): ${item.indication || "Belum diisi"}`,
+    item.fukkmStatus ? `Kumpulan FUKKM / ATC: ${item.fukkmStatus}` : null,
     item.contractNo ? `No. Kontrak: ${item.contractNo}` : null,
-    item.holder ? `Pembekal: ${item.holder}` : null,
+    item.holder ? `Pembekal / Pemegang: ${item.holder}` : null,
     item.contractEnd ? `Kontrak Tamat: ${item.contractEnd}` : null,
     item.risk ? `Risiko Bekalan: ${item.risk}` : null,
     `Kategori: ${item.cat}`,
     `Pembuat / Syarikat: ${item.manufacturer || "-"}`,
     `No. Pendaftaran / Rujukan: ${item.regNo || "-"}`,
     `Telefon: ${item.phone || "-"}`,
-    `Alamat: ${item.address || "-"}`,
+    `Alamat / Negara: ${item.address || "-"}`,
     `Rujukan Quest3+ NPRA: ${QUEST3_URL}`
   ].filter(Boolean).join("\n");
 }
@@ -250,14 +192,13 @@ function openModal(item) {
   els.modalTitle.textContent = item.title;
   const rows = [
     ["Status Pembuat", originLabel(item.origin)],
-    ["Status FUKKM / Formulari", item.fukkmStatus || "Belum diisi"],
-    ["Indikasi (Open Bluebook)", item.indication || "Belum diisi"],
+    ["Kumpulan FUKKM / ATC", item.fukkmStatus],
     ["No. Kontrak", item.contractNo],
-    ["Pembekal", item.holder],
+    ["Pembekal / Pemegang", item.holder],
     ["Kontrak Tamat", item.contractEnd],
     ["Risiko Jurang Bekalan", item.risk],
     ["Kategori", item.cat],
-    ["Info Tambahan", item.subtitle],
+    ["Kekuatan / Bentuk / Jenama", item.subtitle],
     ["Pembuat / Pengilang", item.manufacturer],
     ["No. Pendaftaran / Rujukan", item.regNo],
     ["No. Dihubungi", item.phone],
@@ -271,84 +212,12 @@ function openModal(item) {
     </div>
   `).join("");
 
-  els.fukkmInput.value = item.fukkmStatus || "";
-  els.indicationInput.value = item.indication || "";
   els.modalBackdrop.classList.remove("hidden");
 }
 
 function closeModal() {
   els.modalBackdrop.classList.add("hidden");
   state.selectedItem = null;
-}
-
-function applyExternalBluebookRows(rows) {
-  let matchedCount = 0;
-  for (const r of rows) {
-    const keyName = (r.item || r.title || r.drug || r.name || r.matchkey || "").toLowerCase().trim();
-    const regKey = (r.regno || r.mal || "").toLowerCase().trim();
-    const fukkmVal = (r.fukkm || r.fukkmstatus || r.formulary || "").trim();
-    const indVal = (r.indication || r.indikasi || "").trim();
-    if (!fukkmVal && !indVal) continue;
-
-    for (const item of state.data) {
-      const titleMatch = keyName && item.title.toLowerCase().includes(keyName);
-      const subMatch = keyName && item.subtitle && item.subtitle.toLowerCase().includes(keyName);
-      const regMatch = regKey && item.regNo && item.regNo.toLowerCase().includes(regKey);
-      if (titleMatch || subMatch || regMatch) {
-        state.overrides[item.id] = {
-          fukkmStatus: fukkmVal || item.fukkmStatus,
-          indication: indVal || item.indication
-        };
-        matchedCount++;
-      }
-    }
-  }
-  saveOverrides();
-  rebuildCombinedData();
-  render();
-  alert(`Selesai mengimport & memadankan ${matchedCount} rekod Open Bluebook / FUKKM.`);
-}
-
-function handleFileUpload(file) {
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const text = String(e.target.result || "");
-    if (file.name.toLowerCase().endsWith(".json")) {
-      try {
-        const parsed = JSON.parse(text);
-        if (Array.isArray(parsed)) applyExternalBluebookRows(parsed);
-      } catch {
-        alert("Fail JSON tidak sah.");
-      }
-      return;
-    }
-    const lines = text.split(/\r?\n/).filter((l) => l.trim());
-    if (lines.length < 2) return;
-    const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
-    const parsedRows = lines.slice(1).map((line) => {
-      const vals = parseCsvLine(line);
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
-      return obj;
-    });
-    applyExternalBluebookRows(parsedRows);
-  };
-  reader.readAsText(file);
-}
-
-function exportOpenBluebookJson() {
-  const exported = Object.entries(state.overrides).map(([id, val]) => ({
-    id,
-    fukkmStatus: val.fukkmStatus || "",
-    indication: val.indication || ""
-  }));
-  const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "open-bluebook-contributions.json";
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 function render() {
@@ -364,7 +233,7 @@ function render() {
   if (!q) {
     els.statusBanner.className = "status-banner status-idle";
     els.statusTitle.textContent = `${filteredPool.length.toLocaleString()} rekod tersedia`;
-    els.statusDesc.textContent = "Taip kata kunci untuk menyemak Pembuat Tempatan / Luar Negara, 3.Kontrak Ubat Aktif, dan Open Bluebook.";
+    els.statusDesc.textContent = "Taip kata kunci untuk menyemak Pembuat Tempatan / Luar Negara dan rekod 3.Kontrak Ubat Aktif.";
     els.quest3Helper.classList.remove("hidden");
     els.resultsList.innerHTML = "";
     return;
@@ -382,8 +251,7 @@ function render() {
       item.contractNo,
       item.cat,
       item.origin,
-      item.fukkmStatus,
-      item.indication
+      item.fukkmStatus
     ].join(" ").toLowerCase();
     return terms.every((t) => haystack.includes(t));
   });
@@ -406,10 +274,6 @@ function render() {
   els.resultsList.innerHTML = limited.map((item, idx) => {
     const isForeign = item.origin === "LUAR NEGARA";
     const originBadgeClass = isForeign ? "badge badge-foreign" : "badge badge-local";
-    const fukkmBadgeText = item.fukkmStatus ? `FUKKM: ${item.fukkmStatus}` : "FUKKM: Belum diisi";
-    const indicationText = item.indication
-      ? `Indikasi (Open Bluebook): ${item.indication}`
-      : "Indikasi (Open Bluebook): Belum diisi — klik 'Lihat Butiran & Bluebook' untuk isi/kemas kini.";
 
     const contractSummary = (item.contractNo || item.holder || item.contractEnd || item.risk)
       ? `<div class="card-contract">
@@ -425,7 +289,7 @@ function render() {
         <div class="card-top">
           <div class="badges-left">
             <span class="${originBadgeClass}">${originLabel(item.origin)}</span>
-            <span class="badge badge-fukkm">${fukkmBadgeText}</span>
+            ${item.fukkmStatus ? `<span class="badge badge-fukkm">${item.fukkmStatus}</span>` : ""}
             <span class="badge">${item.cat}</span>
           </div>
           <span style="font-size:0.8rem;color:#64748b;">${item.regNo || "-"}</span>
@@ -434,9 +298,8 @@ function render() {
         ${item.subtitle ? `<div class="card-sub">${item.subtitle}</div>` : ""}
         <div class="card-mfr"><strong>Pembuat:</strong> ${item.manufacturer || "-"}</div>
         ${contractSummary}
-        <div class="card-indication">${indicationText}</div>
         <div class="card-actions">
-          <button class="btn btn-primary" data-detail-idx="${idx}" type="button">Lihat Butiran &amp; Bluebook</button>
+          <button class="btn btn-primary" data-detail-idx="${idx}" type="button">Lihat Butiran</button>
           <button class="btn btn-secondary" data-copy-idx="${idx}" type="button">Salin Info</button>
           <a
             class="btn btn-ghost link-btn"
@@ -465,31 +328,6 @@ function render() {
 }
 
 els.syncLiveBtn.addEventListener("click", syncLiveSheet);
-
-els.saveFukkmBtn.addEventListener("click", () => {
-  if (!state.selectedItem) return;
-  const fukkmVal = els.fukkmInput.value.trim();
-  const indVal = els.indicationInput.value.trim();
-  state.overrides[state.selectedItem.id] = {
-    fukkmStatus: fukkmVal,
-    indication: indVal
-  };
-  saveOverrides();
-  rebuildCombinedData();
-  const updated = state.data.find((d) => d.id === state.selectedItem.id);
-  render();
-  if (updated) openModal(updated);
-  els.saveFukkmBtn.textContent = "Tersimpan ✓";
-  setTimeout(() => { els.saveFukkmBtn.textContent = "Simpan ke Browser"; }, 1200);
-});
-
-els.exportJsonBtn.addEventListener("click", exportOpenBluebookJson);
-els.uploadDataBtn.addEventListener("click", () => els.dataFileInput.click());
-els.dataFileInput.addEventListener("change", (e) => {
-  const file = e.target.files?.[0];
-  if (file) handleFileUpload(file);
-  e.target.value = "";
-});
 
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
@@ -537,9 +375,9 @@ els.langBtn.addEventListener("click", () => {
   state.lang = state.lang === "ms" ? "en" : "ms";
   els.langBtn.textContent = state.lang === "ms" ? "EN" : "MS";
   if (state.lang === "en") {
-    els.searchInput.placeholder = "Type product name, active ingredient, FUKKM/indication, MAL no., supplier, or manufacturer...";
+    els.searchInput.placeholder = "Type product name, dosage/strength, MAL no., supplier, or manufacturer...";
   } else {
-    els.searchInput.placeholder = "Taip nama produk, bahan aktif, FUKKM/indikasi, no. MAL, pembekal, atau pengilang...";
+    els.searchInput.placeholder = "Taip nama produk, kekuatan/dos, no. MAL, pembekal, atau pengilang...";
   }
   render();
 });

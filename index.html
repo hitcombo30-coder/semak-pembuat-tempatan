@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semak Pembuat Tempatan • Open Bluebook &amp; Live Sheet</title>
+  <title>Semak Pembuat Tempatan &amp; Kontrak Aktif</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,12 +12,10 @@
       <div class="header-top">
         <div>
           <h1>Semak Pembuat Tempatan</h1>
-          <p class="subtitle">Data Excel Tempatan/MDA + 3.Kontrak Ubat Aktif (Live Sheet) + Open Bluebook</p>
+          <p class="subtitle">Carian pantas status pembuat (Tempatan / Luar Negara) &amp; data 3.Kontrak Ubat Aktif</p>
         </div>
         <div class="header-actions">
           <button id="syncLiveBtn" class="btn btn-primary" type="button">↻ Sync Live Sheet</button>
-          <button id="uploadDataBtn" class="btn btn-secondary" type="button">+ Import Bluebook / CSV</button>
-          <input id="dataFileInput" type="file" accept=".csv,.json" class="hidden" />
           <a
             class="btn btn-ghost link-btn"
             href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
@@ -35,14 +33,14 @@
           value="https://docs.google.com/spreadsheets/d/1YtAA_9agBmlRvVsaKJCHY3rZwRTIZWOfwyR4-ZfiIxM/export?format=csv&gid=659138877"
           placeholder="URL eksport CSV Google Sheets 3.Kontrak Ubat Aktif..."
         />
-        <span id="liveSyncBadge" class="sync-pill">Data Asas + Seed Dimuatkan</span>
+        <span id="liveSyncBadge" class="sync-pill">Data Asas Dimuatkan</span>
       </div>
 
       <div class="search-box">
         <input
           id="searchInput"
           type="text"
-          placeholder="Taip nama produk, bahan aktif, FUKKM/indikasi, no. MAL, pembekal, atau pengilang..."
+          placeholder="Taip nama produk, kekuatan/dos, no. MAL, pembekal, atau pengilang..."
           autocomplete="off"
         />
         <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
@@ -68,9 +66,6 @@
     <section id="statusBanner" class="status-banner status-idle">
       <div class="status-title" id="statusTitle">Sedia untuk carian</div>
       <div class="status-desc" id="statusDesc">Memuatkan senarai produk...</div>
-      <div class="open-bb-note">
-        <strong>Open Bluebook &amp; Data Kontrak:</strong> Set data asas daripada fail Excel &amp; <em>3.Kontrak Ubat Aktif</em> serta fail terbuka <code>data/open_bluebook.json</code> sudah dimuatkan siap-siap. Anda boleh menyumbang/mengedit indikasi pada mana-mana item dan mengeksportnya sebagai fail terbuka untuk dikongsi.
-      </div>
       <div id="quest3Helper" class="quest3-helper hidden">
         <span>Semak terus di portal rasmi NPRA:</span>
         <a
@@ -91,19 +86,6 @@
         <button id="closeModalBtn" class="btn btn-ghost" type="button">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
-
-      <div class="edit-fukkm-box">
-        <div class="edit-fukkm-title">Kemas Kini Open Bluebook / FUKKM &amp; Indikasi</div>
-        <label class="field-label" for="fukkmInput">Status FUKKM / Formulari</label>
-        <input id="fukkmInput" class="field-input" type="text" placeholder="Contoh: Antineoplastic Agents / FUKKM" />
-        <label class="field-label" for="indicationInput">Indikasi (Open Bluebook / Rujukan)</label>
-        <textarea id="indicationInput" class="field-textarea" rows="3" placeholder="Masukkan indikasi klinikal / nota rujukan terbuka..."></textarea>
-        <div class="edit-actions">
-          <button id="saveFukkmBtn" class="btn btn-primary" type="button">Simpan ke Browser</button>
-          <button id="exportJsonBtn" class="btn btn-secondary" type="button">Eksport JSON Open Bluebook</button>
-        </div>
-      </div>
-
       <div class="modal-footer">
         <a
           class="btn btn-secondary link-btn"
@@ -111,7 +93,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >Semak Quest3+ ↗</a>
-        <button id="copyModalBtn" class="btn btn-secondary" type="button">Salin Info</button>
+        <button id="copyModalBtn" class="btn btn-primary" type="button">Salin Info</button>
       </div>
     </div>
   </div>
