@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semak Pembuat Tempatan &amp; Kontrak Aktif</title>
+  <title>Semakan Bersepadu Pembuat Tempatan • Kontrak • Bluebook • FUKKM &amp; NPRA</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,92 +11,50 @@
     <div class="container">
       <div class="header-top">
         <div>
-          <h1>Semak Pembuat Tempatan</h1>
-          <p class="subtitle">Carian pantas status pembuat (Tempatan / Luar Negara) &amp; data 3.Kontrak Ubat Aktif</p>
+          <h1>Semakan Pembuat Tempatan Bersepadu</h1>
+          <p class="subtitle">Pembuat Tempatan (Excel) + Kontrak + Open Bluebook + FUKKM &amp; NPRA</p>
         </div>
         <div class="header-actions">
-          <button id="syncLiveBtn" class="btn btn-primary" type="button">↻ Sync Live Sheet</button>
-          <a
-            class="btn btn-ghost link-btn"
-            href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Quest3+ NPRA ↗</a>
+          <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Kontrak (CSV/XLSX/Teks)</button>
+          <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
           <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
         </div>
       </div>
 
-      <div class="live-bar">
-        <input
-          id="liveSheetUrlInput"
-          type="url"
-          value="https://docs.google.com/spreadsheets/d/1YtAA_9agBmlRvVsaKJCHY3rZwRTIZWOfwyR4-ZfiIxM/export?format=csv&gid=659138877"
-          placeholder="URL eksport CSV Google Sheets 3.Kontrak Ubat Aktif..."
-        />
-        <span id="liveSyncBadge" class="sync-pill">Data Asas Dimuatkan</span>
+      <div class="info-strip">
+        <span id="contractPill" class="pill ok">Kontrak: Snapshot Sedia (Boleh import CSV/JSON)</span>
+        <span id="bbPill" class="pill ok">Open Bluebook: Sedia</span>
       </div>
 
       <div class="search-box">
         <input
           id="searchInput"
           type="text"
-          placeholder="Taip nama produk, kekuatan/dos, no. MAL, pembekal, atau pengilang..."
+          placeholder="Taip nama produk, bahan aktif, no. MAL, pembekal, atau pengilang..."
           autocomplete="off"
         />
         <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
       </div>
 
-      <div class="filters-row">
-        <div class="filters" id="catFilterGroup">
-          <button class="chip active" data-cat="ALL" type="button">Semua</button>
-          <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
-          <button class="chip" data-cat="Peranti / Produk MDA" type="button">Peranti / Produk MDA</button>
-          <button class="chip" data-cat="Kontrak Aktif (Sheet)" type="button">Kontrak Aktif</button>
-        </div>
-        <div class="filters" id="originFilterGroup">
-          <button class="chip chip-sm active" data-origin="ALL" type="button">Semua Asal</button>
-          <button class="chip chip-sm" data-origin="TEMPATAN" type="button">Tempatan</button>
-          <button class="chip chip-sm" data-origin="LUAR NEGARA" type="button">Luar Negara</button>
-        </div>
+      <div class="filters" id="catFilterGroup">
+        <button class="chip active" data-cat="ALL" type="button">Semua Kategori</button>
+        <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
+        <button class="chip" data-cat="Peralatan Perubatan" type="button">Peralatan Perubatan</button>
+        <button class="chip" data-cat="Peralatan Pergigian" type="button">Peralatan Pergigian</button>
+        <button class="chip" data-cat="Reagen" type="button">Reagen</button>
+        <button class="chip" data-cat="Konsumabel" type="button">Konsumabel</button>
       </div>
     </div>
   </header>
 
   <main class="container main">
-    <section id="statusBanner" class="status-banner status-idle">
+    <section id="statusBanner" class="status-banner">
       <div class="status-title" id="statusTitle">Sedia untuk carian</div>
-      <div class="status-desc" id="statusDesc">Memuatkan senarai produk...</div>
-      <div id="quest3Helper" class="quest3-helper hidden">
-        <span>Semak terus di portal rasmi NPRA:</span>
-        <a
-          href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Buka Quest3+ PMO2 ↗</a>
-      </div>
+      <div class="status-desc" id="statusDesc">Memuatkan data pembuat tempatan...</div>
     </section>
 
     <section id="resultsList" class="results-list"></section>
   </main>
-
-  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h2 id="modalTitle">Butiran Rekod</h2>
-        <button id="closeModalBtn" class="btn btn-ghost" type="button">✕</button>
-      </div>
-      <div id="modalBody" class="modal-body"></div>
-      <div class="modal-footer">
-        <a
-          class="btn btn-secondary link-btn"
-          href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Semak Quest3+ ↗</a>
-        <button id="copyModalBtn" class="btn btn-primary" type="button">Salin Info</button>
-      </div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>

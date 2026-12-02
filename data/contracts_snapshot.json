@@ -1,0 +1,101 @@
+[
+  {
+    "item": "Abacavir Sulphate 600mg + Lamivudine 300mg Tablet/Kapsul",
+    "brand": "ABALAM (Abacavir Sulfate and Lamivudine Tablet 600mg/300mg)",
+    "mal": "MAL23116133AZ",
+    "contractNo": "KKM-178/2025/F(U)",
+    "contractEnd": "1-Sep-2028",
+    "status": "AKTIF",
+    "supplier": "M. S. Ally Pharma Sdn Bhd",
+    "fukkmGroup": "Antiinfectives for Systemic Use > Antivirals for Systemic Use",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Abiraterone Acetate 250mg Tablet/Kapsul",
+    "brand": "Xbira 250mg (Abiraterone Acetate Tablets USP250mg)",
+    "mal": "MAL20076027AZT",
+    "contractNo": "KKM-320/2025/F(U)",
+    "contractEnd": "23-Oct-2028",
+    "status": "AKTIF",
+    "supplier": "M. S. Ally Pharma Sdn Bhd",
+    "fukkmGroup": "Antineoplastic and Immunomodulating Agents > Endocrine Therapy",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Acetylcysteine 200mg/ml Injection",
+    "brand": "INFUSOL NAC",
+    "mal": "MAL22026018AZ",
+    "contractNo": "KKM-323/2025/F(U)",
+    "contractEnd": "26-Oct-2028",
+    "status": "AKTIF",
+    "supplier": "Ain Medicare Sdn Bhd",
+    "fukkmGroup": "Various > All Other Therapeutic Products",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Acetylsalicylate Acid 100mg & Glycine 45mg Tablet/Kapsul",
+    "brand": "Viquprin",
+    "mal": "MAL20116021XCZ",
+    "contractNo": "KKM-340/2024/F(U)",
+    "contractEnd": "19-Jan-28",
+    "status": "AKTIF",
+    "supplier": "Hanan Medicare Sdn. Bhd.",
+    "fukkmGroup": "Blood and Blood Forming Organs > Antithrombotic Agents",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Acitretin 10mg Capsule",
+    "brand": "Neotigason capsules 10mg",
+    "mal": "MAL21026034ACZ",
+    "contractNo": "KKM-349/2026/F(U)",
+    "contractEnd": "25-Oct-2029",
+    "status": "AKTIF",
+    "supplier": "M. S. Ally Pharma Sdn Bhd",
+    "fukkmGroup": "Dermatologicals > Antipsoriatics",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Acitretin 25mg Capsule",
+    "brand": "Neotigason capsules 25mg",
+    "mal": "MAL21026035ACZ",
+    "contractNo": "KKM-349/2026/F(U)",
+    "contractEnd": "25-Oct-2029",
+    "status": "AKTIF",
+    "supplier": "M. S. Ally Pharma Sdn Bhd",
+    "fukkmGroup": "Dermatologicals > Antipsoriatics",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Adalimumab 40mg Injection",
+    "brand": "Amgevita 40mg/0.8ml Solution For Injection In Prefilled Auto Injector",
+    "mal": "MAL19056105AZ",
+    "contractNo": "KKM-213/2024/F(U)",
+    "contractEnd": "6-Oct-27",
+    "status": "AKTIF",
+    "supplier": "M. S. Ally Pharma Sdn Bhd",
+    "fukkmGroup": "Antineoplastic and Immunomodulating Agents > Immunosuppresants",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Afatinib Dimaleate 30mg Film-Coated Tablet",
+    "brand": "Giotrif 30mg Film-Coated Tablets",
+    "mal": "MAL14075070AZ",
+    "contractNo": "KKM-163/2026/F(U)",
+    "contractEnd": "28-Jun-2029",
+    "status": "AKTIF",
+    "supplier": "Quality Reputation Sdn Bhd",
+    "fukkmGroup": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
+    "risk": "RENDAH — >180 HARI"
+  },
+  {
+    "item": "Afatinib Dimaleate 40mg Film-Coated Tablet",
+    "brand": "Giotrif 40mg Film-Coated Tablets",
+    "mal": "MAL14075069AZ",
+    "contractNo": "KKM-163/2026/F(U)",
+    "contractEnd": "28-Jun-2029",
+    "status": "AKTIF",
+    "supplier": "Quality Reputation Sdn Bhd",
+    "fukkmGroup": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
+    "risk": "RENDAH — >180 HARI"
+  }
+]

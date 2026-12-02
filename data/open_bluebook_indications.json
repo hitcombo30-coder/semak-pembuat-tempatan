@@ -1,0 +1,926 @@
+[
+  {
+    "drugKey": "apixaban",
+    "indication": "Agen antitrombotik / antiplatelet / antikoagulan untuk pencegahan kejadian tromboembolik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ascorbic",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "atenolol",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "atorvastatin",
+    "indication": "Agen pengubah lipid (antilipemik) untuk pengurusan paras kolesterol/trigliserida darah (sahkan di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "abiraterone",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "acarbose",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "acetylcysteine",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "acetylsalicylic",
+    "indication": "Agen antitrombotik / antiplatelet / antikoagulan untuk pencegahan kejadian tromboembolik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "acriflavine",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "acyclovir",
+    "indication": "Agen antivirus untuk rawatan/pengurusan jangkitan virus mengikut sediaan dan garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "alfacalcidol",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "alprazolam",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "amiloride",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "amlodipine",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "amoxicillin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "apd",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "azithromycin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "bisoprolol",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "baclofen",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "beclomethasone",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "benzalkonium",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "betamethasone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "bisacodyl",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "bromhexine",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "budesonide",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "bumetanide",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "celecoxib",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "chlorhexidine",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "calcipotriol",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "calcitriol",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "calcium",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "capd",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "capecitabine",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "captopril",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "carbamazepine",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "carminative",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "carvedilol",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cefepime",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cefotaxime",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ceftazidime",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ceftriaxone",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cefuroxime",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cephalexin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cetirizine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cetrimide",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "chlorpheniramine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "chlorpromazine",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cholecalciferol",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ciprofloxacin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clarithromycin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clindamycin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clobetasol",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clobetasone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clonazepam",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clopidogrel",
+    "indication": "Agen antitrombotik / antiplatelet / antikoagulan untuk pencegahan kejadian tromboembolik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clotrimazole",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cloxacillin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "clozapine",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "cyanocobalamin",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "dapagliflozin",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "doxycycline",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "dabigatran",
+    "indication": "Agen antitrombotik / antiplatelet / antikoagulan untuk pencegahan kejadian tromboembolik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "desloratadine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "dexamethasone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "diazepam",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "diclofenac",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "diphenhydramine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "domperidone",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "duloxetine",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "escitalopram",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "etoricoxib",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "empagliflozin",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "enalapril",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "entecavir",
+    "indication": "Agen antivirus untuk rawatan/pengurusan jangkitan virus mengikut sediaan dan garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "erythromycin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "esomeprazole",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ezetimibe",
+    "indication": "Agen pengubah lipid (antilipemik) untuk pengurusan paras kolesterol/trigliserida darah (sahkan di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "famotidine",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ferrous",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "fluconazole",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "fluoxetine",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "fluticasone",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "folic",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "frusemide",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "fusidic",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "gabapentin",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "gefitinib",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "gemfibrozil",
+    "indication": "Agen pengubah lipid (antilipemik) untuk pengurusan paras kolesterol/trigliserida darah (sahkan di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "gentamicin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "glibenclamide",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "gliclazide",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "hydrochlorothiazide",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "haloperidol",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "heparin",
+    "indication": "Agen antitrombotik / antiplatelet / antikoagulan untuk pencegahan kejadian tromboembolik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "hydrocortisone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "hydrogen",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "hyoscine",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ibuprofen",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "imatinib",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "insulin",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ipratropium",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "isosorbide",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "itraconazole",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ketoconazole",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ketoprofen",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "ketotifen",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "levocetirizine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lactulose",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lamivudine",
+    "indication": "Agen antivirus untuk rawatan/pengurusan jangkitan virus mengikut sediaan dan garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "leflunomide",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lenalidomide",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "letrozole",
+    "indication": "Terapi onkologi / antineoplastik / imunomodulator — rujuk indikasi khusus dan kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "leucovorin",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "levetiracetam",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "levofloxacin",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lidocaine",
+    "indication": "Antijangkitan / antiseptik / antifungus topikal atau sistemik mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "linezolid",
+    "indication": "Antibiotik / antiinfektif untuk rawatan jangkitan bakteria yang sensitif mengikut indikasi klinikal & garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lithium",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "loperamide",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "loratadine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "lorazepam",
+    "indication": "Agen sistem saraf pusat / psikiatri / antiepileptik / anksiolitik / antipsikotik mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "losartan",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "mefenamic",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "metformin",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "magnesium",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "mebeverine",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "mecobalamin",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "meloxicam",
+    "indication": "Ubat anti-radang bukan steroid (NSAID) / analgesik untuk melegakan kesakitan dan keradangan (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "methylprednisolone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "metoclopramide",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "metoprolol",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "miconazole",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "mupirocin",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "omeprazole",
+    "indication": "Agen gastrointestinal / antasid / antispasmodik / antiemetik / laksatif mengikut sediaan dan indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "orphenadrine",
+    "indication": "Analgesik dan antipiretik untuk melegakan demam dan kesakitan ringan hingga sederhana (sahkan indikasi sediaan khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "paracetamol",
+    "indication": "Analgesik dan antipiretik untuk melegakan demam dan kesakitan ringan hingga sederhana (sahkan indikasi sediaan khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "polymyxin",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "prednisolone",
+    "indication": "Kortikosteroid topikal/sistemik untuk keadaan keradangan atau dermatologi yang responsif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "promethazine",
+    "indication": "Antihistamin / anti-alergi untuk melegakan simptom alahan dan rinitis (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "rosuvastatin",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "simvastatin",
+    "indication": "Agen pengubah lipid (antilipemik) untuk pengurusan paras kolesterol/trigliserida darah (sahkan di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "sacubitril",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "salbutamol",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "salmeterol",
+    "indication": "Agen respiratori / bronkodilator / kortikosteroid sedutan atau mukolitik mengikut sediaan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "sitagliptin",
+    "indication": "Agen hipoglisemik / kawalan glukosa darah untuk pengurusan diabetes melitus (sahkan indikasi khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "sodium",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "soft",
+    "indication": "Suplemen vitamin, mineral, atau elektrolit mengikut kekurangan/keperluan klinikal sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "tramadol",
+    "indication": "Analgesik dan antipiretik untuk melegakan demam dan kesakitan ringan hingga sederhana (sahkan indikasi sediaan khusus di FUKKM/NPRA).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "valsartan",
+    "indication": "Ubat kardiovaskular / antihipertensi / diuretik / antiangina mengikut sediaan dan indikasi klinikal FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (Padanan Bahan Aktif Tempatan)"
+  },
+  {
+    "drugKey": "abacavir",
+    "indication": "Rujukan indikasi berkaitan (Abacavir Sulphate 600mg + Lamivudine 300mg Tablet/Kapsul). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
+    "fukkmStatus": "Antiinfectives for Systemic Use > Antivirals for Systemic Use",
+    "source": "Open Reference + Data Kontrak"
+  },
+  {
+    "drugKey": "acetylsalicylate",
+    "indication": "Rujukan indikasi berkaitan (Acetylsalicylate Acid 100mg & Glycine 45mg Tablet/Kapsul). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
+    "fukkmStatus": "Blood and Blood Forming Organs > Antithrombotic Agents",
+    "source": "Open Reference + Data Kontrak"
+  },
+  {
+    "drugKey": "acitretin",
+    "indication": "Rujukan indikasi berkaitan (Acitretin 10mg Capsule). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
+    "fukkmStatus": "Dermatologicals > Antipsoriatics",
+    "source": "Open Reference + Data Kontrak"
+  },
+  {
+    "drugKey": "adalimumab",
+    "indication": "Rujukan indikasi berkaitan (Adalimumab 40mg Injection). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
+    "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Immunosuppresants",
+    "source": "Open Reference + Data Kontrak"
+  },
+  {
+    "drugKey": "afatinib",
+    "indication": "Rujukan indikasi berkaitan (Afatinib Dimaleate 30mg Film-Coated Tablet). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
+    "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
+    "source": "Open Reference + Data Kontrak"
+  }
+]
