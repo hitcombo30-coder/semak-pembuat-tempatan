@@ -3040,5 +3040,11 @@
     "indication": "Rujukan produk APPL 2026: Kirchner Wires 0.9mm, Trocar Tip Single (Length Range: 150mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
     "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
     "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "adenosine",
+    "indication": "Antiartmia intravena (contohnya penukaran pantas takikardia supraventrikular / PSVT paroksismal ke ritma sinus) atau agen farmakologi stres diagnostik kardiologi mengikut indikasi klinikal. Tiada dalam senarai pembuat tempatan/kontrak APPL semasa — sahkan melalui FUKKM / NPRA.",
+    "fukkmStatus": "Semak di Portal FUKKM / NPRA",
+    "source": "Open Clinical Reference (Rujukan Am — Tiada dalam Excel Pembuat Tempatan / APPL 2026)"
   }
 ]

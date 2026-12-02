@@ -112,6 +112,7 @@ function handleContractImport(file) {
         const arr = JSON.parse(text);
         if (Array.isArray(arr)) {
           indexContracts(arr);
+          prepareSearchIndex();
           render();
         }
       } catch {
@@ -141,6 +142,7 @@ function handleContractImport(file) {
       };
     });
     indexContracts(rows);
+    prepareSearchIndex();
     render();
   };
   reader.readAsText(file);
@@ -175,16 +177,24 @@ function findBluebookByText(textStr) {
   return null;
 }
 
-function productMatchesContract(p, c) {
-  const pMal = normKey(p.malNo || p.regNo);
-  const cMal = normKey(c.mal);
-  if (pMal && cMal && (pMal === cMal || pMal.slice(0, 12) === cMal.slice(0, 12))) {
-    return true;
+function prepareSearchIndex() {
+  for (const p of state.products) {
+    p._malNorm = normKey(p.malNo || p.regNo);
+    p._nameHay = `${p.title || ""} ${p.subtitle || ""}`.toLowerCase();
+    p._search = [p.title, p.subtitle, p.manufacturer, p.address, p.holder, p.regNo, p.cat].join(" ").toLowerCase();
   }
-  const firstWord = (re.split ? "" : "");
-  const cWord = (c.item || "").toLowerCase().split(/[\s/+]+/)[0] || "";
-  const pHay = `${p.title || ""} ${p.subtitle || ""}`.toLowerCase();
-  return cWord.length >= 4 && pHay.includes(cWord);
+  for (const c of state.contractsList) {
+    const cMal = normKey(c.mal);
+    const cMal12 = cMal.slice(0, 12);
+    const cWord = (c.item || "").toLowerCase().split(/[\s/+]+/)[0] || "";
+    c._search = [c.item, c.brand, c.mal, c.kodProduk, c.contractNo, c.supplier, c.manufacturer, c.fukkmGroup, c.status, c.notes].join(" ").toLowerCase();
+    c._hasLocalMatch = state.products.some((p) => {
+      if (p._malNorm && cMal && (p._malNorm === cMal || (cMal12 && p._malNorm.slice(0, 12) === cMal12))) {
+        return true;
+      }
+      return cWord.length >= 4 && p._nameHay.includes(cWord);
+    });
+  }
 }
 
 async function init() {
@@ -203,6 +213,7 @@ async function init() {
     if (cRes && cRes.ok) {
       indexContracts(await cRes.json());
     }
+    prepareSearchIndex();
     render();
   } catch {
     els.statusTitle.textContent = "Ralat memuatkan data";
@@ -226,26 +237,35 @@ function render() {
   const terms = q.split(/\s+/).filter(Boolean);
 
   const prodMatches = pool.filter((p) => {
-    const hay = [p.title, p.subtitle, p.manufacturer, p.address, p.holder, p.regNo, p.cat].join(" ").toLowerCase();
+    const hay = p._search || "";
     return terms.every((t) => hay.includes(t));
   });
 
   // Also check contract records that match the search terms and have NO matching record in local manufacturer Excel
   const contractOnlyMatches = (state.cat === "ALL" || state.cat === "Farmaseutikal")
     ? state.contractsList.filter((c) => {
-        const hasLocalMatch = state.products.some((p) => productMatchesContract(p, c));
-        if (hasLocalMatch) return false;
-        const cHay = [c.item, c.brand, c.mal, c.kodProduk, c.contractNo, c.supplier, c.manufacturer, c.fukkmGroup, c.status, c.notes].join(" ").toLowerCase();
+        if (c._hasLocalMatch) return false;
+        const cHay = c._search || "";
         return terms.every((t) => cHay.includes(t));
       })
     : [];
 
   const totalCount = prodMatches.length + contractOnlyMatches.length;
 
+  // Check if query matches a known Open Bluebook entry even when not in local mfr or contract lists
+  const bbDirectMatches = totalCount === 0
+    ? state.bluebookList.filter((bb) => {
+        const k = String(bb.drugKey || "").toLowerCase().trim();
+        return k && (q.includes(k) || k.includes(q));
+      })
+    : [];
+
   els.statusTitle.textContent = `${totalCount.toLocaleString()} hasil ditemui untuk "${state.query.trim()}"`;
   els.statusDesc.textContent = totalCount > 0
     ? `Memaparkan ${prodMatches.length} rekod pembuat tempatan (Excel) dan ${contractOnlyMatches.length} rekod kontrak sahaja (tiada dalam Excel pembuat tempatan).`
-    : "Tiada padanan dalam senarai pembuat tempatan atau rekod kontrak bagi kata kunci ini.";
+    : (bbDirectMatches.length > 0
+        ? "Tiada dalam Excel pembuat tempatan atau kontrak semasa — memaparkan rujukan indikasi & pautan semakan FUKKM / NPRA."
+        : "Tiada padanan dalam senarai pembuat tempatan atau rekod kontrak bagi kata kunci ini.");
 
   const prodCardsHtml = prodMatches.slice(0, 50).map((item) => {
     const c = findContractForItem(item);
@@ -357,7 +377,36 @@ function render() {
     `;
   }).join("");
 
-  els.resultsList.innerHTML = prodCardsHtml + contractOnlyCardsHtml;
+  const bbRefCardsHtml = bbDirectMatches.slice(0, 10).map((bb) => `
+    <article class="card">
+      <div class="card-header">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-cat">RUJUKAN INDIKASI SAHAJA</span>
+          <span class="badge badge-cat">Luar Senarai Pembuat Tempatan / Kontrak</span>
+        </div>
+        <span style="font-size:0.8rem;color:#64748b;">${String(bb.drugKey || "").toUpperCase()}</span>
+      </div>
+      <h3 class="card-title">${String(bb.drugKey || "").toUpperCase()}</h3>
+      <div class="panel panel-mfr">
+        <strong>1. Pembuat Tempatan (Excel):</strong> Tiada rekod dalam senarai pembuat tempatan semasa.
+      </div>
+      <div class="panel panel-bb">
+        <strong>2. Indikasi (Open Bluebook):</strong> ${bb.indication || "-"}<br/>
+        <span style="font-size:0.78rem;opacity:0.85;">Sumber: ${bb.source || "Open Bluebook"}</span>
+      </div>
+      <div class="panel panel-contract">
+        <strong>3. Status Kontrak / APPL:</strong> Tiada rekod sepadan dalam snapshot kontrak / APPL 2026 semasa.
+      </div>
+      <div class="panel panel-links">
+        <strong>4. FUKKM &amp; NPRA:</strong>
+        <span class="badge badge-cat">${bb.fukkmStatus || "Semak di Portal FUKKM"}</span>
+        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Buka Portal FUKKM ↗</a>
+        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Semak Quest3+ NPRA ↗</a>
+      </div>
+    </article>
+  `).join("");
+
+  els.resultsList.innerHTML = prodCardsHtml + contractOnlyCardsHtml + bbRefCardsHtml;
 }
 
 els.importContractBtn.addEventListener("click", () => els.contractFileInput.click());
@@ -367,9 +416,12 @@ els.contractFileInput.addEventListener("change", (e) => {
   e.target.value = "";
 });
 
+let _searchTimer = null;
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
-  render();
+  els.clearBtn.classList.toggle("hidden", !state.query);
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(render, 70);
 });
 
 els.clearBtn.addEventListener("click", () => {
@@ -391,6 +443,19 @@ els.catFilterGroup.addEventListener("click", (e) => {
 els.langBtn.addEventListener("click", () => {
   state.lang = state.lang === "ms" ? "en" : "ms";
   els.langBtn.textContent = state.lang === "ms" ? "EN" : "MS";
+  render();
+});
+
+
+const searchBtnEl = document.getElementById("searchBtn");
+if (searchBtnEl) {
+  searchBtnEl.addEventListener("click", () => {
+    state.query = els.searchInput.value;
+    render();
+  });
+}
+els.searchInput.addEventListener("change", (e) => {
+  state.query = e.target.value;
   render();
 });
 
