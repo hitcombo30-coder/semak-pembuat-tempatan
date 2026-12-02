@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Semak Pembuat Tempatan</title>
+  <title>Semak Pembuat Tempatan • Open Bluebook &amp; Live Sheet</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,25 +12,54 @@
       <div class="header-top">
         <div>
           <h1>Semak Pembuat Tempatan</h1>
-          <p class="subtitle">Carian pantas item &amp; pengilang tempatan (Ada / Tiada dalam senarai)</p>
+          <p class="subtitle">Carian pantas item &amp; pengilang (Tempatan / Luar Negara) + Open Bluebook + Live Sheet</p>
         </div>
-        <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
+        <div class="header-actions">
+          <button id="syncLiveBtn" class="btn btn-primary" type="button">↻ Sync Live Sheet</button>
+          <button id="uploadDataBtn" class="btn btn-secondary" type="button">+ Import Bluebook / CSV</button>
+          <input id="dataFileInput" type="file" accept=".csv,.json" class="hidden" />
+          <a
+            class="btn btn-ghost link-btn"
+            href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Quest3+ NPRA ↗</a>
+          <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
+        </div>
+      </div>
+
+      <div class="live-bar">
+        <input
+          id="liveSheetUrlInput"
+          type="url"
+          value="https://docs.google.com/spreadsheets/d/1YtAA_9agBmlRvVsaKJCHY3rZwRTIZWOfwyR4-ZfiIxM/export?format=csv&gid=659138877"
+          placeholder="URL eksport CSV Google Sheets kontrak/data..."
+        />
+        <span id="liveSyncBadge" class="sync-pill">Data Asas Sedia</span>
       </div>
 
       <div class="search-box">
         <input
           id="searchInput"
           type="text"
-          placeholder="Taip nama produk, bahan aktif, peralatan, atau nama pengilang..."
+          placeholder="Taip nama produk, bahan aktif, indikasi, no. MAL, pembekal, atau pengilang..."
           autocomplete="off"
         />
         <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
       </div>
 
-      <div class="filters" id="filterGroup">
-        <button class="chip active" data-cat="ALL" type="button">Semua</button>
-        <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
-        <button class="chip" data-cat="Peranti / Produk MDA" type="button">Peranti / Produk MDA</button>
+      <div class="filters-row">
+        <div class="filters" id="catFilterGroup">
+          <button class="chip active" data-cat="ALL" type="button">Semua</button>
+          <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
+          <button class="chip" data-cat="Peranti / Produk MDA" type="button">Peranti / Produk MDA</button>
+          <button class="chip" data-cat="Kontrak Aktif (Live)" type="button">Kontrak Aktif (Live)</button>
+        </div>
+        <div class="filters" id="originFilterGroup">
+          <button class="chip chip-sm active" data-origin="ALL" type="button">Semua Asal</button>
+          <button class="chip chip-sm" data-origin="TEMPATAN" type="button">Tempatan</button>
+          <button class="chip chip-sm" data-origin="LUAR NEGARA" type="button">Luar Negara</button>
+        </div>
       </div>
     </div>
   </header>
@@ -39,6 +68,17 @@
     <section id="statusBanner" class="status-banner status-idle">
       <div class="status-title" id="statusTitle">Sedia untuk carian</div>
       <div class="status-desc" id="statusDesc">Memuatkan senarai produk...</div>
+      <div class="open-bb-note">
+        <strong>Open Bluebook &amp; Indikasi:</strong> Tiada pelayan *scraping* automatik ke pangkalan data tertutup/diselenggara; anda boleh menyumbang/mengimport set data **Open Bluebook** (CSV/JSON) yang dikongsi secara terbuka atau mengisi indikasi terus pada item (disimpan dalam browser &amp; boleh dieksport).
+      </div>
+      <div id="quest3Helper" class="quest3-helper hidden">
+        <span>Semak terus di portal rasmi NPRA:</span>
+        <a
+          href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Buka Quest3+ PMO2 ↗</a>
+      </div>
     </section>
 
     <section id="resultsList" class="results-list"></section>
@@ -51,8 +91,27 @@
         <button id="closeModalBtn" class="btn btn-ghost" type="button">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
+
+      <div class="edit-fukkm-box">
+        <div class="edit-fukkm-title">Kemas Kini Open Bluebook / FUKKM &amp; Indikasi</div>
+        <label class="field-label" for="fukkmInput">Status FUKKM / Formulari</label>
+        <input id="fukkmInput" class="field-input" type="text" placeholder="Contoh: FUKKM / Kategori A / Hospital" />
+        <label class="field-label" for="indicationInput">Indikasi (Open Bluebook / Rujukan)</label>
+        <textarea id="indicationInput" class="field-textarea" rows="3" placeholder="Masukkan indikasi klinikal / kegunaan produk..."></textarea>
+        <div class="edit-actions">
+          <button id="saveFukkmBtn" class="btn btn-primary" type="button">Simpan ke Browser</button>
+          <button id="exportJsonBtn" class="btn btn-secondary" type="button">Eksport JSON Open Bluebook</button>
+        </div>
+      </div>
+
       <div class="modal-footer">
-        <button id="copyModalBtn" class="btn btn-primary" type="button">Salin Info</button>
+        <a
+          class="btn btn-secondary link-btn"
+          href="https://quest3plus.bpfk.gov.my/pmo2/index.php"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Semak Quest3+ ↗</a>
+        <button id="copyModalBtn" class="btn btn-secondary" type="button">Salin Info</button>
       </div>
     </div>
   </div>
