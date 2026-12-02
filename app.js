@@ -1,3 +1,171 @@
+const I18N = {
+  ms: {
+    pageTitle: "Maklumat Ubat dan Produk Konsumabel",
+    mainTitle: "Maklumat Ubat dan Produk Konsumabel",
+    subtitle: "Pembuat Tempatan (Excel) + Kontrak Aktif & APPL 2026 + Open Bluebook + FUKKM & NPRA",
+    importBtn: "+ Import Kontrak (CSV/XLSX/Teks)",
+    pillContractReady: "Kontrak: Snapshot Sedia (Boleh import CSV/JSON)",
+    pillContractCount: (n) => `Kontrak: ${n} rekod dimuatkan`,
+    pillBbReady: "Open Bluebook: Sedia",
+    pillBbCount: (n) => `Open Bluebook: ${n} entri`,
+    searchPlaceholder: "Taip nama produk, bahan aktif, no. MAL, pembekal, atau pengilang...",
+    searchBtn: "Cari",
+    clearBtn: "Padam",
+    cats: {
+      "ALL": "Semua Kategori",
+      "Farmaseutikal": "Farmaseutikal",
+      "Peralatan Perubatan": "Peralatan Perubatan",
+      "Peralatan Pergigian": "Peralatan Pergigian",
+      "Reagen": "Reagen",
+      "Konsumabel": "Konsumabel"
+    },
+    readyTitle: "Sedia untuk carian",
+    loadingDesc: "Memuatkan data pembuat tempatan...",
+    errorTitle: "Ralat memuatkan data",
+    errorDesc: "Pastikan fail data/products.json wujud di repository GitHub Pages.",
+    invalidJson: "Fail JSON tidak sah.",
+    availTitle: (n) => `${n.toLocaleString()} rekod pembuat tempatan tersedia`,
+    availDesc: "Taip kata kunci untuk memaparkan maklumat Pembuat Tempatan (Excel), Kontrak (termasuk ubat kontrak yang tiada dalam Excel pembuat tempatan), Open Bluebook, serta pautan FUKKM & NPRA.",
+    foundTitle: (n, q) => `${n.toLocaleString()} hasil ditemui untuk "${q}"`,
+    foundDesc: (p, c) => `Memaparkan ${p} rekod pembuat tempatan (Excel) dan ${c} rekod kontrak sahaja (tiada dalam Excel pembuat tempatan).`,
+    bbRefDesc: "Tiada dalam Excel pembuat tempatan atau kontrak semasa — memaparkan rujukan indikasi & pautan semakan FUKKM / NPRA.",
+    noMatchDesc: "Tiada padanan dalam senarai pembuat tempatan atau rekod kontrak bagi kata kunci ini.",
+    badgeLocal: "PEMBUAT TEMPATAN",
+    badgeContractOnly: "REKOD KONTRAK SAHAJA",
+    badgeBbOnly: "RUJUKAN INDIKASI SAHAJA",
+    badgeOutside: "Luar Senarai Pembuat Tempatan / Kontrak",
+    sec1Title: "1. Pembuat Tempatan (Excel):",
+    sec1None: "Tiada dalam senarai Excel pembuat tempatan (pengilang kontrak direkodkan:",
+    sec1BbNone: "Tiada rekod dalam senarai pembuat tempatan semasa.",
+    addrLabel: "Alamat:",
+    holderLabel: "Pemegang Pendaftaran:",
+    phoneLabel: "Telefon:",
+    brandLabel: "Jenama:",
+    sec2Title: "2. Indikasi (Open Bluebook):",
+    sec2None: "Tiada entri indikasi sepadan dalam fail Open Bluebook semasa.",
+    sourceLabel: "Sumber:",
+    sec3Title: "3. Status Kontrak / APPL:",
+    sec3ContractNoneTitle: "3. Status Kontrak:",
+    sec3ContractNoneDesc: "Tiada padanan dalam snapshot kontrak semasa (boleh import CSV/JSON jika ada fail eksport).",
+    sec3BbNone: "Tiada rekod sepadan dalam snapshot kontrak / APPL 2026 semasa.",
+    refNoLabel: "No. Kontrak / Rujukan:",
+    startLabel: "Mula:",
+    endLabel: "Tamat:",
+    supplierLabel: "Pembekal:",
+    brandMfrLabel: "Jenama/Pengilang:",
+    mfrShortLabel: "Pengilang:",
+    pkgLabel: "Pembungkusan/SKU:",
+    priceLabel: "Harga/SKU:",
+    supplyDateLabel: "Tarikh Pembekalan / Kuatkuasa:",
+    statusLabel: "Status:",
+    riskLabel: "Risiko / Catatan:",
+    sec4Title: "4. FUKKM & NPRA:",
+    fukkmDefault: "Semak di Portal FUKKM",
+    openFukkm: "Buka Portal FUKKM ↗",
+    openQuest3: "Semak Quest3+ NPRA ↗"
+  },
+  en: {
+    pageTitle: "Medicine and Consumable Products Information",
+    mainTitle: "Medicine and Consumable Products Information",
+    subtitle: "Local Manufacturer (Excel) + Active Contracts & APPL 2026 + Open Bluebook + FUKKM & NPRA",
+    importBtn: "+ Import Contract (CSV/XLSX/Text)",
+    pillContractReady: "Contracts: Snapshot Ready (CSV/JSON import supported)",
+    pillContractCount: (n) => `Contracts: ${n} records loaded`,
+    pillBbReady: "Open Bluebook: Ready",
+    pillBbCount: (n) => `Open Bluebook: ${n} entries`,
+    searchPlaceholder: "Type product name, active ingredient, MAL no., supplier, or manufacturer...",
+    searchBtn: "Search",
+    clearBtn: "Clear",
+    cats: {
+      "ALL": "All Categories",
+      "Farmaseutikal": "Pharmaceutical",
+      "Peralatan Perubatan": "Medical Devices",
+      "Peralatan Pergigian": "Dental Devices",
+      "Reagen": "Reagents",
+      "Konsumabel": "Consumables"
+    },
+    readyTitle: "Ready to search",
+    loadingDesc: "Loading local manufacturer data...",
+    errorTitle: "Error loading data",
+    errorDesc: "Please ensure data/products.json exists in the GitHub Pages repository.",
+    invalidJson: "Invalid JSON file.",
+    availTitle: (n) => `${n.toLocaleString()} local manufacturer records available`,
+    availDesc: "Type keywords to display Local Manufacturer (Excel), Contracts (including contract drugs not in local manufacturer Excel), Open Bluebook, and FUKKM & NPRA links.",
+    foundTitle: (n, q) => `${n.toLocaleString()} results found for "${q}"`,
+    foundDesc: (p, c) => `Showing ${p} local manufacturer (Excel) records and ${c} contract-only records (not in local manufacturer Excel).`,
+    bbRefDesc: "Not in local manufacturer Excel or current contracts — showing indication reference & FUKKM / NPRA links.",
+    noMatchDesc: "No match in local manufacturer or contract records for this keyword.",
+    badgeLocal: "LOCAL MANUFACTURER",
+    badgeContractOnly: "CONTRACT RECORD ONLY",
+    badgeBbOnly: "INDICATION REFERENCE ONLY",
+    badgeOutside: "Outside Local Manufacturer / Contract List",
+    sec1Title: "1. Local Manufacturer (Excel):",
+    sec1None: "Not in local manufacturer Excel list (contract manufacturer recorded:",
+    sec1BbNone: "No record in current local manufacturer list.",
+    addrLabel: "Address:",
+    holderLabel: "Registration Holder:",
+    phoneLabel: "Phone:",
+    brandLabel: "Brand:",
+    sec2Title: "2. Indication (Open Bluebook):",
+    sec2None: "No matching indication entry in current Open Bluebook file.",
+    sourceLabel: "Source:",
+    sec3Title: "3. Contract / APPL Status:",
+    sec3ContractNoneTitle: "3. Contract Status:",
+    sec3ContractNoneDesc: "No match in current contract snapshot (you may import CSV/JSON if export file is available).",
+    sec3BbNone: "No matching record in current contract / APPL 2026 snapshot.",
+    refNoLabel: "Contract / Ref. No.:",
+    startLabel: "Start:",
+    endLabel: "End:",
+    supplierLabel: "Supplier:",
+    brandMfrLabel: "Brand/Manufacturer:",
+    mfrShortLabel: "Manufacturer:",
+    pkgLabel: "Packaging/SKU:",
+    priceLabel: "Price/SKU:",
+    supplyDateLabel: "Supply / Effective Date:",
+    statusLabel: "Status:",
+    riskLabel: "Risk / Notes:",
+    sec4Title: "4. FUKKM & NPRA:",
+    fukkmDefault: "Check on FUKKM Portal",
+    openFukkm: "Open FUKKM Portal ↗",
+    openQuest3: "Check Quest3+ NPRA ↗"
+  }
+};
+
+function t() {
+  return I18N[state.lang] || I18N.ms;
+}
+
+function applyStaticLang() {
+  const tr = t();
+  document.documentElement.lang = state.lang;
+  document.title = tr.pageTitle;
+  const h1El = document.querySelector("h1");
+  const subEl = document.querySelector(".subtitle");
+  const searchBtnEl = document.getElementById("searchBtn");
+  if (h1El) h1El.textContent = tr.mainTitle;
+  if (subEl) subEl.textContent = tr.subtitle;
+  if (els.importContractBtn) els.importContractBtn.textContent = tr.importBtn;
+  if (els.searchInput) els.searchInput.placeholder = tr.searchPlaceholder;
+  if (searchBtnEl) searchBtnEl.textContent = tr.searchBtn;
+  if (els.clearBtn) els.clearBtn.textContent = tr.clearBtn;
+  if (els.contractPill) {
+    els.contractPill.textContent = state.contractsList.length > 0
+      ? tr.pillContractCount(state.contractsList.length)
+      : tr.pillContractReady;
+  }
+  if (els.bbPill) {
+    els.bbPill.textContent = state.bluebookList.length > 0
+      ? tr.pillBbCount(state.bluebookList.length)
+      : tr.pillBbReady;
+  }
+  if (els.catFilterGroup) {
+    els.catFilterGroup.querySelectorAll(".chip").forEach((chip) => {
+      const k = chip.dataset.cat;
+      if (tr.cats[k]) chip.textContent = tr.cats[k];
+    });
+  }
+}
+
 const FUKKM_URL = "https://pharmacy.moh.gov.my/en/apps/fukkm";
 const QUEST3_URL = "https://quest3plus.bpfk.gov.my/pmo2/index.php";
 
@@ -75,7 +243,7 @@ function indexContracts(list) {
   state.contractsList = cleanList;
   state.contractByMal = malMap;
   state.contractByName = nameArr;
-  els.contractPill.textContent = `Kontrak: ${cleanList.length} rekod dimuatkan`;
+  els.contractPill.textContent = t().pillContractCount(cleanList.length);
   els.contractPill.className = "pill ok";
 }
 
@@ -116,7 +284,7 @@ function handleContractImport(file) {
           render();
         }
       } catch {
-        alert("Fail JSON tidak sah.");
+        alert(t().invalidJson);
       }
       return;
     }
@@ -208,7 +376,7 @@ async function init() {
     state.products = await prodRes.json();
     if (bbRes && bbRes.ok) {
       state.bluebookList = await bbRes.json();
-      els.bbPill.textContent = `Open Bluebook: ${state.bluebookList.length} entri`;
+      els.bbPill.textContent = t().pillBbCount(state.bluebookList.length);
     }
     if (cRes && cRes.ok) {
       indexContracts(await cRes.json());
@@ -216,20 +384,22 @@ async function init() {
     prepareSearchIndex();
     render();
   } catch {
-    els.statusTitle.textContent = "Ralat memuatkan data";
-    els.statusDesc.textContent = "Pastikan fail data/products.json wujud di repository GitHub Pages.";
+    els.statusTitle.textContent = t().errorTitle;
+    els.statusDesc.textContent = t().errorDesc;
   }
 }
 
 function render() {
+  applyStaticLang();
+  const tr = t();
   const q = state.query.trim().toLowerCase();
   els.clearBtn.classList.toggle("hidden", !state.query);
 
   const pool = state.products.filter((p) => state.cat === "ALL" || p.cat === state.cat);
 
   if (!q) {
-    els.statusTitle.textContent = `${pool.length.toLocaleString()} rekod pembuat tempatan tersedia`;
-    els.statusDesc.textContent = "Taip kata kunci untuk memaparkan maklumat Pembuat Tempatan (Excel), Kontrak (termasuk ubat kontrak yang tiada dalam Excel pembuat tempatan), Open Bluebook, serta pautan FUKKM & NPRA.";
+    els.statusTitle.textContent = tr.availTitle(pool.length);
+    els.statusDesc.textContent = tr.availDesc;
     els.resultsList.innerHTML = "";
     return;
   }
@@ -238,21 +408,19 @@ function render() {
 
   const prodMatches = pool.filter((p) => {
     const hay = p._search || "";
-    return terms.every((t) => hay.includes(t));
+    return terms.every((term) => hay.includes(term));
   });
 
-  // Also check contract records that match the search terms and have NO matching record in local manufacturer Excel
   const contractOnlyMatches = (state.cat === "ALL" || state.cat === "Farmaseutikal")
     ? state.contractsList.filter((c) => {
         if (c._hasLocalMatch) return false;
         const cHay = c._search || "";
-        return terms.every((t) => cHay.includes(t));
+        return terms.every((term) => cHay.includes(term));
       })
     : [];
 
   const totalCount = prodMatches.length + contractOnlyMatches.length;
 
-  // Check if query matches a known Open Bluebook entry even when not in local mfr or contract lists
   const bbDirectMatches = totalCount === 0
     ? state.bluebookList.filter((bb) => {
         const k = String(bb.drugKey || "").toLowerCase().trim();
@@ -260,45 +428,44 @@ function render() {
       })
     : [];
 
-  els.statusTitle.textContent = `${totalCount.toLocaleString()} hasil ditemui untuk "${state.query.trim()}"`;
+  els.statusTitle.textContent = tr.foundTitle(totalCount, state.query.trim());
   els.statusDesc.textContent = totalCount > 0
-    ? `Memaparkan ${prodMatches.length} rekod pembuat tempatan (Excel) dan ${contractOnlyMatches.length} rekod kontrak sahaja (tiada dalam Excel pembuat tempatan).`
-    : (bbDirectMatches.length > 0
-        ? "Tiada dalam Excel pembuat tempatan atau kontrak semasa — memaparkan rujukan indikasi & pautan semakan FUKKM / NPRA."
-        : "Tiada padanan dalam senarai pembuat tempatan atau rekod kontrak bagi kata kunci ini.");
+    ? tr.foundDesc(prodMatches.length, contractOnlyMatches.length)
+    : (bbDirectMatches.length > 0 ? tr.bbRefDesc : tr.noMatchDesc);
 
   const prodCardsHtml = prodMatches.slice(0, 50).map((item) => {
     const c = findContractForItem(item);
     const bb = findBluebookByText(`${item.title} ${item.subtitle}`);
-    const fukkmLabel = (c && c.fukkmGroup) || (bb && bb.fukkmStatus) || "Semak di Portal FUKKM";
+    const fukkmLabel = (c && c.fukkmGroup) || (bb && bb.fukkmStatus) || tr.fukkmDefault;
+    const catLabel = tr.cats[item.cat] || item.cat;
 
     const contractHtml = c
       ? `<div class="panel panel-contract">
-          <strong>3. Status Kontrak / APPL:</strong><br/>
-          No. Kontrak / Rujukan: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
-          Jenama/Pengilang: <strong>${c.brand || "-"}</strong> (${c.manufacturer || "-"})<br/>
-          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Pembungkusan/SKU: <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • Harga/SKU: <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
-          Status: <strong>${c.status || "-"}</strong> • Risiko / Catatan: <strong>${c.risk || "-"}</strong>
+          <strong>${tr.sec3Title}</strong><br/>
+          ${tr.refNoLabel} <strong>${c.contractNo || "-"}</strong> • ${tr.startLabel} <strong>${c.contractStart || "-"}</strong> • ${tr.endLabel} <strong>${c.contractEnd || "-"}</strong> • ${tr.supplierLabel} <strong>${c.supplier || "-"}</strong><br/>
+          ${tr.brandMfrLabel} <strong>${c.brand || "-"}</strong> (${c.manufacturer || "-"})<br/>
+          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `${tr.pkgLabel} <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • ${tr.priceLabel} <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
+          ${tr.statusLabel} <strong>${c.status || "-"}</strong> • ${tr.riskLabel} <strong>${c.risk || "-"}</strong>
         </div>`
       : `<div class="panel panel-contract">
-          <strong>3. Status Kontrak:</strong> Tiada padanan dalam snapshot kontrak semasa (boleh import CSV/JSON jika ada fail eksport).
+          <strong>${tr.sec3ContractNoneTitle}</strong> ${tr.sec3ContractNoneDesc}
         </div>`;
 
     const bbHtml = bb
       ? `<div class="panel panel-bb">
-          <strong>2. Indikasi (Open Bluebook):</strong> ${bb.indication || "-"}<br/>
-          <span style="font-size:0.78rem;opacity:0.85;">Sumber: ${bb.source || "Open Bluebook"}</span>
+          <strong>${tr.sec2Title}</strong> ${bb.indication || "-"}<br/>
+          <span style="font-size:0.78rem;opacity:0.85;">${tr.sourceLabel} ${bb.source || "Open Bluebook"}</span>
         </div>`
       : `<div class="panel panel-bb">
-          <strong>2. Indikasi (Open Bluebook):</strong> Tiada entri indikasi sepadan dalam fail Open Bluebook semasa.
+          <strong>${tr.sec2Title}</strong> ${tr.sec2None}
         </div>`;
 
     return `
       <article class="card">
         <div class="card-header">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="badge">PEMBUAT TEMPATAN</span>
-            <span class="badge badge-cat">${item.cat}</span>
+            <span class="badge">${tr.badgeLocal}</span>
+            <span class="badge badge-cat">${catLabel}</span>
           </div>
           <span style="font-size:0.8rem;color:#64748b;">${item.regNo || "-"}</span>
         </div>
@@ -307,20 +474,20 @@ function render() {
         ${item.subtitle ? `<div class="card-sub">${item.subtitle}</div>` : ""}
 
         <div class="panel panel-mfr">
-          <strong>1. Pembuat Tempatan (Excel):</strong> ${item.manufacturer || "-"}<br/>
-          ${item.address ? `<span>Alamat: ${item.address}</span><br/>` : ""}
-          ${item.holder ? `<span>Pemegang Pendaftaran: ${item.holder}</span><br/>` : ""}
-          ${item.phone ? `<span>Telefon: ${item.phone}</span>` : ""}
+          <strong>${tr.sec1Title}</strong> ${item.manufacturer || "-"}<br/>
+          ${item.address ? `<span>${tr.addrLabel} ${item.address}</span><br/>` : ""}
+          ${item.holder ? `<span>${tr.holderLabel} ${item.holder}</span><br/>` : ""}
+          ${item.phone ? `<span>${tr.phoneLabel} ${item.phone}</span>` : ""}
         </div>
 
         ${bbHtml}
         ${contractHtml}
 
         <div class="panel panel-links">
-          <strong>4. FUKKM &amp; NPRA:</strong>
+          <strong>${tr.sec4Title}</strong>
           <span class="badge badge-cat">${fukkmLabel}</span>
-          <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Buka Portal FUKKM ↗</a>
-          <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Semak Quest3+ NPRA ↗</a>
+          <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">${tr.openFukkm}</a>
+          <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">${tr.openQuest3}</a>
         </div>
       </article>
     `;
@@ -328,50 +495,50 @@ function render() {
 
   const contractOnlyCardsHtml = contractOnlyMatches.slice(0, 50).map((c) => {
     const bb = findBluebookByText(`${c.item} ${c.brand}`);
-    const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || "Semak di Portal FUKKM";
+    const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || tr.fukkmDefault;
 
     const bbHtml = bb
       ? `<div class="panel panel-bb">
-          <strong>2. Indikasi (Open Bluebook):</strong> ${bb.indication || "-"}<br/>
-          <span style="font-size:0.78rem;opacity:0.85;">Sumber: ${bb.source || "Open Bluebook"}</span>
+          <strong>${tr.sec2Title}</strong> ${bb.indication || "-"}<br/>
+          <span style="font-size:0.78rem;opacity:0.85;">${tr.sourceLabel} ${bb.source || "Open Bluebook"}</span>
         </div>`
       : `<div class="panel panel-bb">
-          <strong>2. Indikasi (Open Bluebook):</strong> Tiada entri indikasi sepadan dalam fail Open Bluebook semasa.
+          <strong>${tr.sec2Title}</strong> ${tr.sec2None}
         </div>`;
 
     return `
       <article class="card">
         <div class="card-header">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span class="badge badge-cat">REKOD KONTRAK SAHAJA</span>
-            <span class="badge badge-cat">Farmaseutikal</span>
+            <span class="badge badge-cat">${tr.badgeContractOnly}</span>
+            <span class="badge badge-cat">${tr.cats["Farmaseutikal"]}</span>
           </div>
           <span style="font-size:0.8rem;color:#64748b;">${c.mal || "-"}</span>
         </div>
 
         <h3 class="card-title">${c.item || c.brand}</h3>
-        ${c.brand ? `<div class="card-sub">Jenama: ${c.brand}</div>` : ""}
+        ${c.brand ? `<div class="card-sub">${tr.brandLabel} ${c.brand}</div>` : ""}
 
         <div class="panel panel-mfr">
-          <strong>1. Pembuat Tempatan (Excel):</strong> Tiada dalam senarai Excel pembuat tempatan (pengilang kontrak direkodkan: <strong>${c.manufacturer || "-"}</strong>).
+          <strong>${tr.sec1Title}</strong> ${tr.sec1None} <strong>${c.manufacturer || "-"}</strong>).
         </div>
 
         ${bbHtml}
 
         <div class="panel panel-contract">
-          <strong>3. Status Kontrak / APPL:</strong><br/>
-          No. Kontrak / Rujukan: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong><br/>
-          Pembekal: <strong>${c.supplier || "-"}</strong> • Pengilang: <strong>${c.manufacturer || "-"}</strong><br/>
-          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Pembungkusan/SKU: <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • Harga/SKU: <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
-          ${c.supplyDate ? `Tarikh Pembekalan / Kuatkuasa: <strong>${c.supplyDate}</strong><br/>` : ""}
-          Status: <strong>${c.status || "-"}</strong> • Risiko / Catatan: <strong>${c.risk || "-"}</strong>
+          <strong>${tr.sec3Title}</strong><br/>
+          ${tr.refNoLabel} <strong>${c.contractNo || "-"}</strong> • ${tr.startLabel} <strong>${c.contractStart || "-"}</strong> • ${tr.endLabel} <strong>${c.contractEnd || "-"}</strong><br/>
+          ${tr.supplierLabel} <strong>${c.supplier || "-"}</strong> • ${tr.mfrShortLabel} <strong>${c.manufacturer || "-"}</strong><br/>
+          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `${tr.pkgLabel} <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • ${tr.priceLabel} <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
+          ${c.supplyDate ? `${tr.supplyDateLabel} <strong>${c.supplyDate}</strong><br/>` : ""}
+          ${tr.statusLabel} <strong>${c.status || "-"}</strong> • ${tr.riskLabel} <strong>${c.risk || "-"}</strong>
         </div>
 
         <div class="panel panel-links">
-          <strong>4. FUKKM &amp; NPRA:</strong>
+          <strong>${tr.sec4Title}</strong>
           <span class="badge badge-cat">${fukkmLabel}</span>
-          <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Buka Portal FUKKM ↗</a>
-          <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Semak Quest3+ NPRA ↗</a>
+          <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">${tr.openFukkm}</a>
+          <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">${tr.openQuest3}</a>
         </div>
       </article>
     `;
@@ -381,27 +548,27 @@ function render() {
     <article class="card">
       <div class="card-header">
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="badge badge-cat">RUJUKAN INDIKASI SAHAJA</span>
-          <span class="badge badge-cat">Luar Senarai Pembuat Tempatan / Kontrak</span>
+          <span class="badge badge-cat">${tr.badgeBbOnly}</span>
+          <span class="badge badge-cat">${tr.badgeOutside}</span>
         </div>
         <span style="font-size:0.8rem;color:#64748b;">${String(bb.drugKey || "").toUpperCase()}</span>
       </div>
       <h3 class="card-title">${String(bb.drugKey || "").toUpperCase()}</h3>
       <div class="panel panel-mfr">
-        <strong>1. Pembuat Tempatan (Excel):</strong> Tiada rekod dalam senarai pembuat tempatan semasa.
+        <strong>${tr.sec1Title}</strong> ${tr.sec1BbNone}
       </div>
       <div class="panel panel-bb">
-        <strong>2. Indikasi (Open Bluebook):</strong> ${bb.indication || "-"}<br/>
-        <span style="font-size:0.78rem;opacity:0.85;">Sumber: ${bb.source || "Open Bluebook"}</span>
+        <strong>${tr.sec2Title}</strong> ${bb.indication || "-"}<br/>
+        <span style="font-size:0.78rem;opacity:0.85;">${tr.sourceLabel} ${bb.source || "Open Bluebook"}</span>
       </div>
       <div class="panel panel-contract">
-        <strong>3. Status Kontrak / APPL:</strong> Tiada rekod sepadan dalam snapshot kontrak / APPL 2026 semasa.
+        <strong>${tr.sec3Title}</strong> ${tr.sec3BbNone}
       </div>
       <div class="panel panel-links">
-        <strong>4. FUKKM &amp; NPRA:</strong>
-        <span class="badge badge-cat">${bb.fukkmStatus || "Semak di Portal FUKKM"}</span>
-        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Buka Portal FUKKM ↗</a>
-        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Semak Quest3+ NPRA ↗</a>
+        <strong>${tr.sec4Title}</strong>
+        <span class="badge badge-cat">${bb.fukkmStatus || tr.fukkmDefault}</span>
+        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">${tr.openFukkm}</a>
+        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">${tr.openQuest3}</a>
       </div>
     </article>
   `).join("");
