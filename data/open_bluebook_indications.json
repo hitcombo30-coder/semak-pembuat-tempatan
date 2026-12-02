@@ -1540,5 +1540,1505 @@
     "indication": "Agen neurologi / antiepileptik / relaksan otot / psikiatri mengikut indikasi klinikal.",
     "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
     "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "aqueous",
+    "indication": "Rujukan produk APPL 2026: Aqueous Cream (100 g) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "benzoic",
+    "indication": "Rujukan produk APPL 2026: Benzoic Acid Compound (Whitfield's) Ointment 450 g (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "methyl",
+    "indication": "Rujukan produk APPL 2026: Methyl Salicylate 25 % Ointment (30 g) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "oseltamivir",
+    "indication": "Rujukan produk APPL 2026: Oseltamivir 60 mg / 5 ml Oral Suspension (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "paraffin",
+    "indication": "Rujukan produk APPL 2026: Paraffin Liquid BP / Mineral Oil USP (External) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "silver",
+    "indication": "Rujukan produk APPL 2026: Silver Sulfadiazine 1% Cream 500 g (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "salicylic",
+    "indication": "Rujukan produk APPL 2026: Salicylic Acid 2% Ointment 15 g (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sevoflurane",
+    "indication": "Rujukan produk APPL 2026: Sevoflurane Liquid (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "soda",
+    "indication": "Rujukan produk APPL 2026: Soda Lime Granules BP/USP (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sunitinib",
+    "indication": "Rujukan produk APPL 2026: Sunitinib 12.5mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "benzyl",
+    "indication": "Rujukan produk APPL 2026: Benzyl Benzoate, Zinc Oxide and Balsam Peru Suppository (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "timolol",
+    "indication": "Rujukan produk APPL 2026: Timolol Maleate 0.5% Eye Drops (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "acetazolamide",
+    "indication": "Rujukan produk APPL 2026: Acetazolamide 250 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "benzhexol",
+    "indication": "Rujukan produk APPL 2026: Benzhexol 2 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "bromocriptine",
+    "indication": "Rujukan produk APPL 2026: Bromocriptine Mesylate 2.5 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "carbimazole",
+    "indication": "Rujukan produk APPL 2026: Carbimazole 5 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "levodopa",
+    "indication": "Rujukan produk APPL 2026: Levodopa 100 mg and Carbidopa 25 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "cinnarizine",
+    "indication": "Rujukan produk APPL 2026: Cinnarizine 25 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "digoxin",
+    "indication": "Rujukan produk APPL 2026: Digoxin 0.25 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "diltiazem",
+    "indication": "Rujukan produk APPL 2026: Diltiazem HCl 30 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ivabradine",
+    "indication": "Rujukan produk APPL 2026: Ivabradine 5mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "essential",
+    "indication": "Rujukan produk APPL 2026: Essential Phospholipids, Nicotinamide, Cyanocobalamine, Tocopheryl, Pyridoxine, Thiamine, Riboflavine Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "felodipine",
+    "indication": "Rujukan produk APPL 2026: Felodipine 5mg Extended Release Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "glyceryl",
+    "indication": "Rujukan produk APPL 2026: Glyceryl Trinitrate 0.5 mg Sublingual Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "isoniazid",
+    "indication": "Rujukan produk APPL 2026: Isoniazid 100 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "lopinavir",
+    "indication": "Rujukan produk APPL 2026: Lopinavir 200 mg & Ritonavir 50 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "levothyroxine",
+    "indication": "Rujukan produk APPL 2026: Levothyroxine Sodium 25 mcg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "labetalol",
+    "indication": "Rujukan produk APPL 2026: Labetalol HCl 100 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "methyldopa",
+    "indication": "Rujukan produk APPL 2026: Methyldopa 250 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "metronidazole",
+    "indication": "Rujukan produk APPL 2026: Metronidazole 200 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "mirtazapine",
+    "indication": "Rujukan produk APPL 2026: Mirtazapine 15mg Orodispersible Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "nifedipine",
+    "indication": "Rujukan produk APPL 2026: Nifedipine 10 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "nilotinib",
+    "indication": "Rujukan produk APPL 2026: Nilotinib 150mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pentoxifylline",
+    "indication": "Rujukan produk APPL 2026: Pentoxifylline 400 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "phenytoin",
+    "indication": "Rujukan produk APPL 2026: Phenytoin Sodium 30 mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "prazosin",
+    "indication": "Rujukan produk APPL 2026: Prazosin HCl 1 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "primaquine",
+    "indication": "Rujukan produk APPL 2026: Primaquine 7.5 mg Base Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "prochlorperazine",
+    "indication": "Rujukan produk APPL 2026: Prochlorperazine Maleate 5 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "prolase",
+    "indication": "Rujukan produk APPL 2026: Prolase Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pyrazinamide",
+    "indication": "Rujukan produk APPL 2026: Pyrazinamide 500 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pyridostigmine",
+    "indication": "Rujukan produk APPL 2026: Pyridostigmine Bromide 60 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pazopanib",
+    "indication": "Rujukan produk APPL 2026: Pazopanib Hydrochloride 200mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "spironolactone",
+    "indication": "Rujukan produk APPL 2026: Spironolactone 25 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "selegiline",
+    "indication": "Rujukan produk APPL 2026: Selegiline HCl 5 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "solifenacin",
+    "indication": "Rujukan produk APPL 2026: Solifenacin Succinate 5mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sevelamer",
+    "indication": "Rujukan produk APPL 2026: Sevelamer 800mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "salicylazosulfapyridine",
+    "indication": "Rujukan produk APPL 2026: Salicylazosulfapyridine 500 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "thiamine",
+    "indication": "Rujukan produk APPL 2026: Thiamine Mononitrate 10 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "trifluoperazine",
+    "indication": "Rujukan produk APPL 2026: Trifluoperazine HCI 5 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tamoxifen",
+    "indication": "Rujukan produk APPL 2026: Tamoxifen Citrate 20 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tofacitinib",
+    "indication": "Rujukan produk APPL 2026: Tofacitinib Citrate 5mg Film Coated Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "verapamil",
+    "indication": "Rujukan produk APPL 2026: Verapamil HCl 40 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "zidovudine",
+    "indication": "Rujukan produk APPL 2026: Zidovudine 300 mg & Lamivudine 150 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "amino",
+    "indication": "Rujukan produk APPL 2026: Amino Acid Injection (100 ml) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "aminophylline",
+    "indication": "Rujukan produk APPL 2026: Aminophylline 25 mg / ml in 10 ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "dantrolene",
+    "indication": "Rujukan produk APPL 2026: Dantrolene Sodium 20 mg Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "flupenthixol",
+    "indication": "Rujukan produk APPL 2026: Flupenthixol Decanoate 20 mg / ml lnjection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "fomepizole",
+    "indication": "Rujukan produk APPL 2026: Fomepizole 1 g / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "hydroxocobalamin",
+    "indication": "Rujukan produk APPL 2026: Hydroxocobalamin 5 g Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "iron",
+    "indication": "Rujukan produk APPL 2026: Iron Dextran 50 mg Fe / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "methylene",
+    "indication": "Rujukan produk APPL 2026: Methylene Blue 0.5% Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "naloxone",
+    "indication": "Rujukan produk APPL 2026: Naloxone HCl 0.4 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "neostigmine",
+    "indication": "Rujukan produk APPL 2026: Neostigmine Methylsulphate 2.5 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "nalbuphine",
+    "indication": "Rujukan produk APPL 2026: Nalbuphine HCl 10 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "multivitamin",
+    "indication": "Rujukan produk APPL 2026: Multivitamin Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "peritoneal",
+    "indication": "Rujukan produk APPL 2026: Peritoneal Dialysis Solution (4.25% Dextrose, 5 Litres) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "vitamin",
+    "indication": "Rujukan produk APPL 2026: Vitamin K1 10 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pralidoxime",
+    "indication": "Rujukan produk APPL 2026: Pralidoxime 25 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "streptokinase",
+    "indication": "Rujukan produk APPL 2026: Streptokinase 1,500,000 IU Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "water",
+    "indication": "Rujukan produk APPL 2026: Water For Injection (10 ml) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ampicillin",
+    "indication": "Rujukan produk APPL 2026: Ampicillin Sodium 500 mg Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "antivenene",
+    "indication": "Rujukan produk APPL 2026: Antivenene Cobra Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "factor",
+    "indication": "Rujukan produk APPL 2026: Factor VIII Injection (500 IU Per Vial) (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "benzathine",
+    "indication": "Rujukan produk APPL 2026: Benzathine Penicillin 2.4 MIU (1.8 g) Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ciclosporin",
+    "indication": "Rujukan produk APPL 2026: Ciclosporin 100 mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "glucagon",
+    "indication": "Rujukan produk APPL 2026: Glucagon 1 mg / ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "griseofulvin",
+    "indication": "Rujukan produk APPL 2026: Griseofulvin 125mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "human",
+    "indication": "Rujukan produk APPL 2026: Human Normal Globulin Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "haemato",
+    "indication": "Rujukan produk APPL 2026: Haemato Polyvalent Snake Antivenin Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "imipenem",
+    "indication": "Rujukan produk APPL 2026: Imipenem 500 mg and Cilastatin 500 mg Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "modified",
+    "indication": "Rujukan produk APPL 2026: Modified Fluid Gelatin 4% Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "neuro",
+    "indication": "Rujukan produk APPL 2026: Neuro Polyvalent Snake Antivenin Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "benzylpenicillin",
+    "indication": "Rujukan produk APPL 2026: Benzylpenicillin 5 Mega Unit (3 g) Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "phenoxymethyl",
+    "indication": "Rujukan produk APPL 2026: Phenoxymethyl Penicillin 125 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "king",
+    "indication": "Rujukan produk APPL 2026: King Cobra Antivenin Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "rifampicin",
+    "indication": "Rujukan produk APPL 2026: Rifampicin 150 mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "streptomycin",
+    "indication": "Rujukan produk APPL 2026: Streptomycin Sulphate 1 g Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sulphamethoxazole",
+    "indication": "Rujukan produk APPL 2026: Sulphamethoxazole 400 mg & Trimethoprim 80 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tetracycline",
+    "indication": "Rujukan produk APPL 2026: Tetracycline HCl 250 mg Capsule (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tenofovir",
+    "indication": "Rujukan produk APPL 2026: Tenofovir Disoproxil Fumarate 300 mg Tablet (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "vancomycin",
+    "indication": "Rujukan produk APPL 2026: Vancomycin HCl 500 mg Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "iopamidol",
+    "indication": "Rujukan produk APPL 2026: Iopamidol 30.62 gram in 50 ml Injection (Kategori A - Produk Ubat-ubatan). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A - Produk Ubat-ubatan",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "desferrioxamine",
+    "indication": "Rujukan produk APPL 2026: Desferrioxamine B Methanesulphonate 0.5 g Injection (Kategori A1 - Produk Ubat-ubatan (Penyimpanan Berhawa Dingin, Penghantaran Rangkaian Sejuk)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A1 - Produk Ubat-ubatan (Penyimpanan Berhawa Dingin, Penghantaran Rangkaian Sejuk)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "propofol",
+    "indication": "Rujukan produk APPL 2026: Propofol 10 mg / ml (1%) Injection (Kategori A1 - Produk Ubat-ubatan (Penyimpanan Berhawa Dingin, Penghantaran Rangkaian Sejuk)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori A1 - Produk Ubat-ubatan (Penyimpanan Berhawa Dingin, Penghantaran Rangkaian Sejuk)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "artificial",
+    "indication": "Rujukan produk APPL 2026: Artificial Tears / Hypromellose 0.3% w/v Eye Drops without Preservative, 0.8mL Ampoule (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pre-cut",
+    "indication": "Rujukan produk APPL 2026: Pre-cut Gamgee (20cm x 20cm) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "absorbable",
+    "indication": "Rujukan produk APPL 2026: Absorbable Hemostat Agent 5.1cm x 7.6cm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "crepe",
+    "indication": "Rujukan produk APPL 2026: Crepe Bandage BPC 7.5cm Length 4.5m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "orthopedic",
+    "indication": "Rujukan produk APPL 2026: Orthopedic Bandage 5cm x 2.75m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "bandage",
+    "indication": "Rujukan produk APPL 2026: Bandage Triangular (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "white",
+    "indication": "Rujukan produk APPL 2026: White Open Weave (W.O.W) Bandage 2.5cm x 5.5m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "combined",
+    "indication": "Rujukan produk APPL 2026: Combined Dressing Roll (Gauze & Cotton) 500 g (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "dressing",
+    "indication": "Rujukan produk APPL 2026: Dressing Retention Tape Self Adhesive 2.5 cm x 10 m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "hydrofiber",
+    "indication": "Rujukan produk APPL 2026: Hydrofiber Impregnated With Silver (Ag) Dressing 10cm x 10cm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "haemodialysis",
+    "indication": "Rujukan produk APPL 2026: Haemodialysis Bicarbonate Powder - Bag (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "transparent",
+    "indication": "Rujukan produk APPL 2026: Transparent Intravenous (IV) Dressing With U-Notch (7.0cm x 8.5cm) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "instrument",
+    "indication": "Rujukan produk APPL 2026: Instrument Wipe (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "keyhole",
+    "indication": "Rujukan produk APPL 2026: Keyhole Dressing (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "hypoallergenic",
+    "indication": "Rujukan produk APPL 2026: Hypoallergenic Surgical Tape 1.25cm x 9.1m (Silk-Like Tape) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "medicated",
+    "indication": "Rujukan produk APPL 2026: Medicated Tulle Gauze Dressing Impregnated With Chlorhexidine Acetate 0.5 % Size 15cm x 100cm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ointment",
+    "indication": "Rujukan produk APPL 2026: Ointment Cadexomer Iodine Wound Dressing 20gm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "plaster",
+    "indication": "Rujukan produk APPL 2026: Plaster of Paris 5cm x 2.7m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "elastic",
+    "indication": "Rujukan produk APPL 2026: Elastic Adhesive Bandage 7.5cm x 2.75m (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sterile",
+    "indication": "Rujukan produk APPL 2026: Sterile Cotton Swab (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "super",
+    "indication": "Rujukan produk APPL 2026: Super Oxidised Hypochlorous Acid (HOCI) Solution 500ml Bottle (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "wound",
+    "indication": "Rujukan produk APPL 2026: Wound Hygiene and Cleansing - Bottled Ionised Biovailable Cleansing Solution 500ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "autoclave",
+    "indication": "Rujukan produk APPL 2026: Autoclave Tape (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "abdominal",
+    "indication": "Rujukan produk APPL 2026: Abdominal Gauze Pack with X-Ray Detectable Line (Size: 20cm x 20cm) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "amies",
+    "indication": "Rujukan produk APPL 2026: Amies Media With Charcoal (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "test",
+    "indication": "Rujukan produk APPL 2026: Test Strip For Urine Glucose and Albumin (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "container",
+    "indication": "Rujukan produk APPL 2026: Container Seal (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "chest",
+    "indication": "Rujukan produk APPL 2026: Chest Tube Size 24Fr (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "disposable",
+    "indication": "Rujukan produk APPL 2026: Disposable Proctoscope (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "extension",
+    "indication": "Rujukan produk APPL 2026: Extension Tube with T-Connector (10 cm) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "multi-drug",
+    "indication": "Rujukan produk APPL 2026: Multi-Drug Urine Test Panel 5 Parameter (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "medical",
+    "indication": "Rujukan produk APPL 2026: Medical Guide Wire 0.025inch x 60cm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "medication",
+    "indication": "Rujukan produk APPL 2026: Medication Cup 30ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "needle",
+    "indication": "Rujukan produk APPL 2026: Needle Free Injection Stopper (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "plastic",
+    "indication": "Rujukan produk APPL 2026: Plastic Container with Screw Cap, Capacity 90ml (Non-Sterile) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pasteur",
+    "indication": "Rujukan produk APPL 2026: Pasteur Pipette 1ml Sterile (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "skin",
+    "indication": "Rujukan produk APPL 2026: Skin Marker (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "sterilisation",
+    "indication": "Rujukan produk APPL 2026: Sterilisation Plain Top Paper Bag 90mm x 50mm x 250mm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "suction",
+    "indication": "Rujukan produk APPL 2026: Suction Liner 1.5L with Filter Safety Valve (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "non-sterile",
+    "indication": "Rujukan produk APPL 2026: Non-sterile Bottled Ultrasound Gel (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "urine",
+    "indication": "Rujukan produk APPL 2026: Urine Pregnancy Test (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "vomit",
+    "indication": "Rujukan produk APPL 2026: Vomit Bag (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "vaginal",
+    "indication": "Rujukan produk APPL 2026: Vaginal Ring Pessary Size 62mm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "arterial",
+    "indication": "Rujukan produk APPL 2026: Arterial Blood Gas Heparinised Syringe 1cc (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "angled",
+    "indication": "Rujukan produk APPL 2026: Angled Chemoport Needle Size 20G (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "yankauer",
+    "indication": "Rujukan produk APPL 2026: Yankauer Suction Tip (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "paediatric",
+    "indication": "Rujukan produk APPL 2026: Paediatric Yaunker Suction Tube (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "injection",
+    "indication": "Rujukan produk APPL 2026: Injection Stopper (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "iris",
+    "indication": "Rujukan produk APPL 2026: Iris Hooks (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "intermittent",
+    "indication": "Rujukan produk APPL 2026: Intermittent Urinary Catheter (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "mucus",
+    "indication": "Rujukan produk APPL 2026: Mucus Extractor Size 6Fr (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ophthalmic",
+    "indication": "Rujukan produk APPL 2026: Ophthalmic Viscosurgical Device (OVD) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "oral",
+    "indication": "Rujukan produk APPL 2026: Oral Syringe for Medication Size 3ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pigtail",
+    "indication": "Rujukan produk APPL 2026: Pigtail Drainage Catheter, 8Fr x 30cm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "safety",
+    "indication": "Rujukan produk APPL 2026: Safety Disposable Push Button Blood Lancet Size 28G/1.8mm (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "single",
+    "indication": "Rujukan produk APPL 2026: Single Chamber Underwater Seal Chest Drainage (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "slit",
+    "indication": "Rujukan produk APPL 2026: Slit Knife 15 degree (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "scalpel",
+    "indication": "Rujukan produk APPL 2026: Scalpel Blade Size 10 (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "winged",
+    "indication": "Rujukan produk APPL 2026: Winged Chemoport Needle Size 20G with Y Connector (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "resuscitator",
+    "indication": "Rujukan produk APPL 2026: Resuscitator Bag - Bag Valve Mask (Manual - Adult) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "endotracheal",
+    "indication": "Rujukan produk APPL 2026: Endotracheal Tube Size 4.0mm (Non-Cuffed) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "high",
+    "indication": "Rujukan produk APPL 2026: High Flow Oxygen Mask (Adult) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "nasal",
+    "indication": "Rujukan produk APPL 2026: Nasal Oxygen Cannula (Child) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "simple",
+    "indication": "Rujukan produk APPL 2026: Simple Oxygen Mask (Adult) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "venturi",
+    "indication": "Rujukan produk APPL 2026: Venturi Oxygen Mask (Adult) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "aerosol",
+    "indication": "Rujukan produk APPL 2026: Aerosol Mask (Adult) With Connecting Tube (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "angiocatheter",
+    "indication": "Rujukan produk APPL 2026: Angiocatheter 14G 5.25in (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "blood",
+    "indication": "Rujukan produk APPL 2026: Blood Collection Holder (Sterile) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "transfer",
+    "indication": "Rujukan produk APPL 2026: Transfer Blood Bag 300 ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "double",
+    "indication": "Rujukan produk APPL 2026: Double Blood Bag CPDA-1 450 ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "triple",
+    "indication": "Rujukan produk APPL 2026: Triple Blood Bag CPD 450 ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "microdrip",
+    "indication": "Rujukan produk APPL 2026: Microdrip Chamber Solution Administration Set (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "intravenous",
+    "indication": "Rujukan produk APPL 2026: Intravenous Infusion Set with Needle Free System (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "plaque",
+    "indication": "Rujukan produk APPL 2026: Plaque Disclosing Dye (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "microscope",
+    "indication": "Rujukan produk APPL 2026: Microscope Glass Slide (Frosted End) (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "catheter",
+    "indication": "Rujukan produk APPL 2026: Catheter Foley 2 Way Balloon Size 12Fr: 5cc - 10cc (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "chemotherapy",
+    "indication": "Rujukan produk APPL 2026: Chemotherapy Gloves Size 5.5 (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "feeding",
+    "indication": "Rujukan produk APPL 2026: Feeding Tube Size 05 Fg (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ryles",
+    "indication": "Rujukan produk APPL 2026: Ryles Tube Size 12 Fg (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "adult",
+    "indication": "Rujukan produk APPL 2026: Adult Urine Bag (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "balance",
+    "indication": "Rujukan produk APPL 2026: Balance Salt Solution (BSS) 500ml (Kategori B - Produk Bukan Ubat). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori B - Produk Bukan Ubat",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "alcohol",
+    "indication": "Rujukan produk APPL 2026: Alcohol 96% (For Internal Use Only) (Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "liquid",
+    "indication": "Rujukan produk APPL 2026: Liquid Hydrogen Peroxide 130 Volume BP (Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ethyl",
+    "indication": "Rujukan produk APPL 2026: Ethyl Chloride 100 ml Spray (Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "aeroplast",
+    "indication": "Rujukan produk APPL 2026: Aeroplast Plastic Surgical Spray (Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori C - Produk Mudah Terbakar & Produk Cecair (Ubat-ubatan)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "phenobarbitone",
+    "indication": "Rujukan produk APPL 2026: Phenobarbitone 30 mg Tablet (Kategori D - Produk Psikotropik & Dadah Berbahaya). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori D - Produk Psikotropik & Dadah Berbahaya",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "thiopental",
+    "indication": "Rujukan produk APPL 2026: Thiopental Sodium 500 mg Injection (Kategori D - Produk Psikotropik & Dadah Berbahaya). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori D - Produk Psikotropik & Dadah Berbahaya",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "pethidine",
+    "indication": "Rujukan produk APPL 2026: Pethidine HCl 50 mg / ml Injection (Kategori D - Produk Psikotropik & Dadah Berbahaya). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori D - Produk Psikotropik & Dadah Berbahaya",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tetanus",
+    "indication": "Rujukan produk APPL 2026: Tetanus Toxoid Injection (10 Doses) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "haemophilus",
+    "indication": "Rujukan produk APPL 2026: Haemophilus Influenza Type B Conjugate Vaccine Injection (1 Dose) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "measles",
+    "indication": "Rujukan produk APPL 2026: Measles, Mumps and Rubella (MMR) Vaccine Injection (2 Doses) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "hepatitis",
+    "indication": "Rujukan produk APPL 2026: Hepatitis B Vaccine Injection (Paeds) (1 Dose) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "meningococcal",
+    "indication": "Rujukan produk APPL 2026: Meningococcal A, C, Y, W 135 Vaccine Injection (1 Dose) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "typhoid",
+    "indication": "Rujukan produk APPL 2026: Typhoid Vaccine Injection (1 Dose) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "diphtheria",
+    "indication": "Rujukan produk APPL 2026: Diphtheria, Tetanus, Pertussis, (Acellular, component), Hepatitis B (rDNA), Poliomyelitis (Inactivated) and Haemophilus Influenzae Type B Conjugate Vaccine (adsorbed) (DTaP-IPV-HB-Hib) Injection (1 Dose) (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "dinoprostone",
+    "indication": "Rujukan produk APPL 2026: Dinoprostone (Prostagladin E2) 3 mg Vaginal Tablet (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "atracurium",
+    "indication": "Rujukan produk APPL 2026: Atracurium Besylate 10 mg / ml in 2.5 ml Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "oxytocin",
+    "indication": "Rujukan produk APPL 2026: Oxytocin 5 units & Ergometrine Maleate 0.5 mg / ml Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "filgrastim",
+    "indication": "Rujukan produk APPL 2026: Filgrastim (G-CSF) 30 MU / ml Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "suxamethonium",
+    "indication": "Rujukan produk APPL 2026: Suxamethonium Chloride 50 mg / ml lnjection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "anti",
+    "indication": "Rujukan produk APPL 2026: Anti RhD Gamma Globulin 250 mcg / 2 ml Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "amphotericin",
+    "indication": "Rujukan produk APPL 2026: Amphotericin B 50 mg Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "octreotide",
+    "indication": "Rujukan produk APPL 2026: Octreotide 0.1 mg / ml Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "erythropoietin",
+    "indication": "Rujukan produk APPL 2026: Erythropoietin Human Recombinant Alfa 4000 IU Prefilled Syringe (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "recombinant",
+    "indication": "Rujukan produk APPL 2026: Recombinant Factor VIII 250 IU Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tuberculin",
+    "indication": "Rujukan produk APPL 2026: Tuberculin PPD Injection (Kategori E - Produk Sejuk & Sejuk Beku). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori E - Produk Sejuk & Sejuk Beku",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "compound",
+    "indication": "Rujukan produk APPL 2026: Compound Sodium Lactate (Hartmann's Solution) (Kategori F - Produk Penghantaran Terus (Ubat-ubatan)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori F - Produk Penghantaran Terus (Ubat-ubatan)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "cotton",
+    "indication": "Rujukan produk APPL 2026: Cotton Wool 0.6g (Balls) (Kategori G - Produk Pukal (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori G - Produk Pukal (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "petri",
+    "indication": "Rujukan produk APPL 2026: Petri Dishes (Kategori G - Produk Pukal (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori G - Produk Pukal (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "surgical",
+    "indication": "Rujukan produk APPL 2026: Surgical Latex Rubber Glove (Powdered) Size 5.5 (Kategori G - Produk Pukal (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori G - Produk Pukal (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "dental",
+    "indication": "Rujukan produk APPL 2026: Dental Stone (Kategori H - Produk Pergigian). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori H - Produk Pergigian",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "azathioprine",
+    "indication": "Rujukan produk APPL 2026: Azathioprine 50 mg Tablet (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "fluorouracil",
+    "indication": "Rujukan produk APPL 2026: Fluorouracil 1 g / 20 ml Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ifosfamide",
+    "indication": "Rujukan produk APPL 2026: Ifosfamide 1 g Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "methotrexate",
+    "indication": "Rujukan produk APPL 2026: Methotrexate 25 mg / ml Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "bleomycin",
+    "indication": "Rujukan produk APPL 2026: Bleomycin 15 mg Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "epirubicin",
+    "indication": "Rujukan produk APPL 2026: Epirubicin 50 mg Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "vincristine",
+    "indication": "Rujukan produk APPL 2026: Vincristine Sulphate 1 mg / ml Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "doxorubicin",
+    "indication": "Rujukan produk APPL 2026: Doxorubicin HCl 50 mg Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "l-asparaginase",
+    "indication": "Rujukan produk APPL 2026: L-Asparaginase 10,000 IU Injection (Kategori I - Produk Sitotoksik). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori I - Produk Sitotoksik",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "austin",
+    "indication": "Rujukan produk APPL 2026: Austin Moore Narrow Stem Stainless Steel (Head Size Range: 38 mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "hexagonal",
+    "indication": "Rujukan produk APPL 2026: Hexagonal Bolts, Length 22mm (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "ender",
+    "indication": "Rujukan produk APPL 2026: Ender Nails 4.5 mm (Length Range: 420 mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "kuntcher",
+    "indication": "Rujukan produk APPL 2026: Kuntcher Nails 10.0 mm (Length Range: 20 cm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "broad",
+    "indication": "Rujukan produk APPL 2026: Broad Self Compression Plate 4.5 mm (Holes Range: 4) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "buttress",
+    "indication": "Rujukan produk APPL 2026: Buttress T-Plate 4.5mm (Hole Range: 4) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "butress",
+    "indication": "Rujukan produk APPL 2026: Butress L-Plate (Right Angled) 4.5 mm (Hole Range: 3) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "curved",
+    "indication": "Rujukan produk APPL 2026: Curved Reconstruction Plate 3.5mm (Holes Range: 8) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "clover",
+    "indication": "Rujukan produk APPL 2026: Clover Leaf Plate 3.5 mm (Hole Range: 3) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "cobra",
+    "indication": "Rujukan produk APPL 2026: Cobra Head Plate 4.5 mm (Hole Range: 8) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "condylar",
+    "indication": "Rujukan produk APPL 2026: Condylar Butress Plate (Left Angled) 4.5 mm (Hole Range: 7) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "carbon",
+    "indication": "Rujukan produk APPL 2026: Carbon External Fixator Dia. 11.0mm Connecting Bar, Length 100mm (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "self",
+    "indication": "Rujukan produk APPL 2026: Self Compression Plate 3.5mm (Hole Range: 4) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "epiphysis",
+    "indication": "Rujukan produk APPL 2026: Epiphysis Mini Plates 2.0 mm (Range: Left L-Obligue) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "large",
+    "indication": "Rujukan produk APPL 2026: Large T-Plate 4.5 mm (Hole Range: 3) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "lateral",
+    "indication": "Rujukan produk APPL 2026: Lateral Tibia Plate (Left Angled) 4.5 mm (Hole Range: 5) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "lc-self",
+    "indication": "Rujukan produk APPL 2026: LC-Self Compression Plate 3.5 mm (Hole Range: 2) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "limited",
+    "indication": "Rujukan produk APPL 2026: Limited Contact - Broad Self Compression Plate 4.5 mm (Holes Range: 7) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "narrow",
+    "indication": "Rujukan produk APPL 2026: Narrow Self Compression Plate 4.5 mm (Holes Range: 2) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "quarter",
+    "indication": "Rujukan produk APPL 2026: Quarter Tubular Plate 2.7 mm (Hole Range: 3) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "straight",
+    "indication": "Rujukan produk APPL 2026: Straight Reconstruction Plate 3.5mm (Hole Range: 20) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "semi-tubular",
+    "indication": "Rujukan produk APPL 2026: Semi-Tubular Plate 4.5 mm (Hole Range: 2) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "small",
+    "indication": "Rujukan produk APPL 2026: Small T-Plate (Obligue Angled) 3.5 mm (Hole Range: 3) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "spoon",
+    "indication": "Rujukan produk APPL 2026: Spoon Plate 4.5 mm (Hole Range: 5) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "steinmann",
+    "indication": "Rujukan produk APPL 2026: Steinmann Pins 3.5mm With Trocar Tip (Length Range: 150mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "supracondylar",
+    "indication": "Rujukan produk APPL 2026: Supracondylar Plates 95 Degress (Hole Range: 6) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "rush",
+    "indication": "Rujukan produk APPL 2026: Rush Pins 2.4 mm (Length Range: 25 mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "bone",
+    "indication": "Rujukan produk APPL 2026: Bone Screw Washers (Range: Outer 7.0 mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "schanz",
+    "indication": "Rujukan produk APPL 2026: Schanz Screws 4.0mm (Length Range: 125mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "external",
+    "indication": "Rujukan produk APPL 2026: External Fixator Dia. 8.0mm Connecting Bar, Length 100mm (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "thompson",
+    "indication": "Rujukan produk APPL 2026: Thompson Standard Stem Stainless Steel (Head Size Range: 38mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tube",
+    "indication": "Rujukan produk APPL 2026: Tube to Pin Clamp, Connection Schanz Screw 5.0mm to 11.0mm Tube (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "cerclage",
+    "indication": "Rujukan produk APPL 2026: Cerclage Wires, Length 10 Meters (Diameter Range: 1.0mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "tulang",
+    "indication": "Rujukan produk APPL 2026: Tulang Gantian Hydroxyapatite Size SM 2cc (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "calibrated",
+    "indication": "Rujukan produk APPL 2026: Calibrated Guide Wires, 2.5mm, Length 230mm (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
+  },
+  {
+    "drugKey": "kirchner",
+    "indication": "Rujukan produk APPL 2026: Kirchner Wires 0.9mm, Trocar Tip Single (Length Range: 150mm) (Kategori L - Produk Implan (Bukan Ubat)). Sahkan indikasi klinikal khusus melalui FUKKM / NPRA.",
+    "fukkmStatus": "Kategori L - Produk Implan (Bukan Ubat)",
+    "source": "APPL Product List (APL) 2026"
   }
 ]

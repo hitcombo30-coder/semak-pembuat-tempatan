@@ -43,6 +43,13 @@ function indexContracts(list) {
       item,
       brand: row.brand || row.jenama || "",
       mal,
+      kodProduk: row.kodProduk || "",
+      packaging: row.packaging || "",
+      sku: row.sku || "",
+      moq: row.moq || "",
+      priceRm: row.priceRm || "",
+      supplyDate: row.supplyDate || "",
+      notes: row.notes || "",
       contractNo: row.contractNo || "",
       contractStart: row.contractStart || "",
       contractEnd: row.contractEnd || "",
@@ -228,7 +235,7 @@ function render() {
     ? state.contractsList.filter((c) => {
         const hasLocalMatch = state.products.some((p) => productMatchesContract(p, c));
         if (hasLocalMatch) return false;
-        const cHay = [c.item, c.brand, c.mal, c.contractNo, c.supplier, c.manufacturer, c.fukkmGroup, c.status].join(" ").toLowerCase();
+        const cHay = [c.item, c.brand, c.mal, c.kodProduk, c.contractNo, c.supplier, c.manufacturer, c.fukkmGroup, c.status, c.notes].join(" ").toLowerCase();
         return terms.every((t) => cHay.includes(t));
       })
     : [];
@@ -247,10 +254,11 @@ function render() {
 
     const contractHtml = c
       ? `<div class="panel panel-contract">
-          <strong>3. Status Kontrak:</strong><br/>
-          No. Kontrak: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
-          Jenama/Pengilang Kontrak: <strong>${c.brand || "-"}</strong> (${c.manufacturer || "-"})<br/>
-          Status: <strong>${c.status || "-"}</strong> • Risiko Bekalan: <strong>${c.risk || "-"}</strong>
+          <strong>3. Status Kontrak / APPL:</strong><br/>
+          No. Kontrak / Rujukan: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
+          Jenama/Pengilang: <strong>${c.brand || "-"}</strong> (${c.manufacturer || "-"})<br/>
+          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Pembungkusan/SKU: <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • Harga/SKU: <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
+          Status: <strong>${c.status || "-"}</strong> • Risiko / Catatan: <strong>${c.risk || "-"}</strong>
         </div>`
       : `<div class="panel panel-contract">
           <strong>3. Status Kontrak:</strong> Tiada padanan dalam snapshot kontrak semasa (boleh import CSV/JSON jika ada fail eksport).
@@ -331,9 +339,12 @@ function render() {
         ${bbHtml}
 
         <div class="panel panel-contract">
-          <strong>3. Status Kontrak:</strong><br/>
-          No. Kontrak: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
-          Status: <strong>${c.status || "-"}</strong> • Risiko Bekalan: <strong>${c.risk || "-"}</strong>
+          <strong>3. Status Kontrak / APPL:</strong><br/>
+          No. Kontrak / Rujukan: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong><br/>
+          Pembekal: <strong>${c.supplier || "-"}</strong> • Pengilang: <strong>${c.manufacturer || "-"}</strong><br/>
+          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Pembungkusan/SKU: <strong>${c.packaging || "-"}</strong> (${c.sku || "-"}, MOQ: ${c.moq || "-"}) • Harga/SKU: <strong>${c.priceRm ? "RM " + c.priceRm : "-"}</strong><br/>` : ""}
+          ${c.supplyDate ? `Tarikh Pembekalan / Kuatkuasa: <strong>${c.supplyDate}</strong><br/>` : ""}
+          Status: <strong>${c.status || "-"}</strong> • Risiko / Catatan: <strong>${c.risk || "-"}</strong>
         </div>
 
         <div class="panel panel-links">
