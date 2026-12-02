@@ -3,6 +3,7 @@ const LOCAL_OVERRIDE_KEY = "semak_open_bluebook_overrides_v1";
 
 const state = {
   baseData: [],
+  openBluebookSeed: [],
   liveContractData: [],
   data: [],
   overrides: {},
@@ -55,12 +56,24 @@ function saveOverrides() {
   } catch {}
 }
 
+function findSeedMatch(item) {
+  const hay = `${item.title} ${item.subtitle || ""} ${item.fukkmStatus || ""}`.toLowerCase();
+  for (const s of state.openBluebookSeed) {
+    const key = (s.matchKey || "").toLowerCase().trim();
+    if (key && hay.includes(key)) {
+      return s;
+    }
+  }
+  return null;
+}
+
 function enrichItem(item) {
   const ov = state.overrides[item.id] || {};
+  const seed = findSeedMatch(item);
   return {
     ...item,
-    fukkmStatus: ov.fukkmStatus || item.fukkmStatus || "",
-    indication: ov.indication || item.indication || ""
+    fukkmStatus: ov.fukkmStatus || item.fukkmStatus || (seed ? seed.fukkmStatus : "") || "",
+    indication: ov.indication || item.indication || (seed ? seed.indication : "") || ""
   };
 }
 
@@ -125,8 +138,8 @@ function mapContractRows(rows) {
     const origin = detectOriginFromText(`${mfr} ${country}`);
 
     return {
-      id: `C-${idx + 1}`,
-      cat: "Kontrak Aktif (Live)",
+      id: `C-LIVE-${idx + 1}`,
+      cat: "Kontrak Aktif (Sheet)",
       origin,
       title,
       subtitle,
@@ -173,7 +186,7 @@ async function syncLiveSheet() {
     els.liveSyncBadge.className = "sync-pill live-ok";
     render();
   } catch (err) {
-    els.liveSyncBadge.textContent = "Live gagal (semak akses link)";
+    els.liveSyncBadge.textContent = "Live gagal (guna data sedia ada)";
     els.liveSyncBadge.className = "sync-pill live-err";
     render();
   }
@@ -182,9 +195,15 @@ async function syncLiveSheet() {
 async function init() {
   state.overrides = loadOverrides();
   try {
-    const res = await fetch("./data/products.json");
-    if (!res.ok) throw new Error("Gagal memuatkan data");
-    state.baseData = await res.json();
+    const [prodRes, bbRes] = await Promise.all([
+      fetch("./data/products.json"),
+      fetch("./data/open_bluebook.json").catch(() => null)
+    ]);
+    if (!prodRes.ok) throw new Error("Gagal memuatkan data");
+    state.baseData = await prodRes.json();
+    if (bbRes && bbRes.ok) {
+      state.openBluebookSeed = await bbRes.json();
+    }
     rebuildCombinedData();
     render();
     syncLiveSheet();
@@ -262,7 +281,7 @@ function closeModal() {
 function applyExternalBluebookRows(rows) {
   let matchedCount = 0;
   for (const r of rows) {
-    const keyName = (r.item || r.title || r.drug || r.name || "").toLowerCase().trim();
+    const keyName = (r.item || r.title || r.drug || r.name || r.matchkey || "").toLowerCase().trim();
     const regKey = (r.regno || r.mal || "").toLowerCase().trim();
     const fukkmVal = (r.fukkm || r.fukkmstatus || r.formulary || "").trim();
     const indVal = (r.indication || r.indikasi || "").trim();
@@ -343,7 +362,7 @@ function render() {
   if (!q) {
     els.statusBanner.className = "status-banner status-idle";
     els.statusTitle.textContent = `${filteredPool.length.toLocaleString()} rekod tersedia`;
-    els.statusDesc.textContent = "Taip kata kunci untuk menyemak Pembuat Tempatan / Luar Negara, data kontrak Live Sheet, dan Open Bluebook.";
+    els.statusDesc.textContent = "Taip kata kunci untuk menyemak Pembuat Tempatan / Luar Negara, 3.Kontrak Ubat Aktif, dan Open Bluebook.";
     els.quest3Helper.classList.remove("hidden");
     els.resultsList.innerHTML = "";
     return;
@@ -385,7 +404,7 @@ function render() {
   els.resultsList.innerHTML = limited.map((item, idx) => {
     const isForeign = item.origin === "LUAR NEGARA";
     const originBadgeClass = isForeign ? "badge badge-foreign" : "badge badge-local";
-    const fukkmBadgeText = item.fukkmStatus ? `FUKKM: ${item.fukkmStatus}` : "FUKKM: Menunggu data";
+    const fukkmBadgeText = item.fukkmStatus ? `FUKKM: ${item.fukkmStatus}` : "FUKKM: Belum diisi";
     const indicationText = item.indication
       ? `Indikasi (Open Bluebook): ${item.indication}`
       : "Indikasi (Open Bluebook): Belum diisi — klik 'Lihat Butiran & Bluebook' untuk isi/kemas kini.";
@@ -516,9 +535,9 @@ els.langBtn.addEventListener("click", () => {
   state.lang = state.lang === "ms" ? "en" : "ms";
   els.langBtn.textContent = state.lang === "ms" ? "EN" : "MS";
   if (state.lang === "en") {
-    els.searchInput.placeholder = "Type product name, active ingredient, indication, MAL no., supplier, or manufacturer...";
+    els.searchInput.placeholder = "Type product name, active ingredient, FUKKM/indication, MAL no., supplier, or manufacturer...";
   } else {
-    els.searchInput.placeholder = "Taip nama produk, bahan aktif, indikasi, no. MAL, pembekal, atau pengilang...";
+    els.searchInput.placeholder = "Taip nama produk, bahan aktif, FUKKM/indikasi, no. MAL, pembekal, atau pengilang...";
   }
   render();
 });

@@ -1,0 +1,32 @@
+[
+  {
+    "matchKey": "Abiraterone Acetate 250mg",
+    "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Endocrine Therapy",
+    "indication": "Rujukan terbuka (Open Bluebook): Semak indikasi klinikal & kelulusan FUKKM/formulari semasa pada item berkaitan.",
+    "sourceNote": "Disediakan daripada data Excel & Sheet 3.Kontrak Ubat Aktif"
+  },
+  {
+    "matchKey": "Acetylcysteine",
+    "fukkmStatus": "Various > All Other Therapeutic Products",
+    "indication": "Rujukan terbuka (Open Bluebook): Semak indikasi klinikal & kelulusan FUKKM/formulari semasa pada item berkaitan.",
+    "sourceNote": "Disediakan daripada data Excel & Sheet 3.Kontrak Ubat Aktif"
+  },
+  {
+    "matchKey": "Acitretin",
+    "fukkmStatus": "Dermatologicals > Antipsoriatics",
+    "indication": "Rujukan terbuka (Open Bluebook): Semak indikasi klinikal & kelulusan FUKKM/formulari semasa pada item berkaitan.",
+    "sourceNote": "Disediakan daripada data Excel & Sheet 3.Kontrak Ubat Aktif"
+  },
+  {
+    "matchKey": "Adalimumab",
+    "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Immunosuppresants",
+    "indication": "Rujukan terbuka (Open Bluebook): Semak indikasi klinikal & kelulusan FUKKM/formulari semasa pada item berkaitan.",
+    "sourceNote": "Disediakan daripada data Excel & Sheet 3.Kontrak Ubat Aktif"
+  },
+  {
+    "matchKey": "Afatinib",
+    "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
+    "indication": "Rujukan terbuka (Open Bluebook): Semak indikasi klinikal & kelulusan FUKKM/formulari semasa pada item berkaitan.",
+    "sourceNote": "Disediakan daripada data Excel & Sheet 3.Kontrak Ubat Aktif"
+  }
+]

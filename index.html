@@ -12,7 +12,7 @@
       <div class="header-top">
         <div>
           <h1>Semak Pembuat Tempatan</h1>
-          <p class="subtitle">Carian pantas item &amp; pengilang (Tempatan / Luar Negara) + Open Bluebook + Live Sheet</p>
+          <p class="subtitle">Data Excel Tempatan/MDA + 3.Kontrak Ubat Aktif (Live Sheet) + Open Bluebook</p>
         </div>
         <div class="header-actions">
           <button id="syncLiveBtn" class="btn btn-primary" type="button">↻ Sync Live Sheet</button>
@@ -33,16 +33,16 @@
           id="liveSheetUrlInput"
           type="url"
           value="https://docs.google.com/spreadsheets/d/1YtAA_9agBmlRvVsaKJCHY3rZwRTIZWOfwyR4-ZfiIxM/export?format=csv&gid=659138877"
-          placeholder="URL eksport CSV Google Sheets kontrak/data..."
+          placeholder="URL eksport CSV Google Sheets 3.Kontrak Ubat Aktif..."
         />
-        <span id="liveSyncBadge" class="sync-pill">Data Asas Sedia</span>
+        <span id="liveSyncBadge" class="sync-pill">Data Asas + Seed Dimuatkan</span>
       </div>
 
       <div class="search-box">
         <input
           id="searchInput"
           type="text"
-          placeholder="Taip nama produk, bahan aktif, indikasi, no. MAL, pembekal, atau pengilang..."
+          placeholder="Taip nama produk, bahan aktif, FUKKM/indikasi, no. MAL, pembekal, atau pengilang..."
           autocomplete="off"
         />
         <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
@@ -53,7 +53,7 @@
           <button class="chip active" data-cat="ALL" type="button">Semua</button>
           <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
           <button class="chip" data-cat="Peranti / Produk MDA" type="button">Peranti / Produk MDA</button>
-          <button class="chip" data-cat="Kontrak Aktif (Live)" type="button">Kontrak Aktif (Live)</button>
+          <button class="chip" data-cat="Kontrak Aktif (Sheet)" type="button">Kontrak Aktif</button>
         </div>
         <div class="filters" id="originFilterGroup">
           <button class="chip chip-sm active" data-origin="ALL" type="button">Semua Asal</button>
@@ -69,7 +69,7 @@
       <div class="status-title" id="statusTitle">Sedia untuk carian</div>
       <div class="status-desc" id="statusDesc">Memuatkan senarai produk...</div>
       <div class="open-bb-note">
-        <strong>Open Bluebook &amp; Indikasi:</strong> Tiada pelayan *scraping* automatik ke pangkalan data tertutup/diselenggara; anda boleh menyumbang/mengimport set data **Open Bluebook** (CSV/JSON) yang dikongsi secara terbuka atau mengisi indikasi terus pada item (disimpan dalam browser &amp; boleh dieksport).
+        <strong>Open Bluebook &amp; Data Kontrak:</strong> Set data asas daripada fail Excel &amp; <em>3.Kontrak Ubat Aktif</em> serta fail terbuka <code>data/open_bluebook.json</code> sudah dimuatkan siap-siap. Anda boleh menyumbang/mengedit indikasi pada mana-mana item dan mengeksportnya sebagai fail terbuka untuk dikongsi.
       </div>
       <div id="quest3Helper" class="quest3-helper hidden">
         <span>Semak terus di portal rasmi NPRA:</span>
@@ -95,9 +95,9 @@
       <div class="edit-fukkm-box">
         <div class="edit-fukkm-title">Kemas Kini Open Bluebook / FUKKM &amp; Indikasi</div>
         <label class="field-label" for="fukkmInput">Status FUKKM / Formulari</label>
-        <input id="fukkmInput" class="field-input" type="text" placeholder="Contoh: FUKKM / Kategori A / Hospital" />
+        <input id="fukkmInput" class="field-input" type="text" placeholder="Contoh: Antineoplastic Agents / FUKKM" />
         <label class="field-label" for="indicationInput">Indikasi (Open Bluebook / Rujukan)</label>
-        <textarea id="indicationInput" class="field-textarea" rows="3" placeholder="Masukkan indikasi klinikal / kegunaan produk..."></textarea>
+        <textarea id="indicationInput" class="field-textarea" rows="3" placeholder="Masukkan indikasi klinikal / nota rujukan terbuka..."></textarea>
         <div class="edit-actions">
           <button id="saveFukkmBtn" class="btn btn-primary" type="button">Simpan ke Browser</button>
           <button id="exportJsonBtn" class="btn btn-secondary" type="button">Eksport JSON Open Bluebook</button>
