@@ -3,6 +3,7 @@ const QUEST3_URL = "https://quest3plus.bpfk.gov.my/pmo2/index.php";
 
 const state = {
   products: [],
+  contractsList: [],
   contractByMal: new Map(),
   contractByName: [],
   bluebookList: [],
@@ -33,20 +34,27 @@ function normKey(s) {
 function indexContracts(list) {
   const malMap = new Map();
   const nameArr = [];
+  const cleanList = [];
+
   for (const row of list) {
     const item = row.item || row.nama || row.jenama || "";
     const mal = row.mal || row.regNo || "";
     const entry = {
       item,
+      brand: row.brand || row.jenama || "",
       mal,
       contractNo: row.contractNo || "",
+      contractStart: row.contractStart || "",
       contractEnd: row.contractEnd || "",
       status: row.status || "AKTIF",
       supplier: row.supplier || "",
+      manufacturer: row.manufacturer || "",
       fukkmGroup: row.fukkmGroup || "",
       risk: row.risk || ""
     };
     if (!item && !mal) continue;
+    cleanList.push(entry);
+
     if (mal) {
       malMap.set(normKey(mal), entry);
       const baseMal = normKey(mal).slice(0, 12);
@@ -56,9 +64,11 @@ function indexContracts(list) {
       nameArr.push({ key: item.toLowerCase(), entry });
     }
   }
+
+  state.contractsList = cleanList;
   state.contractByMal = malMap;
   state.contractByName = nameArr;
-  els.contractPill.textContent = `Kontrak: ${nameArr.length} rekod dimuatkan`;
+  els.contractPill.textContent = `Kontrak: ${cleanList.length} rekod dimuatkan`;
   els.contractPill.className = "pill ok";
 }
 
@@ -111,11 +121,14 @@ function handleContractImport(file) {
       headers.forEach((h, idx) => { r[h] = vals[idx] || ""; });
       return {
         item: r["item"] || r["nama ubat di dalam phis"] || r["jenama"] || "",
+        brand: r["jenama"] || "",
         mal: r["no. pendaftaran produk"] || r["no. pendaftaran"] || "",
         contractNo: r["no kontrak"] || "",
+        contractStart: r["kontrak mula"] || r["kontrak mula "] || "",
         contractEnd: r["kontrak tamat"] || "",
         status: r["status kontrak semasa"] || r["status pembaharuan (indikator warna)"] || "AKTIF",
         supplier: r["pembekal"] || "",
+        manufacturer: r["buatan/ pengilang"] || "",
         fukkmGroup: r["fukkm system/group"] || r["status pool"] || "",
         risk: r["risiko jurang bekalan (semakan)"] || ""
       };
@@ -144,8 +157,8 @@ function findContractForItem(item) {
   return null;
 }
 
-function findBluebookForItem(item) {
-  const hay = `${item.title} ${item.subtitle}`.toLowerCase();
+function findBluebookByText(textStr) {
+  const hay = String(textStr || "").toLowerCase();
   for (const bb of state.bluebookList) {
     const k = String(bb.drugKey || "").toLowerCase().trim();
     if (k && hay.includes(k)) {
@@ -153,6 +166,18 @@ function findBluebookForItem(item) {
     }
   }
   return null;
+}
+
+function productMatchesContract(p, c) {
+  const pMal = normKey(p.malNo || p.regNo);
+  const cMal = normKey(c.mal);
+  if (pMal && cMal && (pMal === cMal || pMal.slice(0, 12) === cMal.slice(0, 12))) {
+    return true;
+  }
+  const firstWord = (re.split ? "" : "");
+  const cWord = (c.item || "").toLowerCase().split(/[\s/+]+/)[0] || "";
+  const pHay = `${p.title || ""} ${p.subtitle || ""}`.toLowerCase();
+  return cWord.length >= 4 && pHay.includes(cWord);
 }
 
 async function init() {
@@ -186,26 +211,38 @@ function render() {
 
   if (!q) {
     els.statusTitle.textContent = `${pool.length.toLocaleString()} rekod pembuat tempatan tersedia`;
-    els.statusDesc.textContent = "Taip kata kunci untuk memaparkan maklumat Pembuat Tempatan (Excel), Kontrak, Open Bluebook, serta pautan FUKKM & NPRA.";
+    els.statusDesc.textContent = "Taip kata kunci untuk memaparkan maklumat Pembuat Tempatan (Excel), Kontrak (termasuk ubat kontrak yang tiada dalam Excel pembuat tempatan), Open Bluebook, serta pautan FUKKM & NPRA.";
     els.resultsList.innerHTML = "";
     return;
   }
 
   const terms = q.split(/\s+/).filter(Boolean);
-  const matches = pool.filter((p) => {
+
+  const prodMatches = pool.filter((p) => {
     const hay = [p.title, p.subtitle, p.manufacturer, p.address, p.holder, p.regNo, p.cat].join(" ").toLowerCase();
     return terms.every((t) => hay.includes(t));
   });
 
-  els.statusTitle.textContent = `${matches.length.toLocaleString()} hasil ditemui untuk "${state.query.trim()}"`;
-  els.statusDesc.textContent = matches.length > 0
-    ? "Setiap kad memaparkan data Pembuat Tempatan (Excel), Kontrak, Open Bluebook, serta pautan FUKKM & NPRA."
-    : "Tiada padanan dalam senarai pembuat tempatan bagi kata kunci ini.";
+  // Also check contract records that match the search terms and have NO matching record in local manufacturer Excel
+  const contractOnlyMatches = (state.cat === "ALL" || state.cat === "Farmaseutikal")
+    ? state.contractsList.filter((c) => {
+        const hasLocalMatch = state.products.some((p) => productMatchesContract(p, c));
+        if (hasLocalMatch) return false;
+        const cHay = [c.item, c.brand, c.mal, c.contractNo, c.supplier, c.manufacturer, c.fukkmGroup, c.status].join(" ").toLowerCase();
+        return terms.every((t) => cHay.includes(t));
+      })
+    : [];
 
-  const limited = matches.slice(0, 50);
-  els.resultsList.innerHTML = limited.map((item) => {
+  const totalCount = prodMatches.length + contractOnlyMatches.length;
+
+  els.statusTitle.textContent = `${totalCount.toLocaleString()} hasil ditemui untuk "${state.query.trim()}"`;
+  els.statusDesc.textContent = totalCount > 0
+    ? `Memaparkan ${prodMatches.length} rekod pembuat tempatan (Excel) dan ${contractOnlyMatches.length} rekod kontrak sahaja (tiada dalam Excel pembuat tempatan).`
+    : "Tiada padanan dalam senarai pembuat tempatan atau rekod kontrak bagi kata kunci ini.";
+
+  const prodCardsHtml = prodMatches.slice(0, 50).map((item) => {
     const c = findContractForItem(item);
-    const bb = findBluebookForItem(item);
+    const bb = findBluebookByText(`${item.title} ${item.subtitle}`);
     const fukkmLabel = (c && c.fukkmGroup) || (bb && bb.fukkmStatus) || "Semak di Portal FUKKM";
 
     const contractHtml = c
@@ -260,6 +297,56 @@ function render() {
       </article>
     `;
   }).join("");
+
+  const contractOnlyCardsHtml = contractOnlyMatches.slice(0, 50).map((c) => {
+    const bb = findBluebookByText(`${c.item} ${c.brand}`);
+    const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || "Semak di Portal FUKKM";
+
+    const bbHtml = bb
+      ? `<div class="panel panel-bb">
+          <strong>2. Indikasi (Open Bluebook):</strong> ${bb.indication || "-"}<br/>
+          <span style="font-size:0.78rem;opacity:0.85;">Sumber: ${bb.source || "Open Bluebook"}</span>
+        </div>`
+      : `<div class="panel panel-bb">
+          <strong>2. Indikasi (Open Bluebook):</strong> Tiada entri indikasi sepadan dalam fail Open Bluebook semasa.
+        </div>`;
+
+    return `
+      <article class="card">
+        <div class="card-header">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-cat">REKOD KONTRAK SAHAJA</span>
+            <span class="badge badge-cat">Farmaseutikal</span>
+          </div>
+          <span style="font-size:0.8rem;color:#64748b;">${c.mal || "-"}</span>
+        </div>
+
+        <h3 class="card-title">${c.item || c.brand}</h3>
+        ${c.brand ? `<div class="card-sub">Jenama: ${c.brand}</div>` : ""}
+
+        <div class="panel panel-mfr">
+          <strong>1. Pembuat Tempatan (Excel):</strong> Tiada dalam senarai Excel pembuat tempatan (pengilang kontrak direkodkan: <strong>${c.manufacturer || "-"}</strong>).
+        </div>
+
+        ${bbHtml}
+
+        <div class="panel panel-contract">
+          <strong>3. Status Kontrak:</strong><br/>
+          No. Kontrak: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
+          Status: <strong>${c.status || "-"}</strong> • Risiko Bekalan: <strong>${c.risk || "-"}</strong>
+        </div>
+
+        <div class="panel panel-links">
+          <strong>4. FUKKM &amp; NPRA:</strong>
+          <span class="badge badge-cat">${fukkmLabel}</span>
+          <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Buka Portal FUKKM ↗</a>
+          <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Semak Quest3+ NPRA ↗</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  els.resultsList.innerHTML = prodCardsHtml + contractOnlyCardsHtml;
 }
 
 els.importContractBtn.addEventListener("click", () => els.contractFileInput.click());
