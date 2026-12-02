@@ -211,7 +211,8 @@ function render() {
     const contractHtml = c
       ? `<div class="panel panel-contract">
           <strong>3. Status Kontrak:</strong><br/>
-          No. Kontrak: <strong>${c.contractNo || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
+          No. Kontrak: <strong>${c.contractNo || "-"}</strong> • Mula: <strong>${c.contractStart || "-"}</strong> • Tamat: <strong>${c.contractEnd || "-"}</strong> • Pembekal: <strong>${c.supplier || "-"}</strong><br/>
+          Jenama/Pengilang Kontrak: <strong>${c.brand || "-"}</strong> (${c.manufacturer || "-"})<br/>
           Status: <strong>${c.status || "-"}</strong> • Risiko Bekalan: <strong>${c.risk || "-"}</strong>
         </div>`
       : `<div class="panel panel-contract">

@@ -922,5 +922,623 @@
     "indication": "Rujukan indikasi berkaitan (Afatinib Dimaleate 30mg Film-Coated Tablet). Sahkan indikasi klinikal penuh melalui rujukan FUKKM / NPRA.",
     "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
     "source": "Open Reference + Data Kontrak"
+  },
+  {
+    "drugKey": "iron sucrose",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ascorbic acid",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "folic acid",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "lignocaine",
+    "indication": "Anestetik setempat (local anaesthetic) untuk blok saraf, epidural, atau anestesia infiltrasi/serantau mengikut prosedur klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "urea",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "salicylic acid",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "adrenaline",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "montelukast",
+    "indication": "Bronkodilator, kortikosteroid sedutan, atau agen respiratori untuk asma dan COPD mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "albendazole",
+    "indication": "Anthelmintik / antiparasit untuk rawatan jangkitan cacing atau parasit usus/sistemik.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "alfuzosin",
+    "indication": "Agen urologi / hiperplasia prostat benigna (BPH) mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "allopurinol",
+    "indication": "Agen pengurusan hiperurisemia atau serangan gout mengikut garis panduan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "amikacin",
+    "indication": "Antibiotik / antiinfektif spektrum khusus atau sistemik untuk jangkitan bakteria yang sensitif mengikut garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "aqueous cream",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "beclometasone",
+    "indication": "Bronkodilator, kortikosteroid sedutan, atau agen respiratori untuk asma dan COPD mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "atropine",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "mometasone",
+    "indication": "Kortikosteroid untuk keradangan kulit, mata, telinga, atau sistemik yang sensitif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "glucose",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "balanced electrolyte",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "benzoic acid",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "benzyl benzoate",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ubidecarenone",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "bupivacaine",
+    "indication": "Anestetik setempat (local anaesthetic) untuk blok saraf, epidural, atau anestesia infiltrasi/serantau mengikut prosedur klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "calcium carbonate",
+    "indication": "Antasid / antiflatulen untuk melegakan pedih ulu hati, gastrik, dan kembung perut.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "calamine",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "carbamide",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "cefoperazone",
+    "indication": "Antibiotik / antiinfektif spektrum khusus atau sistemik untuk jangkitan bakteria yang sensitif mengikut garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "charcoal",
+    "indication": "Agen antidiarea atau adsorben gastrointestinal untuk melegakan cirit-birit akut/kronik mengikut indikasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "chloramphenicol",
+    "indication": "Antibiotik topikal/oftalmik/otik untuk jangkitan bakteria setempat pada kulit, mata, atau telinga.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "colchicine",
+    "indication": "Agen pengurusan hiperurisemia atau serangan gout mengikut garis panduan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "colistimethate",
+    "indication": "Antibiotik / antiinfektif spektrum khusus atau sistemik untuk jangkitan bakteria yang sensitif mengikut garis panduan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "crotamiton",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dexmedetomidine",
+    "indication": "Agen anestesia, sedasi, atau analgesia opioid/anestetik yang dikawal mengikut protokol klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dopamine",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dutasteride",
+    "indication": "Agen urologi / hiperplasia prostat benigna (BPH) mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "danazol",
+    "indication": "Agen hormon / ginekologi / endokrin untuk indikasi reproduktif atau hormon mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "deferasirox",
+    "indication": "Agen kelasi zat besi (iron chelator) untuk mengurangkan beban zat besi berlebihan akibat transfusi darah kronik.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "deferiprone",
+    "indication": "Agen kelasi zat besi (iron chelator) untuk mengurangkan beban zat besi berlebihan akibat transfusi darah kronik.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dextrose",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dihydrocodeine",
+    "indication": "Analgesik opioid untuk melegakan kesakitan sederhana hingga teruk mengikut indikasi klinikal & garis panduan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dimenhydrinate",
+    "indication": "Agen antiemetik / prokinetik / antivertigo untuk melegakan loya, muntah, atau simptom vestibular mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "dobutamine",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ephedrine",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "essential phospholipids",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "fluorodeoxyglucose",
+    "indication": "Radiofarmaseutikal / agen pengimejan diagnostik perubatan nuklear (contohnya imbasan PET/SPECT).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "fdg",
+    "indication": "Radiofarmaseutikal / agen pengimejan diagnostik perubatan nuklear (contohnya imbasan PET/SPECT).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "fluvoxamine",
+    "indication": "Antidepresan SSRI/SNRI untuk gangguan kemurungan, kebimbangan, atau OCD mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "febuxostat",
+    "indication": "Agen pengurusan hiperurisemia atau serangan gout mengikut garis panduan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "fentanyl",
+    "indication": "Agen anestesia, sedasi, atau analgesia opioid/anestetik yang dikawal mengikut protokol klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "fluphenazine",
+    "indication": "Antipsikotik untuk pengurusan gangguan psikotik seperti skizofrenia mengikut indikasi psikiatri.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "gelofusine",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "glycerin",
+    "indication": "Laksatif / pencahar untuk melegakan sembelit atau penyediaan usus mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "gamma benzene",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "glucosamine",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "granisetron",
+    "indication": "Antiemetik antagonis reseptor 5-HT3 untuk pencegahan/rawatan loya dan muntah (contohnya berkaitan kemoterapi/pembedahan).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "alendronate",
+    "indication": "Bisfosfonat untuk pencegahan atau rawatan osteoporosis / gangguan metabolisme tulang.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "hydrogen peroxide",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "hydroxyprogesterone",
+    "indication": "Agen hormon / ginekologi / endokrin untuk indikasi reproduktif atau hormon mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "magnesium trisilicate",
+    "indication": "Antasid / antiflatulen untuk melegakan pedih ulu hati, gastrik, dan kembung perut.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "potassium",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ketamine",
+    "indication": "Agen anestesia, sedasi, atau analgesia opioid/anestetik yang dikawal mengikut protokol klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "arginine",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "carnitine",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "liquid paraffin",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "medroxyprogesterone",
+    "indication": "Agen hormon / ginekologi / endokrin untuk indikasi reproduktif atau hormon mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "aspirin",
+    "indication": "Agen antitrombotik (antikoagulan atau antiplatelet) untuk pencegahan dan rawatan pembekuan darah/tromboembolisme.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "aluminium hydroxide",
+    "indication": "Antasid / antiflatulen untuk melegakan pedih ulu hati, gastrik, dan kembung perut.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "mannitol",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "midazolam",
+    "indication": "Agen anestesia, sedasi, atau analgesia opioid/anestetik yang dikawal mengikut protokol klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "morphine",
+    "indication": "Analgesik opioid untuk melegakan kesakitan sederhana hingga teruk mengikut indikasi klinikal & garis panduan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "mycophenolate",
+    "indication": "Terapi onkologi / antineoplastik / imunosupresan — rujuk indikasi khusus & kelulusan FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "povidone",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "neomycin",
+    "indication": "Antibiotik topikal/oftalmik/otik untuk jangkitan bakteria setempat pada kulit, mata, atau telinga.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "noradrenaline",
+    "indication": "Agen resusitasi, vasopresor, inotropik, atau antikolinergik kecemasan/kardiovaskular mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "norethisterone",
+    "indication": "Agen hormon / ginekologi / endokrin untuk indikasi reproduktif atau hormon mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "nystatin",
+    "indication": "Agen antifungus untuk rawatan jangkitan kulat superfisial atau sistemik mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ondansetron",
+    "indication": "Antiemetik antagonis reseptor 5-HT3 untuk pencegahan/rawatan loya dan muntah (contohnya berkaitan kemoterapi/pembedahan).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ofloxacin",
+    "indication": "Antibiotik topikal/oftalmik/otik untuk jangkitan bakteria setempat pada kulit, mata, atau telinga.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "olanzapine",
+    "indication": "Antipsikotik untuk pengurusan gangguan psikotik seperti skizofrenia mengikut indikasi psikiatri.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "peritoneal dialysis",
+    "indication": "Suplemen hematinik/vitamin/mineral, larutan elektrolit/infusi intravena, atau larutan dialisis mengikut keperluan klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "aciclovir",
+    "indication": "Agen antivirus untuk pengurusan jangkitan virus tertentu mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "diphenoxylate",
+    "indication": "Agen antidiarea atau adsorben gastrointestinal untuk melegakan cirit-birit akut/kronik mengikut indikasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "terbutaline",
+    "indication": "Bronkodilator, kortikosteroid sedutan, atau agen respiratori untuk asma dan COPD mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "theophylline",
+    "indication": "Bronkodilator, kortikosteroid sedutan, atau agen respiratori untuk asma dan COPD mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "pregabalin",
+    "indication": "Agen neurologi / antiepileptik / relaksan otot / psikiatri mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "pantoprazole",
+    "indication": "Perencat pam proton (PPI) atau antagonis H2 untuk keadaan berkaitan asid gastrik seperti GERD dan ulser peptik.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "perindopril",
+    "indication": "Ubat kardiovaskular / antihipertensi / antiangina / gagal jantung mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "permethrin",
+    "indication": "Antiseptik, keratolitik, emolien, atau antiparasit kulit/topikal untuk penjagaan kulit, luka, atau infestasi.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "propranolol",
+    "indication": "Ubat kardiovaskular / antihipertensi / antiangina / gagal jantung mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "quetiapine",
+    "indication": "Antipsikotik untuk pengurusan gangguan psikotik seperti skizofrenia mengikut indikasi psikiatri.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "rivaroxaban",
+    "indication": "Agen antitrombotik (antikoagulan atau antiplatelet) untuk pencegahan dan rawatan pembekuan darah/tromboembolisme.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ropivacaine",
+    "indication": "Anestetik setempat (local anaesthetic) untuk blok saraf, epidural, atau anestesia infiltrasi/serantau mengikut prosedur klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ramipril",
+    "indication": "Ubat kardiovaskular / antihipertensi / antiangina / gagal jantung mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "ranitidine",
+    "indication": "Perencat pam proton (PPI) atau antagonis H2 untuk keadaan berkaitan asid gastrik seperti GERD dan ulser peptik.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "sertraline",
+    "indication": "Antidepresan SSRI/SNRI untuk gangguan kemurungan, kebimbangan, atau OCD mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "simethicone",
+    "indication": "Antasid / antiflatulen untuk melegakan pedih ulu hati, gastrik, dan kembung perut.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "telmisartan",
+    "indication": "Ubat kardiovaskular / antihipertensi / antiangina / gagal jantung mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "terbinafine",
+    "indication": "Agen antifungus untuk rawatan jangkitan kulat superfisial atau sistemik mengikut sediaan.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "topiramate",
+    "indication": "Agen neurologi / antiepileptik / relaksan otot / psikiatri mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "triamcinolone",
+    "indication": "Kortikosteroid untuk keradangan kulit, mata, telinga, atau sistemik yang sensitif kepada steroid.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "vildagliptin",
+    "indication": "Agen antidiabetik untuk kawalan glukosa darah pada pesakit diabetes melitus jenis 2 (atau jenis 1 mengikut jenis insulin).",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "valaciclovir",
+    "indication": "Agen antivirus untuk pengurusan jangkitan virus tertentu mengikut indikasi klinikal & FUKKM/NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "warfarin",
+    "indication": "Agen antitrombotik (antikoagulan atau antiplatelet) untuk pencegahan dan rawatan pembekuan darah/tromboembolisme.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
+  },
+  {
+    "drugKey": "valproate",
+    "indication": "Agen neurologi / antiepileptik / relaksan otot / psikiatri mengikut indikasi klinikal.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping (v11)"
   }
 ]
