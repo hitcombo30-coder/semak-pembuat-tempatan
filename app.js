@@ -115,7 +115,7 @@ function detectOriginFromText(txt) {
     "australia", "vietnam", "taiwan", "switzerland", "italy", "ireland",
     "poland", "canada", "austria", "belgium", "netherlands"
   ];
-  return foreignList.some((c) => new RegExp(`\b${c}\b`, "i").test(s)) ? "LUAR NEGARA" : "TEMPATAN";
+  return foreignList.some((c) => new RegExp("\\b" + c + "\\b", "i").test(s)) ? "LUAR NEGARA" : "TEMPATAN";
 }
 
 function mapContractRows(rows) {
@@ -165,11 +165,13 @@ async function syncLiveSheet() {
   els.liveSyncBadge.className = "sync-pill";
 
   try {
-    const res = await fetch(url);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timer);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const csvText = await res.text();
-    const lines = csvText.split(/?
-/).filter((l) => l.trim());
+    const lines = csvText.split(/\r?\n/).filter((l) => l.trim());
     if (lines.length < 2) throw new Error("Tiada baris data");
 
     const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
@@ -186,7 +188,7 @@ async function syncLiveSheet() {
     els.liveSyncBadge.className = "sync-pill live-ok";
     render();
   } catch (err) {
-    els.liveSyncBadge.textContent = "Live gagal (guna data sedia ada)";
+    els.liveSyncBadge.textContent = "Data Asas + Seed Sedia";
     els.liveSyncBadge.className = "sync-pill live-err";
     render();
   }
@@ -195,22 +197,24 @@ async function syncLiveSheet() {
 async function init() {
   state.overrides = loadOverrides();
   try {
-    const [prodRes, bbRes] = await Promise.all([
-      fetch("./data/products.json"),
-      fetch("./data/open_bluebook.json").catch(() => null)
-    ]);
+    const prodRes = await fetch("./data/products.json");
     if (!prodRes.ok) throw new Error("Gagal memuatkan data");
     state.baseData = await prodRes.json();
-    if (bbRes && bbRes.ok) {
-      state.openBluebookSeed = await bbRes.json();
-    }
+
+    try {
+      const bbRes = await fetch("./data/open_bluebook.json");
+      if (bbRes && bbRes.ok) {
+        state.openBluebookSeed = await bbRes.json();
+      }
+    } catch {}
+
     rebuildCombinedData();
     render();
     syncLiveSheet();
   } catch (err) {
     els.statusBanner.className = "status-banner status-empty";
     els.statusTitle.textContent = "Ralat memuatkan data";
-    els.statusDesc.textContent = "Pastikan fail dibuka melalui server web (bukan file://) dan data/products.json wujud.";
+    els.statusDesc.textContent = "Pastikan data/products.json dimuat naik ke GitHub repository dengan betul.";
   }
 }
 
@@ -238,8 +242,7 @@ function formatSummaryText(item) {
     `Telefon: ${item.phone || "-"}`,
     `Alamat: ${item.address || "-"}`,
     `Rujukan Quest3+ NPRA: ${QUEST3_URL}`
-  ].filter(Boolean).join("
-");
+  ].filter(Boolean).join("\n");
 }
 
 function openModal(item) {
@@ -319,8 +322,7 @@ function handleFileUpload(file) {
       }
       return;
     }
-    const lines = text.split(/?
-/).filter((l) => l.trim());
+    const lines = text.split(/\r?\n/).filter((l) => l.trim());
     if (lines.length < 2) return;
     const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
     const parsedRows = lines.slice(1).map((line) => {
