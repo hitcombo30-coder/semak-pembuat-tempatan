@@ -1480,7 +1480,7 @@ async function loadSharedIndications(cfg) {
 // ---------------------------------------------------------------------
 const FEED_DAYS = 7;
 const FEED_LOG_KEY = "med_changes_log_v1";
-const FEED_SNAP_KEY = "med_snapshot_v1";
+const FEED_SNAP_KEY = "med_snapshot_v2";
 const FEED_LIMIT = 15;
 const MONTHS = {
   januari: 0, jan: 0, january: 0, februari: 1, feb: 1, february: 1, mac: 2, mar: 2, march: 2, april: 3, apr: 3,
@@ -1511,54 +1511,59 @@ function saveFeedLog(log) {
   try { localStorage.setItem(FEED_LOG_KEY, JSON.stringify(log.filter((e) => e.ts >= cut))); } catch {}
 }
 
-function recSig(r) {
-  return [r.supplier, r.manufacturer, r.brand, r.priceRm, r.status, r.contractNo, r.contractStart, r.contractEnd, r.packaging, r.moq]
-    .map((x) => String(x || "").trim().toLowerCase()).join("|");
-}
+// Every field below is compared between syncs; any change is listed in "What's new".
+const TRACKED = [
+  ["item", "Item name"], ["packaging", "Packaging"], ["supplier", "Supplier"], ["manufacturer", "Manufacturer"],
+  ["brand", "Brand"], ["priceRm", "Price"], ["status", "Status"], ["contractNo", "Reference"],
+  ["contractStart", "Start date"], ["contractEnd", "End date"], ["moq", "MOQ"], ["sku", "SKU"],
+  ["mal", "Reg. no."], ["notes", "Note"]
+];
+const clip = (v) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 120);
+const short = (v) => (v.length > 50 ? v.slice(0, 47) + "…" : v);
 
 function snapOf(list) {
   const seen = new Map();
   const out = {};
   for (const r of list) {
-    const id = normKey(r.item) + "|" + normKey(r.kodProduk || r.mal);
-    const n = (seen.get(id) || 0) + 1;
-    seen.set(id, n);
-    out[n > 1 ? `${id}#${n}` : id] = { i: r.item, s: recSig(r), sup: r.supplier || "", pr: r.priceRm || "", st: r.status || "" };
+    const base = r.kodProduk ? "k:" + normKey(r.kodProduk) : "i:" + normKey(r.item) + "|" + normKey(r.mal);
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    out[n > 1 ? `${base}#${n}` : base] = TRACKED.map(([f]) => clip(r[f]));
   }
   return out;
 }
 
 function describeDiff(p, c) {
   const parts = [];
-  if (p.sup !== c.sup) parts.push(`Supplier: ${p.sup || "-"} → ${c.sup || "-"}`);
-  if (p.pr !== c.pr) parts.push(`Price: ${p.pr || "-"} → ${c.pr || "-"}`);
-  if (p.st !== c.st) parts.push(`Status: ${p.st || "-"} → ${c.st || "-"}`);
-  return parts.join("; ") || "Details changed";
+  TRACKED.forEach(([, label], i) => {
+    if (p[i] !== c[i]) parts.push(`${label}: ${short(p[i]) || "-"} → ${short(c[i]) || "-"}`);
+  });
+  const shown = parts.slice(0, 4).join("; ");
+  return (shown + (parts.length > 4 ? ` (+${parts.length - 4} more)` : "")) || "Details changed";
 }
 
-function listHasDates(list) {
-  return list.some((r) => parseDateLoose(r.updatedOn));
-}
-
-// Compare this tab with the previous sync on THIS device (only for tabs without update dates)
+// Compare this tab with the previous successful sync on THIS device.
+// The very first sync only sets the baseline (nothing is "new" yet).
 function detectChanges(tabKey, list) {
-  if (!list.length || listHasDates(list)) return;
+  if (!list.length) return;
   let snaps = {};
   try { snaps = JSON.parse(localStorage.getItem(FEED_SNAP_KEY) || "{}") || {}; } catch { snaps = {}; }
   const cur = snapOf(list);
   const prev = snaps[tabKey];
-  if (prev) { // the very first sync only sets the baseline (nothing is "new" yet)
+  if (prev) {
     const ts = Date.now();
     const found = [];
     for (const [id, c] of Object.entries(cur)) {
       const p = prev[id];
-      if (!p) found.push({ ts, src: tabKey, type: "New", item: c.i, note: "" });
-      else if (p.s !== c.s) found.push({ ts, src: tabKey, type: "Updated", item: c.i, note: describeDiff(p, c) });
+      if (!p) found.push({ ts, src: tabKey, type: "New", item: c[0], note: "" });
+      else if (p.join("\u0001") !== c.join("\u0001")) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
     }
-    for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p.i, note: "" });
+    for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p[0], note: "" });
     const log = loadFeedLog();
-    if (found.length > 60) {
-      log.push({ ts, src: tabKey, type: "Updated", item: `${found.length} records`, note: "Bulk change (sheet structure or many rows edited)" });
+    const total = Object.keys(cur).length;
+    if (found.length > Math.max(60, total * 0.4)) {
+      // looks like the sheet structure changed, not real edits: do not flood the list
+      log.push({ ts, src: tabKey, type: "Updated", item: `${found.length} records`, note: "Bulk change (sheet structure changed or many rows edited)" });
     } else {
       for (const f of found) {
         if (!log.some((e) => e.src === f.src && e.item === f.item && e.type === f.type && e.note === f.note)) log.push(f);
@@ -1567,26 +1572,34 @@ function detectChanges(tabKey, list) {
     saveFeedLog(log);
   }
   snaps[tabKey] = cur;
-  try { localStorage.setItem(FEED_SNAP_KEY, JSON.stringify(snaps)); } catch {}
+  try { localStorage.setItem(FEED_SNAP_KEY, JSON.stringify(snaps)); } catch { /* quota: baseline not saved, no false alerts */ }
 }
 
 function refreshFeed() {
   const now = Date.now();
   const cut = now - FEED_DAYS * 864e5;
   const out = [];
-  const datedTabs = new Set();
+  const byDate = new Map();
+  // 1) rows with an update date inside the window (same for every user)
   for (const [key, list] of [["APPL", liveState.APPL], ["KONTRAK", liveState.KONTRAK]]) {
     for (const r of list) {
       const d = parseDateLoose(r.updatedOn);
       if (!d) continue;
-      datedTabs.add(key);
       const ts = d.getTime();
       if (ts >= cut && ts <= now + 864e5) {
-        out.push({ ts, src: key, type: /baharu|\bnew\b|tambah/i.test(r.changeNote) ? "New" : "Updated", item: r.item, note: r.changeNote || "" });
+        const e = { ts, src: key, type: /baharu|\bnew\b|tambah/i.test(r.changeNote) ? "New" : "Updated", item: r.item, note: r.changeNote || "" };
+        out.push(e);
+        byDate.set(key + "|" + normKey(r.item), e);
       }
     }
   }
-  for (const e of loadFeedLog()) if (e.ts >= cut && !datedTabs.has(e.src)) out.push(e);
+  // 2) value changes detected on this device; merged into the dated entry when both exist
+  for (const e of loadFeedLog()) {
+    if (e.ts < cut) continue;
+    const de = byDate.get(e.src + "|" + normKey(e.item));
+    if (de && e.type === "Updated" && e.note) de.note = (de.note ? de.note + " — " : "") + e.note;
+    else if (!de) out.push(e);
+  }
   out.sort((a, b) => b.ts - a.ts);
   feedItems = out;
   renderWhatsNew();
