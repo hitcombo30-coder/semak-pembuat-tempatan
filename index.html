@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Medicine &amp; Consumable Search</title>
-  <link rel="stylesheet" href="style.css?v=38" />
+  <link rel="stylesheet" href="style.css?v=41" />
 </head>
 <body>
   <header class="header">
@@ -20,12 +20,18 @@
       </div>
 
       <div class="search-box">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Type drug name, active ingredient, MAL/APPL code, supplier, or manufacturer..."
-          autocomplete="off"
-        />
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Drug name, ingredient, strength, MAL/APPL code, supplier..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <div id="suggestBox" class="suggest hidden" role="listbox"></div>
+        </div>
         <button id="searchBtn" class="btn btn-primary" type="button">Search</button>
         <button id="clearBtn" class="btn btn-secondary hidden" type="button">Clear</button>
       </div>
@@ -38,6 +44,13 @@
         <button class="chip" data-cat="Reagen" type="button">Reagents</button>
         <button class="chip" data-cat="Konsumabel" type="button">Consumables</button>
         <button class="chip" data-cat="APPL_KONTRAK" type="button">APPL &amp; Contracts</button>
+      </div>
+      <div class="filters source-filters" id="sourceFilterGroup" aria-label="Filter by source">
+        <span class="filter-label">Source:</span>
+        <button class="chip chip-source active" data-source="ALL" type="button">All</button>
+        <button class="chip chip-source" data-source="LOCAL" type="button">Local</button>
+        <button class="chip chip-source" data-source="KONTRAK" type="button">Contract</button>
+        <button class="chip chip-source" data-source="APPL" type="button">APPL</button>
       </div>
     </div>
   </header>
@@ -55,22 +68,25 @@
         <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
       </div>
       <div class="drawer-pills">
-        <span id="contractPill" class="pill ok">Contracts &amp; APPL: Ready</span>
-        <span id="bbPill" class="pill ok">Indications: Ready</span>
-        <span id="liveSyncPill" class="pill">Live Sheet: Belum disync</span>
-        <span id="kontrakPill" class="pill">Kontrak: -</span>
-        <span id="applPill" class="pill">APPL: -</span>
+        <span id="contractPill" class="pill">Contracts &amp; APPL: 0 records loaded</span>
+        <span id="bbPill" class="pill ok">Indication reference: Ready</span>
+        <span id="bbCachePill" class="pill">Indication cache: 0 drugs</span>
+        <span id="liveSyncPill" class="pill">Live Sheet: not synced yet</span>
+        <span id="kontrakPill" class="pill">Contract tab: -</span>
+        <span id="applPill" class="pill">APPL tab: -</span>
       </div>
       <details class="cfg-box">
-        <summary>Tetapan Google Sheet</summary>
-        <label class="cfg-label" for="cfgSheetId">Sheet ID (atau tampal URL penuh)</label>
+        <summary>Google Sheet settings</summary>
+        <label class="cfg-label" for="cfgSheetId">Sheet ID (or paste the full URL)</label>
         <input id="cfgSheetId" class="cfg-input" type="text" autocomplete="off" />
-        <label class="cfg-label" for="cfgKontrakGid">GID tab Kontrak (kolum "Item")</label>
+        <label class="cfg-label" for="cfgKontrakGid">Contract tab GID (column "Item")</label>
         <input id="cfgKontrakGid" class="cfg-input" type="text" autocomplete="off" />
-        <label class="cfg-label" for="cfgApplGid">GID tab APPL (header baris 7, kolum "Deskripsi Produk")</label>
+        <label class="cfg-label" for="cfgApplGid">APPL tab GID (header on row 7, column "Deskripsi Produk")</label>
         <input id="cfgApplGid" class="cfg-input" type="text" autocomplete="off" />
-        <button id="saveCfgBtn" class="btn btn-primary" type="button">Simpan &amp; Sync</button>
+        <button id="saveCfgBtn" class="btn btn-primary" type="button">Save &amp; Sync</button>
       </details>
+      <button id="clearCacheBtn" class="btn btn-secondary btn-sm" type="button">Clear saved data on this device</button>
+      <p class="drawer-note">Live data refreshes when the app opens, when you return to it after 10+ minutes, and every 10 minutes while open. The last successful sync is saved on this device so results appear instantly.</p>
     </div>
   </aside>
 
@@ -81,8 +97,9 @@
     </section>
 
     <section id="resultsList" class="results-list"></section>
+    <button id="showMoreBtn" class="btn btn-secondary show-more hidden" type="button">Show more</button>
   </main>
 
-  <script src="app.js?v=38"></script>
+  <script src="app.js?v=41"></script>
 </body>
 </html>

@@ -1,38 +1,47 @@
+// =====================================================================
+// Medicine & Consumable Search  (v41)
+// Sources: 1) Local manufacturers (data/products.json)
+//          2) Contract tab (Google Sheet, column "Item")
+//          3) APPL tab (Google Sheet, header on row 7, column "Deskripsi Produk")
+//          4) Indication reference (local file + openFDA auto-lookup, cached)
+// =====================================================================
 const FUKKM_URL = "https://pharmacy.moh.gov.my/en/apps/fukkm";
 const QUEST3_URL = "https://quest3plus.bpfk.gov.my/pmo2/index.php";
+const PAGE_SIZE = 20;
 
 const state = {
   products: [],
   contractsList: [],
-  contractByMal: new Map(),
-  contractByName: [],
   bluebookList: [],
   expandedIds: new Set(),
   query: "",
-  cat: "ALL"
+  cat: "ALL",
+  source: "ALL",
+  limit: PAGE_SIZE,
+  suggestDirty: true
 };
 
+const $ = (id) => document.getElementById(id);
 const els = {
-  searchInput: document.getElementById("searchInput"),
-  clearBtn: document.getElementById("clearBtn"),
-  catFilterGroup: document.getElementById("catFilterGroup"),
-  statusBanner: document.getElementById("statusBanner"),
-  statusTitle: document.getElementById("statusTitle"),
-  statusDesc: document.getElementById("statusDesc"),
-  resultsList: document.getElementById("resultsList"),
-  importContractBtn: document.getElementById("importContractBtn"),
-  contractFileInput: document.getElementById("contractFileInput"),
-  contractPill: document.getElementById("contractPill"),
-  bbPill: document.getElementById("bbPill")
+  searchInput: $("searchInput"),
+  clearBtn: $("clearBtn"),
+  catFilterGroup: $("catFilterGroup"),
+  sourceFilterGroup: $("sourceFilterGroup"),
+  statusBanner: $("statusBanner"),
+  statusTitle: $("statusTitle"),
+  statusDesc: $("statusDesc"),
+  resultsList: $("resultsList"),
+  showMoreBtn: $("showMoreBtn"),
+  suggestBox: $("suggestBox"),
+  importContractBtn: $("importContractBtn"),
+  contractFileInput: $("contractFileInput"),
+  contractPill: $("contractPill"),
+  bbPill: $("bbPill")
 };
 
-function normalizeQueryAliases(q) {
-  const s = String(q || "").trim().toLowerCase();
-  if (!s) return "";
-  if (s === "secuki" || s.startsWith("secuki")) return "secukinumab";
-  return s;
-}
-
+// ---------------------------------------------------------------------
+// Basic helpers
+// ---------------------------------------------------------------------
 function normKey(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
@@ -45,64 +54,40 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+// "500 mg" -> "500mg" so that "cefuroxime 500 mg" finds "Cefuroxime 500mg"
+function collapseUnits(s) {
+  return String(s || "").replace(/(\d)\s+(mg|mcg|g|ml|iu|l|%)(?![a-z])/gi, "$1$2");
+}
+
+function normalizeQuery(q) {
+  return collapseUnits(String(q || "").toLowerCase().replace(/\s+/g, " ").trim());
+}
+
+function normSearchText(parts) {
+  return collapseUnits(parts.filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, " "));
+}
+
+function highlight(text, terms) {
+  const t = String(text ?? "");
+  const useful = (terms || []).filter((x) => x.length >= 2).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!useful.length) return escapeHtml(t);
+  const re = new RegExp("(" + useful.join("|") + ")", "gi");
+  return t.split(re).map((part, i) => (i % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part))).join("");
+}
+
 function cleanCompanyOnly(mfrStr) {
   const raw = String(mfrStr || "").trim();
   if (!raw) return "";
-  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const cleaned = lines.map((line) => {
+  const countries = [
+    "malaysia", "india", "germany", "france", "united states", "usa", "china", "slovenia", "italy",
+    "spain", "united kingdom", "uk", "thailand", "indonesia", "canada", "switzerland", "sweden",
+    "austria", "greece", "cyprus", "denmark", "romania", "belgium"
+  ];
+  return raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line) => {
     const idx = line.lastIndexOf(",");
-    if (idx > 0) {
-      const tail = line.slice(idx + 1).trim().toLowerCase();
-      const knownCountries = [
-        "malaysia", "india", "germany", "france", "united states", "usa",
-        "china", "slovenia", "italy", "spain", "united kingdom", "uk",
-        "thailand", "indonesia", "canada", "switzerland", "sweden",
-        "austria", "greece", "cyprus", "denmark", "romania", "belgium"
-      ];
-      if (knownCountries.includes(tail)) {
-        return line.slice(0, idx).trim();
-      }
-    }
+    if (idx > 0 && countries.includes(line.slice(idx + 1).trim().toLowerCase())) return line.slice(0, idx).trim();
     return line;
-  });
-  return cleaned.join(" • ");
-}
-
-function isLocalManufacturer(mfrStr, countryStr) {
-  const hay = `${mfrStr || ""} ${countryStr || ""}`.toLowerCase();
-  if (!hay.trim()) return false;
-  return hay.includes("malaysia") || hay.includes("sdn. bhd") || hay.includes("sdn bhd") || hay.includes("berhad");
-}
-
-function resolveOriginFromExcel(excelMatches) {
-  return Array.isArray(excelMatches) && excelMatches.length > 0 ? "Local" : "Import";
-}
-
-function getExcelMatchesForContract(c) {
-  const cMalNorm = c._malNorm || normKey(c.mal);
-  const itemWords = String(c.item || c.brand || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((w) => w.length >= 5);
-  const primaryWord = itemWords[0] || "";
-  const secondaryWord = itemWords[1] || "";
-
-  return state.products.filter((p) => {
-    const malMatch =
-      cMalNorm &&
-      cMalNorm.length >= 7 &&
-      p._malNorm &&
-      (p._malNorm === cMalNorm || p._malNorm.startsWith(cMalNorm) || cMalNorm.startsWith(p._malNorm));
-    if (malMatch) return true;
-
-    const hay = p._nameHay || "";
-    if (!primaryWord) return false;
-    if (secondaryWord) {
-      return hay.includes(primaryWord) && hay.includes(secondaryWord);
-    }
-    return hay.includes(primaryWord);
-  });
+  }).join(" • ");
 }
 
 function toSimpleIndication(indicationStr) {
@@ -112,28 +97,191 @@ function toSimpleIndication(indicationStr) {
   return firstSentence.length > 130 ? firstSentence.slice(0, 127).trim() + "..." : firstSentence;
 }
 
-function classifyContractOrApplStatus(c) {
-  if (!c) return "None";
-  const isAppl = Boolean(c.id && String(c.id).toUpperCase().startsWith("APPL")) ||
+function isApplRecord(c) {
+  if (!c) return false;
+  return (
+    String(c._uid || "").toUpperCase().startsWith("APPL") ||
+    String(c.id || "").toUpperCase().startsWith("APPL") ||
     String(c.applCategory || "").trim().length > 0 ||
     String(c.kodProduk || "").trim().length > 0 ||
-    String(c.status || "").toUpperCase().includes("APPL");
-  const hasContract = Boolean(c.contractNo && !String(c.contractNo).toLowerCase().includes("appl"));
-  if (isAppl && hasContract) return "APPL / Contract";
-  if (isAppl) return "APPL";
-  return "Contract";
+    String(c.status || "").toUpperCase().includes("APPL")
+  );
 }
 
-function indexContracts(list) {
-  const malMap = new Map();
-  const nameArr = [];
-  const cleanList = [];
+// ---------------------------------------------------------------------
+// Drug name parsing: ingredient tokens, strength, dosage form
+// ---------------------------------------------------------------------
+const GENERIC_WORDS = new Set([
+  // dosage forms / packaging
+  "tablet", "tablets", "capsule", "capsules", "kapsul", "injection", "injections", "solution", "syrup", "cream", "ointment",
+  "suspension", "suspensi", "powder", "film", "coated", "sterile", "oral", "eye", "drops", "infusion", "for", "and", "with",
+  "tab", "cap", "inj", "sol", "gel", "lotion", "spray", "patch", "vial", "ampoule", "prefilled", "pen", "syringe", "concentrate",
+  "modified", "release", "extended", "delayed", "chewable", "dispersible", "enteric", "sachet", "granules", "suppository",
+  "inhaler", "nasal", "topical", "serbuk", "larutan", "titisan", "krim", "salap", "reconstitution", "preservative", "free",
+  // salt / chemical-form words (not the main active ingredient)
+  "sodium", "potassium", "hydrochloride", "dihydrochloride", "hcl", "acetate", "sulfate", "sulphate", "phosphate", "maleate",
+  "besylate", "besilate", "tartrate", "succinate", "mesylate", "axetil", "bromide", "hydrobromide", "chloride", "fumarate",
+  "citrate", "monohydrate", "anhydrous", "hydrate", "trihydrate", "dihydrate", "hemihydrate"
+]);
 
+const STRENGTH_RE = /(\d+(?:\.\d+)?)\s*(mg|mcg|µg|ug|g|kg|ml|l|iu|units?|%|mmol|meq)(?![a-z])(?:\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|g|l|mg|dose)(?![a-z]))?/g;
+
+function baseUnit(v, u) {
+  v = parseFloat(v);
+  switch (u) {
+    case "g": return [v * 1000, "mg"];
+    case "kg": return [v * 1e6, "mg"];
+    case "mcg": case "µg": case "ug": return [v / 1000, "mg"];
+    case "l": return [v * 1000, "ml"];
+    case "unit": case "units": return [v, "iu"];
+    default: return [v, u];
+  }
+}
+
+// "Cefuroxime Axetil 125 Mg/ 5 Ml Suspension" -> Set{"125mg/5ml"}
+function parseStrengths(text) {
+  const s = String(text || "").toLowerCase().replace(/(\d),(\d{3})/g, "$1$2");
+  const out = new Set();
+  STRENGTH_RE.lastIndex = 0;
+  let m;
+  while ((m = STRENGTH_RE.exec(s))) {
+    const [v, u] = baseUnit(m[1], m[2]);
+    let key = `${+v.toFixed(4)}${u}`;
+    if (m[4]) {
+      const [dv, du] = baseUnit(m[3] || "1", m[4]);
+      key += `/${+dv.toFixed(4)}${du}`;
+    }
+    out.add(key);
+  }
+  return out;
+}
+
+const FORM_RULES = [
+  ["injection", /\b(injections?|inj|infusions?|vials?|ampoules?|ampules?|syringes?)\b/],
+  ["inhaled", /\b(inhalers?|inhalation|nebuli[sz]ers?|nebules?|respules?)\b/],
+  ["drops", /\b(drops?|eyedrops?)\b/],
+  ["oral_liquid", /\b(suspensions?|suspensi|syrups?|sirap|elixir|oral solution|oral liquid|emulsion)\b/],
+  ["topical", /\b(cream|krim|ointment|salap|gel|lotion|paste|patch|spray|shampoo|liniment)\b/],
+  ["oral_solid", /\b(tablets?|tabs?|capsules?|caps?|kapsul|caplets?|lozenges?)\b/]
+];
+
+function getForm(text) {
+  const s = String(text || "").toLowerCase();
+  for (const [name, re] of FORM_RULES) if (re.test(s)) return name;
+  return "";
+}
+
+// Active ingredient words only (no strengths, forms, salts)
+function ingTokens(text, max = 3) {
+  const words = String(text || "").toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(STRENGTH_RE, " ")
+    .replace(/[0-9][0-9.,]*/g, " ")
+    .replace(/[^a-z\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 4 && !GENERIC_WORDS.has(w));
+  return [...new Set(words)].slice(0, max);
+}
+
+function extractIngredient(text) {
+  return ingTokens(text, 2).join(" ");
+}
+
+function isCombo(text) {
+  const s = String(text || "").toLowerCase()
+    .replace(/\([^)]*\)/g, " ")
+    .replace(STRENGTH_RE, " ")
+    .replace(/(tablet|tab)\s*\/\s*(kapsul|capsule|cap)/g, " ");
+  return /\s(&|\+|and)\s|\+|&/.test(s);
+}
+
+const _wordRe = new Map();
+function hasWord(hay, token) {
+  let re = _wordRe.get(token);
+  if (!re) {
+    re = new RegExp("(^|[^a-z])" + token.replace(/[^a-z]/g, ""));
+    _wordRe.set(token, re);
+  }
+  return re.test(hay);
+}
+
+function parseNameInfo(primary, fallback, hayParts) {
+  const name = String(primary || "").trim() ? primary : fallback;
+  let tok = ingTokens(name);
+  if (!tok.length) tok = ingTokens(fallback);
+  let str = parseStrengths(primary);
+  if (!str.size) str = parseStrengths(fallback);
+  return {
+    tok,
+    str,
+    form: getForm(primary) || getForm(fallback),
+    combo: isCombo(name),
+    hay: hayParts.filter(Boolean).join(" ").toLowerCase()
+  };
+}
+
+function parseProduct(p) {
+  if (!p._pp) p._pp = parseNameInfo(p.subtitle, p.title, [p.title, p.subtitle]);
+  return p._pp;
+}
+
+// 'exact' | 'unverified' | 'related' | null
+function matchLevel(a, b) {
+  if (!a.tok.length || !b.tok.length) return null;
+  if (!a.tok.every((t) => hasWord(b.hay, t))) return null;
+  if (!hasWord(a.hay, b.tok[0])) return null;
+  if (a.combo !== b.combo) return null;
+  if (a.form && b.form && a.form !== b.form) return "related";
+  if (a.str.size && b.str.size) {
+    for (const k of a.str) if (b.str.has(k)) return "exact";
+    return "related";
+  }
+  return "unverified";
+}
+
+function malHit(aMal, bMal) {
+  return Boolean(aMal && bMal && aMal.length >= 7 && bMal.length >= 7 &&
+    (aMal === bMal || aMal.startsWith(bMal) || bMal.startsWith(aMal)));
+}
+
+// Contract/APPL records that match ONE local product (same ingredient + strength + form)
+function matchContractsForProduct(p) {
+  const pp = parseProduct(p);
+  const res = { exact: [], unverified: [], related: [] };
+  for (const c of state.contractsList) {
+    if (malHit(p._malNorm, c._malNorm)) { res.exact.push(c); continue; }
+    const lvl = matchLevel(pp, c._info);
+    if (lvl) res[lvl].push(c);
+  }
+  return res;
+}
+
+// Local products that match ONE contract/APPL record
+function matchProductsForContract(c) {
+  const res = { exact: [], unverified: [], related: [] };
+  const info = c._info;
+  if (!info.tok.length && !c._malNorm) return res;
+  const first = info.tok[0] || "";
+  for (const p of state.products) {
+    if (malHit(c._malNorm, p._malNorm)) { res.exact.push(p); continue; }
+    if (!first || !p._nameHay.includes(first.slice(0, 5))) continue; // cheap pre-filter
+    const lvl = matchLevel(info, parseProduct(p));
+    if (lvl) res[lvl].push(p);
+  }
+  return res;
+}
+
+// ---------------------------------------------------------------------
+// Indexing
+// ---------------------------------------------------------------------
+function indexContracts(list) {
+  const cleanList = [];
   for (let i = 0; i < list.length; i++) {
     const row = list[i];
     const item = row.item || row.nama || row.jenama || "";
     const mal = row.mal || row.regNo || "";
-    const entry = {
+    if (!item && !mal) continue;
+    cleanList.push({
       _uid: row.id ? String(row.id) : `CONTRACT-${i + 1}`,
       id: row.id || "",
       item,
@@ -159,27 +307,179 @@ function indexContracts(list) {
       manufacturer: row.manufacturer || "",
       fukkmGroup: row.fukkmGroup || "",
       risk: row.risk || ""
-    };
-    if (!item && !mal) continue;
-    cleanList.push(entry);
-
-    if (mal) {
-      malMap.set(normKey(mal), entry);
-      const baseMal = normKey(mal).slice(0, 12);
-      if (baseMal) malMap.set(baseMal, entry);
-    }
-    if (item) {
-      nameArr.push({ key: item.toLowerCase(), entry });
-    }
+    });
   }
-
   state.contractsList = cleanList;
-  state.contractByMal = malMap;
-  state.contractByName = nameArr;
-  els.contractPill.textContent = `Contracts & APPL: ${cleanList.length} records loaded`;
-  els.contractPill.className = "pill ok";
+  state.suggestDirty = true;
+  els.contractPill.textContent = `Contracts & APPL: ${cleanList.length.toLocaleString()} records loaded`;
+  els.contractPill.className = cleanList.length ? "pill ok" : "pill";
 }
 
+function prepareSearchIndex() {
+  for (let i = 0; i < state.products.length; i++) {
+    const p = state.products[i];
+    if (p._prepared) continue;
+    p._prepared = true;
+    p._uid = p.id ? String(p.id) : `PROD-${i + 1}`;
+    p._malNorm = normKey(p.malNo || p.regNo);
+    p._nameHay = `${p.title || ""} ${p.subtitle || ""}`.toLowerCase();
+    p._search = normSearchText([p.title, p.subtitle, p.manufacturer, p.address, p.holder, p.regNo, p.malNo, p.cat]);
+  }
+  for (const c of state.contractsList) {
+    c._malNorm = normKey(c.mal);
+    c._info = parseNameInfo(c.item, c.brand, [c.item, c.itemAlt, c.brand]);
+    c._search = normSearchText([
+      c.id, c.item, c.itemAlt, c.brand, c.mal, c.kodProduk, c.kodLama, c.contractNo, c.contractStart, c.contractEnd,
+      c.supplier, c.manufacturer, c.country, c.supplyDate, c.applCategory, c.statusCode, c.packaging, c.sku,
+      c.priceRm, c.fukkmGroup, c.status, c.risk, c.notes
+    ]);
+  }
+  state.suggestDirty = true;
+}
+
+// ---------------------------------------------------------------------
+// Search suggestions + typo tolerance
+// ---------------------------------------------------------------------
+const sug = { ingredients: [], names: [] };
+
+function buildSuggestIndex() {
+  const ing = new Map();
+  const names = new Map();
+  const addName = (label, src) => {
+    const l = String(label || "").replace(/\s+/g, " ").trim();
+    if (l.length < 3) return;
+    const low = collapseUnits(l.toLowerCase());
+    if (!names.has(low)) names.set(low, { label: l, low, src });
+  };
+  const addIng = (text, src) => {
+    const key = ingTokens(text, 2).join(" ");
+    if (!key) return;
+    const e = ing.get(key) || { key, local: 0, contract: 0, appl: 0 };
+    e[src]++;
+    ing.set(key, e);
+  };
+  for (const p of state.products) {
+    const nm = p.subtitle || p.title;
+    addName(nm, "Local");
+    addIng(nm, "local");
+  }
+  for (const c of state.contractsList) {
+    const appl = isApplRecord(c);
+    addName(c.item, appl ? "APPL" : "Contract");
+    addIng(c.item, appl ? "appl" : "contract");
+  }
+  for (const bb of state.bluebookList) addName(bb.drugKey, "Ref");
+  sug.ingredients = [...ing.values()].map((e) => ({ ...e, total: e.local + e.contract + e.appl }));
+  sug.names = [...names.values()];
+  state.suggestDirty = false;
+}
+
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < rowMin) rowMin = cur[j];
+    }
+    if (rowMin > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function didYouMean(q) {
+  if (state.suggestDirty) buildSuggestIndex();
+  const first = normalizeQuery(q).split(" ")[0] || "";
+  if (first.length < 3) return [];
+  const max = first.length <= 5 ? 1 : 2;
+  const out = [];
+  for (const e of sug.ingredients) {
+    const w = e.key.split(" ")[0];
+    const d = Math.min(lev(first, w, max), lev(first, w.slice(0, first.length), max));
+    if (d <= max && w !== first) out.push({ key: e.key, d, total: e.total });
+  }
+  out.sort((x, y) => x.d - y.d || y.total - x.total);
+  return out.slice(0, 5).map((x) => x.key);
+}
+
+function getSuggestions(q) {
+  const qn = normalizeQuery(q);
+  if (qn.length < 2) return [];
+  if (state.suggestDirty) buildSuggestIndex();
+  const terms = qn.split(" ");
+  const out = [];
+
+  const ingHits = sug.ingredients
+    .filter((e) => e.key.startsWith(qn) || e.key.includes(" " + qn))
+    .sort((a, b) => (a.key.startsWith(qn) ? 0 : 1) - (b.key.startsWith(qn) ? 0 : 1) || b.total - a.total)
+    .slice(0, 3);
+  for (const e of ingHits) {
+    const parts = [];
+    if (e.local) parts.push(`${e.local} local`);
+    if (e.contract) parts.push(`${e.contract} contract`);
+    if (e.appl) parts.push(`${e.appl} APPL`);
+    out.push({ text: e.key, hint: parts.join(" • "), kind: "ing" });
+  }
+
+  const nameHits = [];
+  for (const n of sug.names) {
+    if (n.low.startsWith(qn)) nameHits.push({ n, s: 0 });
+    else if (terms.every((t) => n.low.includes(t))) nameHits.push({ n, s: 1 });
+    if (nameHits.length > 400) break;
+  }
+  nameHits.sort((a, b) => a.s - b.s || a.n.label.length - b.n.label.length);
+  for (const h of nameHits) {
+    if (out.length >= 8) break;
+    if (out.some((o) => o.text.toLowerCase() === h.n.low)) continue;
+    out.push({ text: h.n.label, hint: h.n.src, kind: "name" });
+  }
+
+  if (!out.length) {
+    for (const k of didYouMean(qn)) out.push({ text: k, hint: "did you mean?", kind: "fuzzy" });
+  }
+  return out.slice(0, 8);
+}
+
+let suggestActive = -1;
+let suggestItems = [];
+
+function renderSuggest() {
+  const q = els.searchInput.value;
+  suggestItems = getSuggestions(q);
+  suggestActive = -1;
+  if (!suggestItems.length) {
+    els.suggestBox.classList.add("hidden");
+    els.suggestBox.innerHTML = "";
+    return;
+  }
+  const terms = normalizeQuery(q).split(" ");
+  els.suggestBox.innerHTML = suggestItems.map((s, i) => `
+    <button type="button" class="suggest-item" data-i="${i}">
+      <span class="suggest-text">${highlight(s.text, terms)}</span>
+      <span class="suggest-hint">${escapeHtml(s.hint)}</span>
+    </button>`).join("");
+  els.suggestBox.classList.remove("hidden");
+}
+
+function hideSuggest() {
+  els.suggestBox.classList.add("hidden");
+  suggestActive = -1;
+}
+
+function runSearch(text) {
+  state.query = text;
+  els.searchInput.value = text;
+  state.limit = PAGE_SIZE;
+  hideSuggest();
+  render();
+}
+
+// ---------------------------------------------------------------------
+// Import (manual CSV/JSON) — kept alongside the live sheets
+// ---------------------------------------------------------------------
 function parseCsvLine(line) {
   const result = [];
   let cur = "";
@@ -187,18 +487,10 @@ function parseCsvLine(line) {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (ch === '"') {
-      if (inQuotes && line[i + 1] === '"') {
-        cur += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
+      if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; } else inQuotes = !inQuotes;
     } else if (ch === "," && !inQuotes) {
-      result.push(cur.trim());
-      cur = "";
-    } else {
-      cur += ch;
-    }
+      result.push(cur.trim()); cur = "";
+    } else cur += ch;
   }
   result.push(cur.trim());
   return result;
@@ -211,19 +503,14 @@ function handleContractImport(file) {
     if (file.name.toLowerCase().endsWith(".json")) {
       try {
         const arr = JSON.parse(text);
-        if (Array.isArray(arr)) {
-          liveState.imported = arr;
-          rebuildContractsFromLive();
-        }
-      } catch {
-        alert("Invalid JSON file.");
-      }
+        if (Array.isArray(arr)) { liveState.imported = arr; rebuildContractsFromLive(); }
+      } catch { alert("Invalid JSON file."); }
       return;
     }
     const lines = text.split(/\r?\n/).filter((l) => l.trim());
     if (lines.length < 2) return;
     const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
-    const rows = lines.slice(1).map((line) => {
+    liveState.imported = lines.slice(1).map((line) => {
       const vals = parseCsvLine(line);
       const r = {};
       headers.forEach((h, idx) => { r[h] = vals[idx] || ""; });
@@ -232,7 +519,7 @@ function handleContractImport(file) {
         brand: r["jenama"] || "",
         mal: r["no. pendaftaran produk"] || r["no. pendaftaran"] || "",
         contractNo: r["no kontrak"] || "",
-        contractStart: r["kontrak mula"] || r["kontrak mula "] || "",
+        contractStart: r["kontrak mula"] || "",
         contractEnd: r["kontrak tamat"] || "",
         status: r["status kontrak semasa"] || r["status pembaharuan (indikator warna)"] || "ACTIVE",
         supplier: r["pembekal"] || "",
@@ -241,74 +528,14 @@ function handleContractImport(file) {
         risk: r["risiko jurang bekalan (semakan)"] || ""
       };
     });
-    liveState.imported = rows;
     rebuildContractsFromLive();
   };
   reader.readAsText(file);
 }
 
-function isApplRecord(c) {
-  if (!c) return false;
-  return (
-    String(c._uid || "").toUpperCase().startsWith("APPL") ||
-    String(c.id || "").toUpperCase().startsWith("APPL") ||
-    String(c.applCategory || "").trim().length > 0 ||
-    String(c.kodProduk || "").trim().length > 0 ||
-    String(c.status || "").toUpperCase().includes("APPL")
-  );
-}
-
-function findAllContractsForItem(item) {
-  const matches = [];
-  const seen = new Set();
-  const rawMal = normKey(item.malNo || item.regNo);
-  const malCandidates = new Set();
-  if (rawMal) {
-    malCandidates.add(rawMal);
-    if (rawMal.length >= 12) malCandidates.add(rawMal.slice(0, 12));
-    if (/^mal\d+[a-z]+$/i.test(rawMal)) {
-      malCandidates.add(rawMal.replace(/[a-z]+$/i, ""));
-    }
-  }
-
-  for (const c of state.contractsList) {
-    const cMal = c._malNorm || normKey(c.mal);
-    const malHit = cMal && Array.from(malCandidates).some((m) => m.length >= 7 && (cMal === m || cMal.startsWith(m) || m.startsWith(cMal)));
-    if (malHit && !seen.has(c._uid)) {
-      seen.add(c._uid);
-      matches.push(c);
-    }
-  }
-
-  const titleClean = String(item.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
-  const subClean = String(item.subtitle || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
-  const GENERIC_WORDS = new Set(["tablet", "tablets", "capsule", "capsules", "injection", "solution", "syrup", "cream", "ointment", "suspension", "powder", "film", "coated", "sterile", "oral", "eye", "drops", "infusion"]);
-  const subWords = subClean.split(/\s+/).filter((w) => w.length >= 5 && !GENERIC_WORDS.has(w));
-  const primaryActive = subWords[0] || "";
-
-  if (primaryActive) {
-    for (const c of state.contractsList) {
-      if (seen.has(c._uid)) continue;
-      const cItem = String(c.item || "").toLowerCase();
-      const cBrand = String(c.brand || "").toLowerCase();
-      if (cItem.includes(primaryActive) || cBrand.includes(primaryActive) || titleClean.includes(primaryActive)) {
-        const secondaryHit = subWords.slice(1, 3).some((w) => cItem.includes(w) || cBrand.includes(w));
-        if (secondaryHit || cItem.startsWith(primaryActive)) {
-          seen.add(c._uid);
-          matches.push(c);
-        }
-      }
-    }
-  }
-
-  return matches;
-}
-
-function findContractForItem(item) {
-  const all = findAllContractsForItem(item);
-  return all[0] || null;
-}
-
+// ---------------------------------------------------------------------
+// Indication lookup: local reference first, then openFDA (cached)
+// ---------------------------------------------------------------------
 function findBluebookByText(textStr) {
   const hay = String(textStr || "").toLowerCase();
   const words = hay.split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
@@ -325,64 +552,115 @@ function findBluebookByText(textStr) {
   return null;
 }
 
-function prepareSearchIndex() {
-  for (let i = 0; i < state.products.length; i++) {
-    const p = state.products[i];
-    p._uid = p.id ? String(p.id) : `PROD-${i + 1}`;
-    p._malNorm = normKey(p.malNo || p.regNo);
-    p._nameHay = `${p.title || ""} ${p.subtitle || ""}`.toLowerCase();
-    p._search = [p.title, p.subtitle, p.manufacturer, p.address, p.holder, p.regNo, p.cat].join(" ").toLowerCase();
+const BB_CACHE_KEY = "med_bb_auto_cache_v1";
+const BB_NEG_TTL_MS = 7 * 24 * 3600 * 1000;
+const bbAuto = { cache: {}, pending: new Set(), queue: [], running: 0, rerenderTimer: null };
+try { bbAuto.cache = JSON.parse(localStorage.getItem(BB_CACHE_KEY) || "{}") || {}; } catch { bbAuto.cache = {}; }
+
+function updateBbCachePill() {
+  const el = $("bbCachePill");
+  if (!el) return;
+  const n = Object.values(bbAuto.cache).filter((v) => v && v.indication).length;
+  el.textContent = `Indication cache: ${n} drugs`;
+  el.className = n ? "pill ok" : "pill";
+}
+
+function bbSaveCache() {
+  try { localStorage.setItem(BB_CACHE_KEY, JSON.stringify(bbAuto.cache)); } catch {}
+  updateBbCachePill();
+}
+
+function cleanFdaIndication(raw) {
+  let t = String(raw || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/^(\d+(\.\d+)?\s*)?INDICATIONS?\s*(&|AND)\s*USAGE\s*:?\s*/i, "")
+    .replace(/^(\d+(\.\d+)?\s*)+/, "")
+    .replace(/^INDICATIONS?\s*(&|AND)\s*USAGE\s*:?\s*/i, "")
+    .replace(/^(\d+(\.\d+)?\s*)+/, "");
+  return t.length > 1200 ? t.slice(0, 1197) + "..." : t;
+}
+
+async function fetchFdaIndication(term) {
+  const tries = [`openfda.generic_name:"${term}"+OR+openfda.substance_name:"${term}"`];
+  const first = term.split(" ")[0];
+  if (first !== term) tries.push(`openfda.generic_name:"${first}"+OR+openfda.substance_name:"${first}"`);
+  for (const s of tries) {
+    const res = await fetch(`https://api.fda.gov/drug/label.json?search=${s.replace(/ /g, "+")}&limit=5`);
+    if (res.status === 404) continue;
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    for (const r of data.results || []) {
+      const ind = Array.isArray(r.indications_and_usage) ? r.indications_and_usage.join(" ") : "";
+      if (ind.trim()) return cleanFdaIndication(ind);
+    }
   }
-  for (const c of state.contractsList) {
-    c._malNorm = normKey(c.mal);
-    c._search = [
-      c.id,
-      c.item,
-      c.itemAlt,
-      c.brand,
-      c.mal,
-      c.kodProduk,
-      c.kodLama,
-      c.contractNo,
-      c.contractStart,
-      c.contractEnd,
-      c.supplier,
-      c.manufacturer,
-      c.country,
-      c.supplyDate,
-      c.applCategory,
-      c.statusCode,
-      c.packaging,
-      c.sku,
-      c.priceRm,
-      c.fukkmGroup,
-      c.status,
-      c.risk,
-      c.notes
-    ].join(" ").toLowerCase();
+  return "";
+}
+
+function pumpBbQueue() {
+  while (bbAuto.running < 3 && bbAuto.queue.length) {
+    const key = bbAuto.queue.shift();
+    bbAuto.running++;
+    fetchFdaIndication(key)
+      .then((ind) => {
+        bbAuto.cache[key] = ind ? { indication: ind, ts: Date.now() } : { indication: "", ts: Date.now(), miss: true };
+        bbSaveCache();
+      })
+      .catch(() => { /* network error: do not cache, retry on a later search */ })
+      .finally(() => {
+        bbAuto.pending.delete(key);
+        bbAuto.running--;
+        clearTimeout(bbAuto.rerenderTimer);
+        bbAuto.rerenderTimer = setTimeout(render, 150);
+        pumpBbQueue();
+      });
   }
 }
 
+function lookupAutoIndication(text, allowFetch) {
+  const key = extractIngredient(text);
+  if (!key) return null;
+  const hit = bbAuto.cache[key];
+  if (hit && hit.indication) {
+    return { drugKey: key, indication: hit.indication, fukkmStatus: "Check FUKKM Portal", source: "openFDA drug label (auto-lookup, saved in cache)" };
+  }
+  if (hit && hit.miss && Date.now() - hit.ts < BB_NEG_TTL_MS) return null;
+  if (!allowFetch) return null;
+  if (!bbAuto.pending.has(key)) {
+    bbAuto.pending.add(key);
+    bbAuto.queue.push(key);
+    pumpBbQueue();
+  }
+  return { loading: true };
+}
 
-// ===================================================================
-// Live Google Sheets Sync (v38)
-//  - Tab KONTRAK : header dicari automatik, nama produk = kolum "Item"
-//  - Tab APPL    : header di baris 7, nama produk = kolum "Deskripsi Produk"
-//  - Setiap tab ditarik berasingan; kalau satu gagal, yang lain tetap dipakai
-//  - Semua sebab kegagalan dipaparkan (bukan mesej generik)
-// ===================================================================
-const LIVE_CONFIG_KEY = "med_search_live_sheets_v38";
+function findIndication(textStr, ingredientHint, allowFetch = true) {
+  return findBluebookByText(textStr) || lookupAutoIndication(ingredientHint || textStr, allowFetch);
+}
+
+function indicationText(bb) {
+  if (bb && bb.loading) return "Looking up indication (openFDA)...";
+  return bb ? (bb.indication || "-") : "No indication found (local reference & openFDA).";
+}
+
+// ---------------------------------------------------------------------
+// Live Google Sheets sync
+//   Contract tab : header found automatically, product name = column "Item"
+//   APPL tab     : header on row 7, product name = column "Deskripsi Produk"
+// ---------------------------------------------------------------------
+const LIVE_CONFIG_KEY = "med_search_live_sheets_v41";
+const LIVE_CACHE_KEY = "med_live_data_cache_v1";
 const LIVE_DEFAULTS = {
   sheetId: "165i_ArBwBG43MFFrzEuCbDTY4L1dn5TcyilHJKkusTA",
   kontrakGid: "0",
   kontrakName: "Kontrak",
   applGid: "1092789583",
   applName: "APPL",
-  autoRefreshMs: 60000
+  autoRefreshMs: 600000 // 10 minutes
 };
-const APPL_HEADER_ROW = 7; // baris 7 (1-based) = index 6
+const APPL_HEADER_ROW = 7;
+const MIN_REFRESH_MS = 120000;
 
-const liveState = { KONTRAK: [], APPL: [], imported: [], timer: null, busy: false };
+const liveState = { KONTRAK: [], APPL: [], imported: [], timer: null, busy: false, lastSync: 0 };
 
 function getLiveConfig() {
   const params = new URLSearchParams(window.location.search);
@@ -403,6 +681,27 @@ function saveLiveConfig(cfg) {
   try { localStorage.setItem(LIVE_CONFIG_KEY, JSON.stringify(cfg)); } catch {}
 }
 
+function saveLiveCache() {
+  try {
+    localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ ts: Date.now(), KONTRAK: liveState.KONTRAK, APPL: liveState.APPL }));
+  } catch { /* quota exceeded: skip caching */ }
+}
+
+function loadLiveCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || "null");
+    if (!c) return false;
+    liveState.KONTRAK = Array.isArray(c.KONTRAK) ? c.KONTRAK : [];
+    liveState.APPL = Array.isArray(c.APPL) ? c.APPL : [];
+    liveState.lastSync = c.ts || 0;
+    const t = c.ts ? new Date(c.ts).toLocaleString([], { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "?";
+    setLivePill("liveSyncPill", `Live Sheet: showing saved data (${t})`, false);
+    setLivePill("kontrakPill", `Contract tab: ${liveState.KONTRAK.length} records (saved)`, liveState.KONTRAK.length > 0);
+    setLivePill("applPill", `APPL tab: ${liveState.APPL.length} records (saved)`, liveState.APPL.length > 0);
+    return liveState.KONTRAK.length + liveState.APPL.length > 0;
+  } catch { return false; }
+}
+
 function buildExportCsvUrl(sheetId, gid) {
   return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv&gid=${encodeURIComponent(gid)}`;
 }
@@ -416,7 +715,7 @@ function normHeader(s) {
   return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
-// CSV -> matriks. BARIS KOSONG DIKEKALKAN supaya nombor baris sepadan dengan Google Sheet.
+// CSV -> matrix. Blank rows are KEPT so row numbers match the Google Sheet.
 function parseCsvMatrix(csvText) {
   const text = String(csvText || "").replace(/^﻿/, "");
   const matrix = [];
@@ -424,26 +723,21 @@ function parseCsvMatrix(csvText) {
   let cur = "";
   let inQuotes = false;
   const endRow = () => { row.push(cur.trim()); matrix.push(row); row = []; cur = ""; };
-
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (ch === '"') {
-      if (inQuotes && text[i + 1] === '"') { cur += '"'; i++; }
-      else inQuotes = !inQuotes;
+      if (inQuotes && text[i + 1] === '"') { cur += '"'; i++; } else inQuotes = !inQuotes;
     } else if (ch === "," && !inQuotes) {
       row.push(cur.trim()); cur = "";
     } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
       if (ch === "\r" && text[i + 1] === "\n") i++;
       endRow();
-    } else {
-      cur += ch;
-    }
+    } else cur += ch;
   }
   if (cur.length > 0 || row.length > 0) endRow();
   return matrix;
 }
 
-// Cari baris header. APPL: cuba baris 7 dahulu, kemudian imbas. KONTRAK: imbas.
 function findHeaderRow(matrix, sourceType) {
   const isHeader = sourceType === "APPL"
     ? (cells) => cells.some((c) => c === "deskripsi produk" || c.startsWith("deskripsi produk"))
@@ -453,9 +747,7 @@ function findHeaderRow(matrix, sourceType) {
     return APPL_HEADER_ROW - 1;
   }
   const limit = Math.min(matrix.length, 40);
-  for (let i = 0; i < limit; i++) {
-    if (isHeader(norm(matrix[i]))) return i;
-  }
+  for (let i = 0; i < limit; i++) if (isHeader(norm(matrix[i]))) return i;
   return -1;
 }
 
@@ -470,18 +762,15 @@ function matrixToObjects(matrix, headerIdx) {
       const h = headers[c];
       if (!h) continue;
       const v = String(vals[c] || "").trim();
-      if (!(h in obj) || (!obj[h] && v)) obj[h] = v; // header berulang: ambil yang ada nilai
+      if (!(h in obj) || (!obj[h] && v)) obj[h] = v;
     }
     out.push(obj);
   }
   return out;
 }
 
-// Padanan tepat dahulu, kemudian padanan separa (hanya untuk kunci >= 5 aksara)
 function pickField(obj, keys) {
-  for (const k of keys) {
-    if (obj[k] && String(obj[k]).trim()) return String(obj[k]).trim();
-  }
+  for (const k of keys) if (obj[k] && String(obj[k]).trim()) return String(obj[k]).trim();
   const entries = Object.entries(obj);
   for (const k of keys) {
     if (k.length < 5) continue;
@@ -494,48 +783,41 @@ function pickField(obj, keys) {
 function mapLiveTabRowsToEntries(rawObjs, sourceType) {
   const isApplTab = sourceType === "APPL";
   return rawObjs.map((r, idx) => {
-    // --- Nama produk: APPL = "Deskripsi Produk", KONTRAK = "Item" ---
     const item = isApplTab
       ? pickField(r, ["deskripsi produk", "deskripsi produk terkini", "deskripsi produk dahulu"])
       : pickField(r, ["item", "nama ubat di dalam phis", "nama ubat", "nama produk"]);
     const itemAlt = isApplTab ? pickField(r, ["deskripsi produk dahulu"]) : "";
-
-    const brand = pickField(r, ["jenama terkini", "jenama dahulu", "jenama", "brand"]);
-    const mal = pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "no. mal", "mal"]);
     const kodProduk = pickField(r, ["kod produk", "kod_produk"]);
-    const kodLama = pickField(r, ["kod lama", "kod_lama"]);
     const notes = pickField(r, ["catatan pindaan", "catatan", "notes"]);
     const refNo = pickField(r, [
-      "nombor rujukan kelulusan bpps, kkm dan tarikh", "nombor rujukan",
-      "no kontrak", "no. kontrak"
-    ]) || (isApplTab && kodProduk ? `Kontrak APPL (${kodProduk})` : "");
-
+      "nombor rujukan kelulusan bpps, kkm dan tarikh", "nombor rujukan", "no kontrak", "no. kontrak"
+    ]) || (isApplTab && kodProduk ? `APPL contract (${kodProduk})` : "");
     return {
       id: isApplTab ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
       item,
       itemAlt,
-      brand,
-      mal,
+      brand: pickField(r, ["jenama terkini", "jenama dahulu", "jenama", "brand"]),
+      mal: pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "no. mal", "mal"]),
       kodProduk,
-      kodLama,
+      kodLama: pickField(r, ["kod lama", "kod_lama"]),
       packaging: pickField(r, ["pembungkusan terkini", "pembungkusan dahulu", "pembungkusan", "packaging"]),
       sku: pickField(r, ["sku"]),
       moq: pickField(r, ["moq"]),
       priceRm: pickField(r, ["harga terkini", "harga", "harga (rm)", "price"]),
       country: pickField(r, ["negara", "country"]),
-      applCategory: isApplTab ? (pickField(r, ["kategori appl", "kategori"]) || "Kategori A - Produk Ubat-ubatan") : "",
+      applCategory: isApplTab ? (pickField(r, ["kategori appl", "kategori"]) || "Category A - Medicinal Products") : "",
       supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan", "tarikh kemas kini"]),
       notes,
       contractNo: refNo,
       contractStart: pickField(r, ["kontrak mula", "tarikh mula"]),
       contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isApplTab ? "2026 (APPL 2023-2026)" : ""),
-      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isApplTab ? "APPL LIVE" : "AKTIF"),
+      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isApplTab ? "APPL LIVE" : "ACTIVE"),
       supplier: pickField(r, ["pembekal terkini", "pembekal dahulu", "pembekal", "supplier"]),
       manufacturer: pickField(r, ["pengilang terkini", "pengilang dahulu", "pengilang", "buatan/ pengilang", "buatan/pengilang", "manufacturer"]),
-      fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isApplTab ? "Kategori A - Produk Ubat-ubatan" : ""),
+      fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isApplTab ? "Category A - Medicinal Products" : ""),
       risk: pickField(r, ["risiko jurang bekalan (semakan)", "risiko"]) || notes
     };
-  }).filter((x) => x.item); // baris tanpa nama produk (Item / Deskripsi Produk) diabaikan
+  }).filter((x) => x.item);
 }
 
 async function fetchCsvOnce(url) {
@@ -543,43 +825,38 @@ async function fetchCsvOnce(url) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const txt = await res.text();
   const head = txt.trim().slice(0, 200).toLowerCase();
-  if (!txt.trim()) throw new Error("respons kosong");
+  if (!txt.trim()) throw new Error("empty response");
   if (head.startsWith("<!doctype") || head.startsWith("<html")) {
-    throw new Error("dapat halaman HTML (sheet belum 'Anyone with the link can view' / perlu login)");
+    throw new Error("received an HTML page (sheet is not shared as 'Anyone with the link can view', or sign-in is required)");
   }
   return txt;
 }
 
-// Tarik satu tab: cuba beberapa endpoint, sahkan header, pulangkan rekod.
 async function loadLiveTab(sourceType, sheetId, gid, name) {
   const attempts = [];
   if (gid !== "") {
     attempts.push({ label: "export+gid", url: buildExportCsvUrl(sheetId, gid) });
     attempts.push({ label: "gviz+gid", url: buildGvizCsvUrl(sheetId, { gid }) });
   }
-  if (name) attempts.push({ label: "gviz+nama tab", url: buildGvizCsvUrl(sheetId, { name }) });
+  if (name) attempts.push({ label: "gviz+tab name", url: buildGvizCsvUrl(sheetId, { name }) });
   if (gid !== "") {
-    // pilihan terakhir: proksi CORS awam
-    const u = buildExportCsvUrl(sheetId, gid);
-    attempts.push({ label: "proksi", url: `https://corsproxy.io/?${encodeURIComponent(u)}` });
+    attempts.push({ label: "proxy", url: `https://corsproxy.io/?${encodeURIComponent(buildExportCsvUrl(sheetId, gid))}` });
   }
-
   const errors = [];
   for (const a of attempts) {
     try {
-      const txt = await fetchCsvOnce(a.url);
-      const matrix = parseCsvMatrix(txt);
+      const matrix = parseCsvMatrix(await fetchCsvOnce(a.url));
       const headerIdx = findHeaderRow(matrix, sourceType);
       if (headerIdx < 0) {
-        const want = sourceType === "APPL" ? `"Deskripsi Produk" (header baris ${APPL_HEADER_ROW})` : `"Item"`;
-        throw new Error(`header ${want} tidak dijumpai`);
+        const want = sourceType === "APPL" ? `"Deskripsi Produk" (header on row ${APPL_HEADER_ROW})` : `"Item"`;
+        throw new Error(`header ${want} not found`);
       }
       const rows = mapLiveTabRowsToEntries(matrixToObjects(matrix, headerIdx), sourceType);
-      if (rows.length === 0) throw new Error("header dijumpai tetapi tiada baris data");
+      if (rows.length === 0) throw new Error("header found but no data rows");
       return { rows, via: a.label, headerRow: headerIdx + 1 };
     } catch (e) {
       const msg = e && e.message === "Failed to fetch"
-        ? "gagal capai (disekat CORS / rangkaian / sheet tidak public)"
+        ? "request failed (blocked by CORS / network / sheet not public)"
         : (e && e.message) || String(e);
       errors.push(`${a.label}: ${msg}`);
     }
@@ -590,7 +867,7 @@ async function loadLiveTab(sourceType, sheetId, gid, name) {
 }
 
 function setLivePill(id, text, ok) {
-  const el = document.getElementById(id);
+  const el = $(id);
   if (!el) return;
   el.textContent = text;
   el.className = ok ? "pill ok" : "pill";
@@ -606,21 +883,18 @@ async function syncFromGoogleSheets(manualClick = false) {
   if (liveState.busy) return;
   const cfg = getLiveConfig();
   if (!cfg.sheetId) {
-    if (manualClick) alert("Sila isi Google Sheet ID di menu dahulu.");
+    if (manualClick) alert("Please enter the Google Sheet ID in the menu first.");
     return;
   }
   liveState.busy = true;
-  setLivePill("liveSyncPill", "Live Sheet: Syncing...", false);
+  setLivePill("liveSyncPill", "Live Sheet: syncing...", false);
 
   const jobs = [
-    { key: "KONTRAK", label: "Kontrak", pill: "kontrakPill", gid: cfg.kontrakGid, name: cfg.kontrakName },
-    { key: "APPL", label: "APPL", pill: "applPill", gid: cfg.applGid, name: cfg.applName }
+    { key: "KONTRAK", label: "Contract tab", pill: "kontrakPill", gid: cfg.kontrakGid, name: cfg.kontrakName },
+    { key: "APPL", label: "APPL tab", pill: "applPill", gid: cfg.applGid, name: cfg.applName }
   ].filter((j) => j.gid !== "" || j.name);
 
-  const settled = await Promise.allSettled(
-    jobs.map((j) => loadLiveTab(j.key, cfg.sheetId, j.gid, j.name))
-  );
-
+  const settled = await Promise.allSettled(jobs.map((j) => loadLiveTab(j.key, cfg.sheetId, j.gid, j.name)));
   const failures = [];
   let okCount = 0;
   settled.forEach((res, i) => {
@@ -628,29 +902,28 @@ async function syncFromGoogleSheets(manualClick = false) {
     if (res.status === "fulfilled") {
       okCount++;
       liveState[j.key] = res.value.rows;
-      setLivePill(j.pill, `${j.label}: ${res.value.rows.length} rekod (header baris ${res.value.headerRow})`, true);
+      setLivePill(j.pill, `${j.label}: ${res.value.rows.length} records (header row ${res.value.headerRow})`, true);
     } else {
       failures.push(`• ${j.label}: ${res.reason.message}`);
       const prev = liveState[j.key].length;
-      setLivePill(j.pill, `${j.label}: gagal${prev ? ` (guna data lama ${prev})` : ""}`, false);
+      setLivePill(j.pill, `${j.label}: failed${prev ? ` (using saved ${prev})` : ""}`, false);
     }
   });
 
-  if (okCount > 0) rebuildContractsFromLive();
-
-  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  if (failures.length === 0) {
-    setLivePill("liveSyncPill", `Live Sheet: Synced (${nowStr})`, true);
-  } else if (okCount > 0) {
-    setLivePill("liveSyncPill", `Live Sheet: Separa berjaya (${nowStr})`, false);
-  } else {
-    setLivePill("liveSyncPill", "Live Sheet: Gagal — lihat butiran", false);
+  if (okCount > 0) {
+    liveState.lastSync = Date.now();
+    saveLiveCache();
+    rebuildContractsFromLive();
   }
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})`, true);
+  else if (okCount > 0) setLivePill("liveSyncPill", `Live Sheet: partly synced (${nowStr})`, false);
+  else setLivePill("liveSyncPill", "Live Sheet: failed (see details)", false);
 
-  if (failures.length > 0 && manualClick) {
+  if (failures.length && manualClick) {
     alert(
-      "Sebahagian/semua tab gagal ditarik dari Google Sheet:\n\n" + failures.join("\n") +
-      "\n\nSemak: (1) Share = 'Anyone with the link can view', (2) Sheet ID & GID betul, (3) tab ada header yang diminta."
+      "Some or all tabs could not be loaded from Google Sheets:\n\n" + failures.join("\n") +
+      "\n\nCheck: (1) sharing is 'Anyone with the link can view', (2) Sheet ID and GIDs are correct, (3) the tab has the expected header."
     );
   }
   liveState.busy = false;
@@ -660,76 +933,54 @@ function startAutoRefresh() {
   const cfg = getLiveConfig();
   if (liveState.timer) clearInterval(liveState.timer);
   liveState.timer = null;
-  if (cfg.sheetId && cfg.autoRefreshMs >= 15000) {
+  if (cfg.sheetId && cfg.autoRefreshMs >= MIN_REFRESH_MS) {
     liveState.timer = setInterval(() => syncFromGoogleSheets(false), cfg.autoRefreshMs);
   }
 }
 
+// When the phone/browser comes back to the foreground, refresh if data is stale
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  const cfg = getLiveConfig();
+  if (cfg.sheetId && Date.now() - liveState.lastSync > Math.max(cfg.autoRefreshMs, MIN_REFRESH_MS)) {
+    syncFromGoogleSheets(false);
+  }
+});
+
 function fillLiveForm() {
   const cfg = getLiveConfig();
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const set = (id, v) => { const el = $(id); if (el) el.value = v; };
   set("cfgSheetId", cfg.sheetId);
   set("cfgKontrakGid", cfg.kontrakGid);
   set("cfgApplGid", cfg.applGid);
 }
 
 function saveLiveForm() {
-  const get = (id) => (document.getElementById(id)?.value || "").trim();
-  const cfg = getLiveConfig();
-  // URL penuh Google Sheet pun diterima: ambil ID daripadanya
+  const get = (id) => ($(id)?.value || "").trim();
   let sid = get("cfgSheetId");
   const m = sid.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
   if (m) sid = m[1];
-  saveLiveConfig({
-    ...cfg,
-    sheetId: sid,
-    kontrakGid: get("cfgKontrakGid"),
-    applGid: get("cfgApplGid")
-  });
+  saveLiveConfig({ ...getLiveConfig(), sheetId: sid, kontrakGid: get("cfgKontrakGid"), applGid: get("cfgApplGid") });
   fillLiveForm();
   startAutoRefresh();
   syncFromGoogleSheets(true);
 }
 
-
-async function init() {
-  try {
-    const [prodRes, bbRes, cRes] = await Promise.all([
-      fetch("./data/products.json"),
-      fetch("./data/open_bluebook_indications.json"),
-      fetch("./data/contracts_snapshot.json")
-    ]);
-    if (!prodRes.ok) throw new Error("Failed to load data");
-    state.products = await prodRes.json();
-    if (bbRes && bbRes.ok) {
-      state.bluebookList = await bbRes.json();
-      els.bbPill.textContent = `Indications: ${state.bluebookList.length} entries`;
-    }
-    indexContracts([]);
-    prepareSearchIndex();
-    render();
-    fillLiveForm();
-    startAutoRefresh();
-    syncFromGoogleSheets(false);
-  } catch {
-    els.statusTitle.textContent = "Failed to load data";
-    els.statusDesc.textContent = "Please ensure data/products.json exists in the repository.";
-  }
-}
-
+// ---------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------
 function renderMoreInfoButton(uid) {
-  const isOpen = state.expandedIds.has(uid);
-  const label = isOpen ? "Hide Info" : "More Info";
+  const label = state.expandedIds.has(uid) ? "Hide Info" : "More Info";
   return `<button class="btn btn-secondary btn-sm more-info-btn" data-uid="${escapeHtml(uid)}" type="button">${label}</button>`;
 }
 
-function renderCompactCard({ uid, fullDrugName, mfrType, statusLabel, simpleIndication, codeLabel, detailHtml }) {
+function renderCompactCard({ uid, titleHtml, mfrType, statusLabel, simpleIndication, codeLabel, detailHtml }) {
   const isOpen = state.expandedIds.has(uid);
   return `
     <article class="card">
       <div class="card-top">
         <div class="card-main">
-          <h3 class="card-title">${escapeHtml(fullDrugName)}</h3>
+          <h3 class="card-title">${titleHtml}</h3>
           <div class="compact-lines">
             <div class="compact-row"><span class="row-label">Manufacturer :</span> <strong>${escapeHtml(mfrType)}</strong></div>
             <div class="compact-row"><span class="row-label">Status :</span> <strong>${escapeHtml(statusLabel)}</strong></div>
@@ -742,249 +993,290 @@ function renderCompactCard({ uid, fullDrugName, mfrType, statusLabel, simpleIndi
         </div>
       </div>
       ${isOpen ? `<div class="more-info-panel">${detailHtml}</div>` : ""}
-    </article>
-  `;
+    </article>`;
+}
+
+function field(label, valueHtml) {
+  return `<div><span class="detail-k">${escapeHtml(label)}:</span> ${valueHtml}</div>`;
+}
+
+function renderRecord(rec, level) {
+  const isAppl = isApplRecord(rec);
+  const src = isAppl ? "APPL" : "Contract";
+  const rows = [];
+  rows.push(field(isAppl ? "APPL reference" : "Contract no.", `<strong>${escapeHtml(rec.contractNo || rec.kodProduk || "-")}</strong>`));
+  if (rec.kodProduk && !isAppl) rows.push(field("Product code", `<strong>${escapeHtml(rec.kodProduk)}</strong>`));
+  if (rec.contractStart || rec.contractEnd) {
+    rows.push(field("Period", `<strong>${escapeHtml(rec.contractStart || "-")}</strong> → <strong>${escapeHtml(rec.contractEnd || "-")}</strong>`));
+  }
+  if (rec.supplier) rows.push(field("Supplier", `<strong>${escapeHtml(rec.supplier.replace(/\r?\n/g, " • "))}</strong>`));
+  if (rec.manufacturer) rows.push(field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(rec.manufacturer))}</strong>`));
+  if (rec.brand) rows.push(field("Brand", escapeHtml(rec.brand.replace(/\r?\n/g, " • "))));
+  if (rec.mal) rows.push(field("Registration no.", escapeHtml(rec.mal)));
+  rows.push(field("Status", `<strong>${escapeHtml(rec.status || "-")}</strong>`));
+  if (rec.packaging || rec.sku || rec.moq || rec.priceRm) {
+    rows.push(field("Packaging / Price", `<strong>${escapeHtml(rec.packaging || "-")}</strong> (${escapeHtml(rec.sku || "-")}, MOQ: ${escapeHtml(rec.moq || "-")}) • <strong>${escapeHtml(rec.priceRm ? "RM " + rec.priceRm : "-")}</strong>`));
+  }
+  if (rec.supplyDate) rows.push(field("Supply date", escapeHtml(rec.supplyDate)));
+  if (rec.risk) rows.push(field("Note / supply risk", escapeHtml(rec.risk)));
+  const warn = level === "unverified" ? ` <span class="tag tag-warn">strength not stated</span>` : "";
+  return `
+    <div class="rec">
+      <div class="rec-head"><span class="tag ${isAppl ? "tag-appl" : "tag-contract"}">${src}</span> ${escapeHtml(rec.item || rec.brand || "-")}${warn}</div>
+      <div class="detail-grid">${rows.join("")}</div>
+    </div>`;
+}
+
+function relatedNote(related) {
+  if (!related.length) return "";
+  const k = related.filter((r) => !isApplRecord(r)).length;
+  const a = related.length - k;
+  const parts = [];
+  if (k) parts.push(`${k} in Contract`);
+  if (a) parts.push(`${a} in APPL`);
+  const ing = escapeHtml(extractIngredient(related[0].item || ""));
+  return `<div class="related-note">Not shown: ${parts.join(" and ")} for other strengths / forms of the same ingredient.
+    ${ing ? `<button type="button" class="link-btn" data-search="${ing}">Search “${ing}”</button>` : ""}</div>`;
+}
+
+function linksPanel(fukkmLabel) {
+  return `
+    <div class="panel panel-links">
+      <strong>FUKKM &amp; NPRA:</strong>
+      <span class="badge badge-cat">${escapeHtml(fukkmLabel)}</span>
+      <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Open FUKKM Portal ↗</a>
+      <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Check Quest3+ NPRA ↗</a>
+    </div>`;
+}
+
+function indicationPanel(bb) {
+  return `
+    <div class="panel panel-bb detail-block">
+      <div class="detail-heading">Clinical Indication</div>
+      <div>${escapeHtml(indicationText(bb))}</div>
+      ${bb && bb.source ? `<div class="detail-meta">Source: ${escapeHtml(bb.source)}</div>` : ""}
+    </div>`;
+}
+
+function codeOf(p) {
+  return String(p.malNo || p.regNo || "-").replace(/^Semak\s+/i, "");
+}
+
+function productCard(item, cardIdx, terms) {
+  const uid = item._uid;
+  const m = matchContractsForProduct(item);
+  const hits = [...m.exact, ...m.unverified];
+  const kHits = hits.filter((x) => !isApplRecord(x));
+  const aHits = hits.filter((x) => isApplRecord(x));
+  const parts = ["Local"];
+  if (kHits.length) parts.push(`Contract (${kHits.length})`);
+  if (aHits.length) parts.push(`APPL (${aHits.length})`);
+  const statusLabel = parts.join(" • ");
+
+  const bb = findIndication(`${item.title} ${item.subtitle}`, item.subtitle || item.title, cardIdx < 10 || state.expandedIds.has(uid));
+  const simpleIndication = bb && bb.loading ? "Looking up indication (openFDA)..." : (bb ? toSimpleIndication(bb.indication) : "Not available");
+  const fullName = item.subtitle && item.subtitle !== item.title ? `${item.title} (${item.subtitle})` : item.title;
+  const fukkmLabel = (hits[0] && hits[0].fukkmGroup) || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
+
+  let detailHtml = "";
+  if (state.expandedIds.has(uid)) {
+    const contractsHtml = hits.length
+      ? [...m.exact.map((r) => renderRecord(r, "exact")), ...m.unverified.map((r) => renderRecord(r, "unverified"))].join("")
+      : `<div>No Contract or APPL record for this product (same ingredient, strength and form).</div>`;
+    detailHtml = `
+      <div class="panel panel-mfr detail-block">
+        <div class="detail-heading">Local Manufacturer</div>
+        <div class="detail-grid">
+          ${field("Product", `<strong>${escapeHtml(fullName)}</strong>`)}
+          ${field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(item.manufacturer) || "-")}</strong> (Local)`)}
+          ${item.holder ? field("Registration holder", escapeHtml(item.holder)) : ""}
+          ${item.address ? field("Address", escapeHtml(item.address)) : ""}
+          ${item.phone ? field("Phone", escapeHtml(item.phone)) : ""}
+          ${field("Registration no.", `<strong>${escapeHtml(codeOf(item))}</strong>`)}
+        </div>
+      </div>
+      ${indicationPanel(bb)}
+      <div class="panel panel-contract detail-block">
+        <div class="detail-heading">Contract &amp; APPL records for this product</div>
+        ${contractsHtml}
+        ${relatedNote(m.related)}
+      </div>
+      ${linksPanel(fukkmLabel)}`;
+  }
+
+  return renderCompactCard({
+    uid, titleHtml: highlight(fullName, terms), mfrType: "Local", statusLabel, simpleIndication, codeLabel: codeOf(item), detailHtml
+  });
+}
+
+function contractCard(c, cardIdx, terms) {
+  const uid = c._uid;
+  const isAppl = isApplRecord(c);
+  const srcLabel = isAppl ? "APPL" : "Contract";
+  const lm = matchProductsForContract(c);
+  const local = [...lm.exact, ...lm.unverified];
+  const mfrType = local.length ? "Local" : "Import";
+  const statusLabel = local.length ? `${srcLabel} • Local match (${local.length})` : `${srcLabel} • No local manufacturer match`;
+  const bb = findIndication(`${c.item} ${c.brand}`, c.item, cardIdx < 10 || state.expandedIds.has(uid));
+  const simpleIndication = bb && bb.loading ? "Looking up indication (openFDA)..." : (bb ? toSimpleIndication(bb.indication) : "Not available");
+  const cleanBrand = c.brand ? c.brand.replace(/\r?\n/g, " • ") : "";
+  const fullName = cleanBrand && cleanBrand !== c.item ? `${c.item} (${cleanBrand})` : c.item;
+  const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
+
+  let detailHtml = "";
+  if (state.expandedIds.has(uid)) {
+    const shown = local.slice(0, 5);
+    const localHtml = local.length
+      ? shown.map((p) => `
+          <div class="rec">
+            <div class="rec-head"><span class="tag tag-local">Local</span> ${escapeHtml(p.subtitle && p.subtitle !== p.title ? `${p.title} (${p.subtitle})` : p.title)}
+              ${lm.unverified.includes(p) ? `<span class="tag tag-warn">strength not stated</span>` : ""}</div>
+            <div class="detail-grid">
+              ${field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(p.manufacturer) || "-")}</strong>`)}
+              ${p.holder ? field("Registration holder", escapeHtml(p.holder)) : ""}
+              ${p.address ? field("Address", escapeHtml(p.address)) : ""}
+              ${p.phone ? field("Phone", escapeHtml(p.phone)) : ""}
+              ${field("Registration no.", escapeHtml(codeOf(p)))}
+            </div>
+          </div>`).join("") + (local.length > 5 ? `<div class="related-note">… and ${local.length - 5} more local products with the same ingredient, strength and form.</div>` : "")
+      : `<div>No local manufacturer found for this exact ingredient, strength and form. Treated as Import.</div>`;
+    const relLocal = lm.related.length
+      ? `<div class="related-note">Not shown: ${lm.related.length} local products with the same ingredient but a different strength / form.</div>` : "";
+
+    detailHtml = `
+      <div class="panel panel-contract detail-block">
+        <div class="detail-heading">${srcLabel} record</div>
+        ${renderRecord(c, "exact")}
+      </div>
+      <div class="panel panel-mfr detail-block">
+        <div class="detail-heading">Local manufacturers (same ingredient, strength &amp; form)</div>
+        ${localHtml}${relLocal}
+      </div>
+      ${indicationPanel(bb)}
+      ${linksPanel(fukkmLabel)}`;
+  }
+
+  return renderCompactCard({
+    uid, titleHtml: highlight(fullName, terms), mfrType, statusLabel, simpleIndication, codeLabel: c.mal || c.kodProduk || "-", detailHtml
+  });
+}
+
+function bbRefCard(bb, idx) {
+  const uid = `BB-${idx + 1}`;
+  const title = String(bb.drugKey || "").toUpperCase();
+  const key = String(bb.drugKey || "").toLowerCase();
+  const localCount = state.products.filter((p) => (p._nameHay || "").includes(key)).length;
+  let detailHtml = "";
+  if (state.expandedIds.has(uid)) {
+    detailHtml = `
+      <div class="panel panel-mfr">
+        <strong>Manufacturer:</strong> ${localCount ? `Local (${localCount} matching local products)` : "Import (no local product found)"}
+      </div>
+      ${indicationPanel(bb)}
+      <div class="panel panel-contract"><strong>Status:</strong> None (not in current Contract or APPL records)</div>
+      ${linksPanel(bb.fukkmStatus || "Check FUKKM Portal")}`;
+  }
+  return renderCompactCard({
+    uid, titleHtml: escapeHtml(title), mfrType: localCount ? "Local" : "Import", statusLabel: "Reference only (no Contract / APPL)",
+    simpleIndication: toSimpleIndication(bb.indication), codeLabel: title, detailHtml
+  });
 }
 
 function render() {
-  const rawQ = state.query.trim().toLowerCase();
-  const q = normalizeQueryAliases(rawQ);
+  const q = normalizeQuery(state.query);
   els.clearBtn.classList.toggle("hidden", !state.query);
+  els.showMoreBtn.classList.add("hidden");
 
   const isContractTab = state.cat === "APPL_KONTRAK";
-  const pool = isContractTab
-    ? []
-    : state.products.filter((p) => state.cat === "ALL" || p.cat === state.cat);
 
   if (!q) {
+    const poolSize = state.products.filter((p) => state.cat === "ALL" || p.cat === state.cat).length;
     if (isContractTab) {
       els.statusTitle.textContent = `${state.contractsList.length.toLocaleString()} APPL & Contract records available`;
-      els.statusDesc.textContent = "Type a keyword to search APPL and Contract records. Click More Info for full details.";
+      els.statusDesc.textContent = "Type a keyword to search APPL and Contract records.";
     } else {
-      els.statusTitle.textContent = `${pool.length.toLocaleString()} manufacturer records available (${state.contractsList.length.toLocaleString()} APPL & Contract records searchable)`;
-      els.statusDesc.textContent = "Showing full drug name, Manufacturer (Local / Import), Status (APPL / Contract / None), and Simple Indication. Click More Info for full details.";
+      els.statusTitle.textContent = `${poolSize.toLocaleString()} manufacturer records available (${state.contractsList.length.toLocaleString()} APPL & Contract records searchable)`;
+      els.statusDesc.textContent = "Search by drug name, active ingredient, strength (e.g. “cefuroxime 500mg”), MAL / APPL code, supplier or manufacturer. Tap More Info on a result to see details for that exact product only.";
     }
     els.resultsList.innerHTML = "";
     return;
   }
 
-  const terms = q.split(/\s+/).filter(Boolean);
+  const terms = q.split(" ").filter(Boolean);
   const qNorm = normKey(q);
+  const wantProducts = !isContractTab && (state.source === "ALL" || state.source === "LOCAL");
+  const wantContracts = state.source !== "LOCAL" && (isContractTab || state.cat === "ALL" || state.cat === "Farmaseutikal");
 
-  const prodMatches = isContractTab
-    ? []
-    : pool.filter((p) => {
-        const hay = p._search || "";
-        return terms.every((t) => hay.includes(t)) || (qNorm.length >= 4 && p._malNorm && p._malNorm.includes(qNorm));
-      });
-
-  const contractMatches = (isContractTab || state.cat === "ALL" || state.cat === "Farmaseutikal")
+  const prodMatches = wantProducts
+    ? state.products.filter((p) => (state.cat === "ALL" || p.cat === state.cat) &&
+        (terms.every((t) => p._search.includes(t)) || (qNorm.length >= 4 && p._malNorm && p._malNorm.includes(qNorm))))
+    : [];
+  const contractMatches = wantContracts
     ? state.contractsList.filter((c) => {
-        const cHay = c._search || "";
-        return terms.every((t) => cHay.includes(t)) || (qNorm.length >= 4 && c._malNorm && c._malNorm.includes(qNorm));
+        const appl = isApplRecord(c);
+        if (state.source === "KONTRAK" && appl) return false;
+        if (state.source === "APPL" && !appl) return false;
+        return terms.every((t) => c._search.includes(t)) || (qNorm.length >= 4 && c._malNorm && c._malNorm.includes(qNorm));
       })
     : [];
 
-  const totalCount = prodMatches.length + contractMatches.length;
+  const entries = [
+    ...prodMatches.map((x) => ({ kind: "p", x })),
+    ...contractMatches.map((x) => ({ kind: "c", x }))
+  ];
+  const total = entries.length;
+  const applCount = contractMatches.filter(isApplRecord).length;
+  const kontrakCount = contractMatches.length - applCount;
 
-  const bbDirectMatches = (totalCount === 0 || q.includes("secukinumab"))
+  const bbDirectMatches = total === 0
     ? state.bluebookList.filter((bb) => {
         const k = String(bb.drugKey || "").toLowerCase().trim();
         return k && (q.includes(k) || k.includes(q));
       })
     : [];
 
-  const queryLabel = rawQ !== q ? `${escapeHtml(state.query.trim())} → ${escapeHtml(q)}` : escapeHtml(state.query.trim());
-  els.statusTitle.textContent = `${totalCount.toLocaleString()} results found for "${queryLabel}"`;
-  els.statusDesc.textContent = totalCount > 0
-    ? `Showing ${prodMatches.length} manufacturer records and ${contractMatches.length} APPL / Contract records.`
-    : (bbDirectMatches.length > 0
-        ? "Not found in manufacturer or APPL/Contract lists — showing indication reference."
-        : "No matching records found for this query.");
+  els.statusTitle.textContent = `${total.toLocaleString()} result${total === 1 ? "" : "s"} for “${state.query.trim()}”`;
+  if (total > 0) {
+    els.statusDesc.textContent = `Local ${prodMatches.length.toLocaleString()} • Contract ${kontrakCount.toLocaleString()} • APPL ${applCount.toLocaleString()}. Tap More Info to see details for that exact product only.`;
+  } else {
+    const dym = didYouMean(q);
+    const base = bbDirectMatches.length
+      ? "Not found in manufacturer or APPL/Contract lists; showing the indication reference."
+      : "No matching records found.";
+    els.statusDesc.innerHTML = escapeHtml(base) + (dym.length
+      ? `<div class="dym">Did you mean: ${dym.map((k) => `<button type="button" class="chip" data-search="${escapeHtml(k)}">${escapeHtml(k)}</button>`).join(" ")}</div>`
+      : "");
+  }
 
-  const prodCardsHtml = prodMatches.slice(0, 50).map((item) => {
-    const uid = item._uid;
-    const mfrType = resolveOriginFromExcel([item]);
-    const companyName = cleanCompanyOnly(item.manufacturer) || "-";
-    const matchedContracts = findAllContractsForItem(item);
-    const kontrakHits = matchedContracts.filter((x) => !isApplRecord(x));
-    const applHits = matchedContracts.filter((x) => isApplRecord(x));
-    const c = matchedContracts[0] || null;
-    const foundSources = ["1. Tempatan"];
-    if (kontrakHits.length > 0) foundSources.push(`2. Kontrak (${kontrakHits.length})`);
-    if (applHits.length > 0) foundSources.push(`3. APPL (${applHits.length})`);
-    const statusLabel = foundSources.join(" + ");
-    const bb = findBluebookByText(`${item.title} ${item.subtitle}`);
-    const simpleIndication = bb ? toSimpleIndication(bb.indication) : "Not available";
-    const fullDrugName = item.subtitle ? `${item.title} (${item.subtitle})` : item.title;
-    const fukkmLabel = (c && c.fukkmGroup) || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
+  const visible = entries.slice(0, state.limit);
+  const html = visible.map((e, i) => (e.kind === "p" ? productCard(e.x, i, terms) : contractCard(e.x, i, terms))).join("");
+  els.resultsList.innerHTML = html + bbDirectMatches.slice(0, 10).map(bbRefCard).join("");
 
-    const contractsSummaryHtml = matchedContracts.length > 0
-      ? matchedContracts.slice(0, 5).map((rec) => {
-          const srcTag = isApplRecord(rec) ? "3. APPL" : "2. Kontrak";
-          return `<div style="margin-top:4px;">• <strong>[${escapeHtml(srcTag)}]</strong> ${escapeHtml(rec.item || rec.brand || "-")} — Ref: <strong>${escapeHtml(rec.contractNo || rec.kodProduk || "-")}</strong> (${escapeHtml(rec.contractStart || "-")} to ${escapeHtml(rec.contractEnd || "-")}) • Supplier: <strong>${escapeHtml(rec.supplier || "-")}</strong> • Status: <strong>${escapeHtml(rec.status || "-")}</strong></div>`;
-        }).join("")
-      : "None (not found in Kontrak or APPL tabs).";
-
-    const detailHtml = `
-      <div class="panel panel-mfr">
-        <strong>Source 1 — Tempatan:</strong> ${escapeHtml(companyName)} (${escapeHtml(mfrType)})<br/>
-        ${item.address ? `<span>Address: ${escapeHtml(item.address)}</span><br/>` : ""}
-        ${item.holder ? `<span>Registration Holder: ${escapeHtml(item.holder)}</span><br/>` : ""}
-        ${item.phone ? `<span>Phone: ${escapeHtml(item.phone)}</span>` : ""}
-      </div>
-      <div class="panel panel-bb">
-        <strong>Indication:</strong> ${escapeHtml(bb ? (bb.indication || "-") : "No matching indication entry in current reference file.")}
-        ${bb?.source ? `<br/><span style="font-size:0.78rem;opacity:0.85;">Source: ${escapeHtml(bb.source)}</span>` : ""}
-      </div>
-      <div class="panel panel-contract">
-        <strong>3-Source Match (${escapeHtml(statusLabel)}):</strong><br/>
-        ${contractsSummaryHtml}
-      </div>
-      <div class="panel panel-links">
-        <strong>FUKKM &amp; NPRA:</strong>
-        <span class="badge badge-cat">${escapeHtml(fukkmLabel)}</span>
-        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Open FUKKM Portal ↗</a>
-        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Check Quest3+ NPRA ↗</a>
-      </div>
-    `;
-
-    return renderCompactCard({
-      uid,
-      fullDrugName,
-      mfrType,
-      statusLabel,
-      simpleIndication,
-      codeLabel: item.malNo || item.regNo || "-",
-      detailHtml
-    });
-  }).join("");
-
-  const contractOnlyCardsHtml = contractMatches.slice(0, 50).map((c) => {
-    const uid = c._uid;
-    const isAppl = isApplRecord(c);
-    const sourceTabLabel = isAppl ? "3. APPL" : "2. Kontrak";
-    const tempatanMatches = getExcelMatchesForContract(c);
-    const tempatanHit = tempatanMatches[0] || null;
-    const mfrType = resolveOriginFromExcel(tempatanMatches);
-    const companyName = cleanCompanyOnly(c.manufacturer) || (tempatanHit ? cleanCompanyOnly(tempatanHit.manufacturer) : "-");
-    const sourceTrail = [sourceTabLabel];
-    if (tempatanMatches.length > 0) sourceTrail.push(`1. Tempatan Excel (${tempatanMatches.length})`);
-    const statusLabel = `${sourceTrail.join(" + ")} • Single/Multi-Source`;
-    const bb = findBluebookByText(`${c.item} ${c.brand}`);
-    const simpleIndication = bb ? toSimpleIndication(bb.indication) : "Not available";
-    const cleanBrand = c.brand ? c.brand.replace(/\r?\n/g, " • ") : "";
-    const fullDrugName = cleanBrand ? `${c.item || cleanBrand} (${cleanBrand})` : (c.item || cleanBrand);
-    const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
-
-    const tempatanDetailHtml = tempatanHit ? `
-        <br/><span>Tempatan Product: <strong>${escapeHtml(tempatanHit.title || "-")}</strong>${tempatanHit.subtitle ? ` (${escapeHtml(tempatanHit.subtitle)})` : ""}</span>
-        ${tempatanHit.manufacturer ? `<br/><span>Tempatan Manufacturer: <strong>${escapeHtml(tempatanHit.manufacturer)}</strong></span>` : ""}
-        ${tempatanHit.address ? `<br/><span>Address: ${escapeHtml(tempatanHit.address)}</span>` : ""}
-        ${tempatanHit.holder ? `<br/><span>Registration Holder: ${escapeHtml(tempatanHit.holder)}</span>` : ""}
-        ${tempatanHit.phone ? `<br/><span>Phone: ${escapeHtml(tempatanHit.phone)}</span>` : ""}
-        ${tempatanHit.malNo ? `<br/><span>MAL No.: <strong>${escapeHtml(tempatanHit.malNo)}</strong></span>` : ""}
-      ` : `<br/><span>Tempatan Record: Not matched in local manufacturer list (check MAL/name).</span>`;
-
-    const detailHtml = `
-      <div class="panel panel-mfr detail-block">
-        <div class="detail-heading">Manufacturer &amp; Tempatan Check</div>
-        <div class="detail-grid">
-          <div><span class="detail-k">Origin:</span> <strong>${escapeHtml(mfrType)}</strong></div>
-          <div><span class="detail-k">Manufacturer:</span> <strong>${escapeHtml((c.manufacturer || companyName || "-").replace(/\r?\n/g, " • "))}</strong></div>
-          <div><span class="detail-k">Tempatan Excel:</span> ${tempatanMatches.length > 0 ? `<strong>Matched (${tempatanMatches.length})</strong> — ${escapeHtml(tempatanHit.title || "-")}` : `<span>Not found in Tempatan Excel</span>`}</div>
-          ${tempatanHit?.holder ? `<div><span class="detail-k">Holder:</span> <span>${escapeHtml(tempatanHit.holder)}</span></div>` : ""}
-          ${tempatanHit?.address ? `<div><span class="detail-k">Address:</span> <span>${escapeHtml(tempatanHit.address)}</span></div>` : ""}
-        </div>
-      </div>
-      <div class="panel panel-bb detail-block">
-        <div class="detail-heading">Clinical Indication</div>
-        <div>${escapeHtml(bb ? (bb.indication || "-") : "No matching indication entry in current reference file.")}</div>
-        ${bb?.source ? `<div class="detail-meta">Source: ${escapeHtml(bb.source)}</div>` : ""}
-      </div>
-      <div class="panel panel-contract detail-block">
-        <div class="detail-heading">${escapeHtml(sourceTabLabel)} Details (${escapeHtml(statusLabel)})</div>
-        <div class="detail-grid">
-          <div><span class="detail-k">Reference No.:</span> <strong>${escapeHtml(c.contractNo || c.kodProduk || "-")}</strong></div>
-          <div><span class="detail-k">Contract Period:</span> <strong>${escapeHtml(c.contractStart || "-")}</strong> → <strong>${escapeHtml(c.contractEnd || "-")}</strong></div>
-          <div><span class="detail-k">Supplier:</span> <strong>${escapeHtml((c.supplier || "-").replace(/\r?\n/g, " • "))}</strong></div>
-          <div><span class="detail-k">Status:</span> <strong>${escapeHtml(c.status || "-")}</strong></div>
-          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `<div><span class="detail-k">Packaging / Price:</span> <strong>${escapeHtml(c.packaging || "-")}</strong> (${escapeHtml(c.sku || "-")}, MOQ: ${escapeHtml(c.moq || "-")}) • <strong>${escapeHtml(c.priceRm ? "RM " + c.priceRm : "-")}</strong></div>` : ""}
-          ${c.supplyDate ? `<div><span class="detail-k">Supply Date:</span> <strong>${escapeHtml(c.supplyDate)}</strong></div>` : ""}
-          ${c.risk ? `<div><span class="detail-k">Supply Risk / Note:</span> <span>${escapeHtml(c.risk)}</span></div>` : ""}
-        </div>
-      </div>
-      <div class="panel panel-links">
-        <strong>FUKKM &amp; NPRA:</strong>
-        <span class="badge badge-cat">${escapeHtml(fukkmLabel)}</span>
-        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Open FUKKM Portal ↗</a>
-        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Check Quest3+ NPRA ↗</a>
-      </div>
-    `;
-
-    return renderCompactCard({
-      uid,
-      fullDrugName,
-      mfrType,
-      statusLabel,
-      simpleIndication,
-      codeLabel: c.mal || c.kodProduk || "-",
-      detailHtml
-    });
-  }).join("");
-
-  const bbRefCardsHtml = bbDirectMatches.slice(0, 10).map((bb, idx) => {
-    const uid = `BB-${idx + 1}`;
-    const title = String(bb.drugKey || "").toUpperCase();
-    const simpleIndication = toSimpleIndication(bb.indication);
-    const bbExcelMatches = state.products.filter((p) => (p._nameHay || "").includes(String(bb.drugKey || "").toLowerCase()));
-    const bbOrigin = resolveOriginFromExcel(bbExcelMatches);
-
-    const detailHtml = `
-      <div class="panel panel-mfr">
-        <strong>Manufacturer:</strong> ${escapeHtml(bbOrigin)} (${bbExcelMatches.length > 0 ? `Matched in Tempatan Excel: ${bbExcelMatches.length}` : "Not found in Tempatan Excel"})
-      </div>
-      <div class="panel panel-bb">
-        <strong>Indication:</strong> ${escapeHtml(bb.indication || "-")}<br/>
-        <span style="font-size:0.78rem;opacity:0.85;">Source: ${escapeHtml(bb.source || "Open Bluebook")}</span>
-      </div>
-      <div class="panel panel-contract">
-        <strong>Status:</strong> None (Not in current APPL or Contract records)
-      </div>
-      <div class="panel panel-links">
-        <strong>FUKKM &amp; NPRA:</strong>
-        <span class="badge badge-cat">${escapeHtml(bb.fukkmStatus || "Check FUKKM Portal")}</span>
-        <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Open FUKKM Portal ↗</a>
-        <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Check Quest3+ NPRA ↗</a>
-      </div>
-    `;
-
-    return renderCompactCard({
-      uid,
-      fullDrugName: title,
-      mfrType: "Import",
-      statusLabel: "None",
-      simpleIndication,
-      codeLabel: title,
-      detailHtml
-    });
-  }).join("");
-
-  els.resultsList.innerHTML = prodCardsHtml + contractOnlyCardsHtml + bbRefCardsHtml;
+  if (total > visible.length) {
+    els.showMoreBtn.textContent = `Show more (${(total - visible.length).toLocaleString()} remaining)`;
+    els.showMoreBtn.classList.remove("hidden");
+  }
 }
 
+// ---------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------
 els.resultsList.addEventListener("click", (e) => {
+  const sb = e.target.closest("[data-search]");
+  if (sb) { runSearch(sb.dataset.search); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const btn = e.target.closest(".more-info-btn");
-  if (!btn) return;
+  if (!btn || !btn.dataset.uid) return;
   const uid = btn.dataset.uid;
-  if (!uid) return;
-  if (state.expandedIds.has(uid)) {
-    state.expandedIds.delete(uid);
-  } else {
-    state.expandedIds.add(uid);
-  }
+  if (state.expandedIds.has(uid)) state.expandedIds.delete(uid); else state.expandedIds.add(uid);
   render();
 });
+
+els.statusDesc.addEventListener("click", (e) => {
+  const sb = e.target.closest("[data-search]");
+  if (sb) runSearch(sb.dataset.search);
+});
+
+els.showMoreBtn.addEventListener("click", () => { state.limit += PAGE_SIZE; render(); });
 
 els.importContractBtn.addEventListener("click", () => els.contractFileInput.click());
 els.contractFileInput.addEventListener("change", (e) => {
@@ -996,14 +1288,49 @@ els.contractFileInput.addEventListener("change", (e) => {
 let _searchTimer = null;
 els.searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
+  state.limit = PAGE_SIZE;
   els.clearBtn.classList.toggle("hidden", !state.query);
+  renderSuggest();
   clearTimeout(_searchTimer);
-  _searchTimer = setTimeout(render, 70);
+  _searchTimer = setTimeout(render, 120);
+});
+
+els.searchInput.addEventListener("focus", () => { if (els.searchInput.value.trim().length >= 2) renderSuggest(); });
+els.searchInput.addEventListener("keydown", (e) => {
+  const items = els.suggestBox.querySelectorAll(".suggest-item");
+  const open = !els.suggestBox.classList.contains("hidden") && items.length;
+  if (e.key === "ArrowDown" && open) {
+    e.preventDefault();
+    suggestActive = (suggestActive + 1) % items.length;
+  } else if (e.key === "ArrowUp" && open) {
+    e.preventDefault();
+    suggestActive = (suggestActive - 1 + items.length) % items.length;
+  } else if (e.key === "Enter") {
+    if (open && suggestActive >= 0) { e.preventDefault(); runSearch(suggestItems[suggestActive].text); return; }
+    runSearch(els.searchInput.value);
+    els.searchInput.blur();
+    return;
+  } else if (e.key === "Escape") { hideSuggest(); return; }
+  else return;
+  items.forEach((el, i) => el.classList.toggle("active", i === suggestActive));
+});
+
+// pointerdown (not click) so the input does not lose focus first
+els.suggestBox.addEventListener("pointerdown", (e) => {
+  const it = e.target.closest(".suggest-item");
+  if (!it) return;
+  e.preventDefault();
+  runSearch(suggestItems[Number(it.dataset.i)].text);
+});
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest(".search-wrap")) hideSuggest();
 });
 
 els.clearBtn.addEventListener("click", () => {
   state.query = "";
   els.searchInput.value = "";
+  state.limit = PAGE_SIZE;
+  hideSuggest();
   els.searchInput.focus();
   render();
 });
@@ -1014,54 +1341,70 @@ els.catFilterGroup.addEventListener("click", (e) => {
   els.catFilterGroup.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
   chip.classList.add("active");
   state.cat = chip.dataset.cat;
+  state.limit = PAGE_SIZE;
   render();
 });
 
-const searchBtnEl = document.getElementById("searchBtn");
-if (searchBtnEl) {
-  searchBtnEl.addEventListener("click", () => {
-    state.query = els.searchInput.value;
-    render();
-  });
-}
-els.searchInput.addEventListener("change", (e) => {
-  state.query = e.target.value;
+els.sourceFilterGroup.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  els.sourceFilterGroup.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+  chip.classList.add("active");
+  state.source = chip.dataset.source;
+  state.limit = PAGE_SIZE;
   render();
 });
 
+$("searchBtn").addEventListener("click", () => runSearch(els.searchInput.value));
+$("saveCfgBtn").addEventListener("click", saveLiveForm);
+$("liveSheetBtn").addEventListener("click", () => syncFromGoogleSheets(true));
+$("clearCacheBtn").addEventListener("click", () => {
+  if (!confirm("Clear saved Google Sheet data and the indication cache on this device?")) return;
+  try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(BB_CACHE_KEY); } catch {}
+  location.reload();
+});
 
-const saveCfgBtnEl = document.getElementById("saveCfgBtn");
-if (saveCfgBtnEl) saveCfgBtnEl.addEventListener("click", saveLiveForm);
-const liveSheetBtnEl = document.getElementById("liveSheetBtn");
-if (liveSheetBtnEl) {
-  liveSheetBtnEl.addEventListener("click", () => syncFromGoogleSheets(true));
-}
-
-init();
-
-
-// Hamburger Menu / Drawer Controls (v33)
-const menuToggleBtnEl = document.getElementById("menuToggleBtn");
-const closeDrawerBtnEl = document.getElementById("closeDrawerBtn");
-const drawerMenuEl = document.getElementById("drawerMenu");
-const drawerBackdropEl = document.getElementById("drawerBackdrop");
-
+// Drawer
+const drawerMenuEl = $("drawerMenu");
+const drawerBackdropEl = $("drawerBackdrop");
+const menuToggleBtnEl = $("menuToggleBtn");
 function setDrawerOpen(open) {
-  if (!drawerMenuEl || !drawerBackdropEl || !menuToggleBtnEl) return;
   drawerMenuEl.classList.toggle("hidden", !open);
   drawerBackdropEl.classList.toggle("hidden", !open);
   menuToggleBtnEl.setAttribute("aria-expanded", String(open));
 }
+menuToggleBtnEl.addEventListener("click", () => setDrawerOpen(drawerMenuEl.classList.contains("hidden")));
+$("closeDrawerBtn").addEventListener("click", () => setDrawerOpen(false));
+drawerBackdropEl.addEventListener("click", () => setDrawerOpen(false));
 
-if (menuToggleBtnEl) {
-  menuToggleBtnEl.addEventListener("click", () => {
-    const isCurrentlyOpen = !drawerMenuEl?.classList.contains("hidden");
-    setDrawerOpen(!isCurrentlyOpen);
-  });
+// ---------------------------------------------------------------------
+// Init
+// ---------------------------------------------------------------------
+async function init() {
+  try {
+    const [prodRes, bbRes] = await Promise.all([
+      fetch("./data/products.json"),
+      fetch("./data/open_bluebook_indications.json")
+    ]);
+    if (!prodRes.ok) throw new Error("Failed to load data");
+    state.products = await prodRes.json();
+    if (bbRes && bbRes.ok) {
+      state.bluebookList = await bbRes.json();
+      els.bbPill.textContent = `Indication reference: ${state.bluebookList.length} entries`;
+    }
+  } catch {
+    els.statusTitle.textContent = "Failed to load data";
+    els.statusDesc.textContent = "Please make sure data/products.json exists in the repository.";
+    return;
+  }
+  fillLiveForm();
+  updateBbCachePill();
+  loadLiveCache(); // show last saved Google Sheet data instantly
+  indexContracts([...liveState.KONTRAK, ...liveState.APPL]);
+  prepareSearchIndex();
+  render();
+  startAutoRefresh();
+  syncFromGoogleSheets(false); // then refresh in the background
 }
-if (closeDrawerBtnEl) {
-  closeDrawerBtnEl.addEventListener("click", () => setDrawerOpen(false));
-}
-if (drawerBackdropEl) {
-  drawerBackdropEl.addEventListener("click", () => setDrawerOpen(false));
-}
+
+init();
