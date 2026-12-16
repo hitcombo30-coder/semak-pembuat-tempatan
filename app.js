@@ -150,6 +150,8 @@ function parseStrengths(text) {
     if (m[4]) {
       const [dv, du] = baseUnit(m[3] || "1", m[4]);
       key += `/${+dv.toFixed(4)}${du}`;
+      // Same concentration, different notation: "10mg/ml" == "1g/100ml" == "1000mg/100ml"
+      if (u === "mg" && du === "ml" && dv > 0) out.add(`conc${+(v / dv).toFixed(4)}mg/ml`);
     }
     out.add(key);
   }
@@ -298,6 +300,8 @@ function indexContracts(list) {
       applCategory: row.applCategory || "",
       statusCode: row.statusCode || "",
       supplyDate: row.supplyDate || "",
+      updatedOn: row.updatedOn || "",
+      changeNote: row.changeNote || "",
       notes: row.notes || "",
       contractNo: row.contractNo || "",
       contractStart: row.contractStart || "",
@@ -330,7 +334,7 @@ function prepareSearchIndex() {
     c._info = parseNameInfo(c.item, c.brand, [c.item, c.itemAlt, c.brand]);
     c._search = normSearchText([
       c.id, c.item, c.itemAlt, c.brand, c.mal, c.kodProduk, c.kodLama, c.contractNo, c.contractStart, c.contractEnd,
-      c.supplier, c.manufacturer, c.country, c.supplyDate, c.applCategory, c.statusCode, c.packaging, c.sku,
+      c.supplier, c.manufacturer, c.country, c.supplyDate, c.updatedOn, c.changeNote, c.applCategory, c.statusCode, c.packaging, c.sku,
       c.priceRm, c.fukkmGroup, c.status, c.risk, c.notes
     ]);
   }
@@ -751,10 +755,27 @@ function findHeaderRow(matrix, sourceType) {
   return -1;
 }
 
+// Header may span TWO rows: row 7 = group titles (merged cells), row 8 = "Dahulu" / "Terkini".
+// Example: "Pembekal" (L7) + "Dahulu" (L8) / "Terkini" (M8)  ->  "pembekal dahulu", "pembekal terkini"
+function buildHeaders(matrix, headerIdx) {
+  const top = matrix[headerIdx].map(normHeader);
+  const sub = (matrix[headerIdx + 1] || []).map(normHeader);
+  const isSub = (x) => x === "dahulu" || x === "terkini";
+  if (sub.filter(isSub).length < 2) return { headers: top, dataStart: headerIdx + 1 };
+  const headers = [];
+  let carry = "";
+  const width = Math.max(top.length, sub.length);
+  for (let c = 0; c < width; c++) {
+    if (top[c]) carry = top[c];
+    headers.push(isSub(sub[c]) ? `${carry} ${sub[c]}`.trim() : (top[c] || ""));
+  }
+  return { headers, dataStart: headerIdx + 2 };
+}
+
 function matrixToObjects(matrix, headerIdx) {
-  const headers = matrix[headerIdx].map(normHeader);
+  const { headers, dataStart } = buildHeaders(matrix, headerIdx);
   const out = [];
-  for (let r = headerIdx + 1; r < matrix.length; r++) {
+  for (let r = dataStart; r < matrix.length; r++) {
     const vals = matrix[r];
     if (!vals || !vals.some((v) => String(v || "").trim())) continue;
     const obj = {};
@@ -767,6 +788,17 @@ function matrixToObjects(matrix, headerIdx) {
     out.push(obj);
   }
   return out;
+}
+
+// Prefer the CURRENT value ("terkini"), fall back to the old one ("dahulu"), then the plain column.
+function pickTD(obj, base) {
+  const entries = Object.entries(obj);
+  for (const suffix of ["terkini", "dahulu"]) {
+    const f = entries.find(([h, v]) => h.startsWith(base) && h.endsWith(suffix) && String(v || "").trim());
+    if (f) return String(f[1]).trim();
+  }
+  const plain = entries.find(([h, v]) => h.startsWith(base) && String(v || "").trim());
+  return plain ? String(plain[1]).trim() : "";
 }
 
 function pickField(obj, keys) {
@@ -788,34 +820,36 @@ function mapLiveTabRowsToEntries(rawObjs, sourceType) {
       : pickField(r, ["item", "nama ubat di dalam phis", "nama ubat", "nama produk"]);
     const itemAlt = isApplTab ? pickField(r, ["deskripsi produk dahulu"]) : "";
     const kodProduk = pickField(r, ["kod produk", "kod_produk"]);
-    const notes = pickField(r, ["catatan pindaan", "catatan", "notes"]);
+    const notes = pickField(r, ["catatan", "notes"]);
     const refNo = pickField(r, [
       "nombor rujukan kelulusan bpps, kkm dan tarikh", "nombor rujukan", "no kontrak", "no. kontrak"
-    ]) || (isApplTab && kodProduk ? `APPL contract (${kodProduk})` : "");
+    ]);
     return {
       id: isApplTab ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
       item,
       itemAlt,
-      brand: pickField(r, ["jenama terkini", "jenama dahulu", "jenama", "brand"]),
+      brand: pickTD(r, "jenama") || pickField(r, ["brand"]),
       mal: pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "no. mal", "mal"]),
       kodProduk,
       kodLama: pickField(r, ["kod lama", "kod_lama"]),
-      packaging: pickField(r, ["pembungkusan terkini", "pembungkusan dahulu", "pembungkusan", "packaging"]),
-      sku: pickField(r, ["sku"]),
-      moq: pickField(r, ["moq"]),
-      priceRm: pickField(r, ["harga terkini", "harga", "harga (rm)", "price"]),
+      packaging: pickTD(r, "deskripsi pembungkusan") || pickTD(r, "pembungkusan") || pickField(r, ["packaging"]),
+      sku: pickField(r, ["unit penyimpanan (sku)", "unit penyimpanan", "sku"]),
+      moq: pickTD(r, "kuantiti pesanan minima") || pickField(r, ["moq"]),
+      priceRm: pickField(r, ["harga jualan per sku (rm)", "harga terkini", "harga", "harga (rm)", "price"]),
       country: pickField(r, ["negara", "country"]),
       applCategory: isApplTab ? (pickField(r, ["kategori appl", "kategori"]) || "Category A - Medicinal Products") : "",
-      supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan", "tarikh kemas kini"]),
+      supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan"]),
+      updatedOn: pickField(r, ["tarikh kemas kini"]),
+      changeNote: pickField(r, ["catatan perubahan", "catatan pindaan"]),
       notes,
       contractNo: refNo,
       contractStart: pickField(r, ["kontrak mula", "tarikh mula"]),
-      contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isApplTab ? "2026 (APPL 2023-2026)" : ""),
-      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isApplTab ? "APPL LIVE" : "ACTIVE"),
-      supplier: pickField(r, ["pembekal terkini", "pembekal dahulu", "pembekal", "supplier"]),
-      manufacturer: pickField(r, ["pengilang terkini", "pengilang dahulu", "pengilang", "buatan/ pengilang", "buatan/pengilang", "manufacturer"]),
+      contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isApplTab ? "APPL 2023-2026" : ""),
+      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isApplTab ? "APPL" : "ACTIVE"),
+      supplier: pickTD(r, "pembekal") || pickField(r, ["supplier"]),
+      manufacturer: pickTD(r, "pengilang") || pickField(r, ["buatan/ pengilang", "buatan/pengilang", "manufacturer"]),
       fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isApplTab ? "Category A - Medicinal Products" : ""),
-      risk: pickField(r, ["risiko jurang bekalan (semakan)", "risiko"]) || notes
+      risk: notes
     };
   }).filter((x) => x.item);
 }
@@ -1004,10 +1038,16 @@ function renderRecord(rec, level) {
   const isAppl = isApplRecord(rec);
   const src = isAppl ? "APPL" : "Contract";
   const rows = [];
-  rows.push(field(isAppl ? "APPL reference" : "Contract no.", `<strong>${escapeHtml(rec.contractNo || rec.kodProduk || "-")}</strong>`));
-  if (rec.kodProduk && !isAppl) rows.push(field("Product code", `<strong>${escapeHtml(rec.kodProduk)}</strong>`));
-  if (rec.contractStart || rec.contractEnd) {
-    rows.push(field("Period", `<strong>${escapeHtml(rec.contractStart || "-")}</strong> → <strong>${escapeHtml(rec.contractEnd || "-")}</strong>`));
+  if (isAppl) {
+    if (rec.kodProduk) rows.push(field("Product code", `<strong>${escapeHtml(rec.kodProduk)}</strong>`));
+    if (rec.contractNo) rows.push(field("Approval reference", escapeHtml(rec.contractNo.replace(/\r?\n/g, " "))));
+    rows.push(field("Period", `<strong>${escapeHtml(rec.contractStart ? `${rec.contractStart} → ${rec.contractEnd || "-"}` : (rec.contractEnd || "APPL 2023-2026"))}</strong>`));
+  } else {
+    rows.push(field("Contract no.", `<strong>${escapeHtml(rec.contractNo || "-")}</strong>`));
+    if (rec.kodProduk) rows.push(field("Product code", `<strong>${escapeHtml(rec.kodProduk)}</strong>`));
+    if (rec.contractStart || rec.contractEnd) {
+      rows.push(field("Period", `<strong>${escapeHtml(rec.contractStart || "-")}</strong> → <strong>${escapeHtml(rec.contractEnd || "-")}</strong>`));
+    }
   }
   if (rec.supplier) rows.push(field("Supplier", `<strong>${escapeHtml(rec.supplier.replace(/\r?\n/g, " • "))}</strong>`));
   if (rec.manufacturer) rows.push(field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(rec.manufacturer))}</strong>`));
@@ -1018,7 +1058,9 @@ function renderRecord(rec, level) {
     rows.push(field("Packaging / Price", `<strong>${escapeHtml(rec.packaging || "-")}</strong> (${escapeHtml(rec.sku || "-")}, MOQ: ${escapeHtml(rec.moq || "-")}) • <strong>${escapeHtml(rec.priceRm ? "RM " + rec.priceRm : "-")}</strong>`));
   }
   if (rec.supplyDate) rows.push(field("Supply date", escapeHtml(rec.supplyDate)));
-  if (rec.risk) rows.push(field("Note / supply risk", escapeHtml(rec.risk)));
+  if (rec.updatedOn) rows.push(field("Last updated", escapeHtml(rec.updatedOn)));
+  if (rec.changeNote) rows.push(field("Change note", escapeHtml(rec.changeNote)));
+  if (rec.risk) rows.push(field("Note", escapeHtml(rec.risk.replace(/\r?\n/g, " "))));
   const warn = level === "unverified" ? ` <span class="tag tag-warn">strength not stated</span>` : "";
   return `
     <div class="rec">

@@ -574,3 +574,6 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 3px; 
   .pill { white-space: normal; }
   #searchInput, .cfg-input { font-size: 16px; } /* avoid iOS auto-zoom */
 }
+
+.detail-block { display: block; }
+.detail-block .detail-heading { margin-bottom: 6px; }
