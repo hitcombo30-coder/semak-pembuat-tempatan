@@ -558,14 +558,14 @@ function findBluebookByText(textStr) {
 
 const BB_CACHE_KEY = "med_bb_auto_cache_v1";
 const BB_NEG_TTL_MS = 7 * 24 * 3600 * 1000;
-const bbAuto = { cache: {}, pending: new Set(), queue: [], running: 0, rerenderTimer: null };
+const bbAuto = { cache: {}, pending: new Set(), queue: [], running: 0, rerenderTimer: null, sharedKeys: new Set(), sharedCount: 0 };
 try { bbAuto.cache = JSON.parse(localStorage.getItem(BB_CACHE_KEY) || "{}") || {}; } catch { bbAuto.cache = {}; }
 
 function updateBbCachePill() {
   const el = $("bbCachePill");
   if (!el) return;
   const n = Object.values(bbAuto.cache).filter((v) => v && v.indication).length;
-  el.textContent = `Indication cache: ${n} drugs`;
+  el.textContent = `Indication cache: ${n} drugs` + (bbAuto.sharedCount ? ` (${bbAuto.sharedCount} shared)` : "");
   el.className = n ? "pill ok" : "pill";
 }
 
@@ -608,6 +608,7 @@ function pumpBbQueue() {
       .then((ind) => {
         bbAuto.cache[key] = ind ? { indication: ind, ts: Date.now() } : { indication: "", ts: Date.now(), miss: true };
         bbSaveCache();
+        if (ind) shareIndication(key, ind);
       })
       .catch(() => { /* network error: do not cache, retry on a later search */ })
       .finally(() => {
@@ -677,7 +678,8 @@ function getLiveConfig() {
     kontrakName: pick("kontrakName", "kontrakName", LIVE_DEFAULTS.kontrakName),
     applGid: pick("applGid", "applGid", LIVE_DEFAULTS.applGid),
     applName: pick("applName", "applName", LIVE_DEFAULTS.applName),
-    autoRefreshMs: Number(pick("refreshMs", "autoRefreshMs", LIVE_DEFAULTS.autoRefreshMs)) || 0
+    autoRefreshMs: Number(pick("refreshMs", "autoRefreshMs", LIVE_DEFAULTS.autoRefreshMs)) || 0,
+    scriptUrl: pick("scriptUrl", "scriptUrl", "")
   };
 }
 
@@ -702,6 +704,7 @@ function loadLiveCache() {
     setLivePill("liveSyncPill", `Live Sheet: showing saved data (${t})`, false);
     setLivePill("kontrakPill", `Contract tab: ${liveState.KONTRAK.length} records (saved)`, liveState.KONTRAK.length > 0);
     setLivePill("applPill", `APPL tab: ${liveState.APPL.length} records (saved)`, liveState.APPL.length > 0);
+    refreshFeed();
     return liveState.KONTRAK.length + liveState.APPL.length > 0;
   } catch { return false; }
 }
@@ -947,8 +950,11 @@ async function syncFromGoogleSheets(manualClick = false) {
   if (okCount > 0) {
     liveState.lastSync = Date.now();
     saveLiveCache();
+    jobs.forEach((j, i) => { if (settled[i].status === "fulfilled") detectChanges(j.key, liveState[j.key]); });
+    refreshFeed();
     rebuildContractsFromLive();
   }
+  loadSharedIndications(cfg); // shared indication cache (non-blocking)
   const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})`, true);
   else if (okCount > 0) setLivePill("liveSyncPill", `Live Sheet: partly synced (${nowStr})`, false);
@@ -987,6 +993,7 @@ function fillLiveForm() {
   set("cfgSheetId", cfg.sheetId);
   set("cfgKontrakGid", cfg.kontrakGid);
   set("cfgApplGid", cfg.applGid);
+  set("cfgScriptUrl", cfg.scriptUrl);
 }
 
 function saveLiveForm() {
@@ -994,7 +1001,7 @@ function saveLiveForm() {
   let sid = get("cfgSheetId");
   const m = sid.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
   if (m) sid = m[1];
-  saveLiveConfig({ ...getLiveConfig(), sheetId: sid, kontrakGid: get("cfgKontrakGid"), applGid: get("cfgApplGid") });
+  saveLiveConfig({ ...getLiveConfig(), sheetId: sid, kontrakGid: get("cfgKontrakGid"), applGid: get("cfgApplGid"), scriptUrl: get("cfgScriptUrl") });
   fillLiveForm();
   startAutoRefresh();
   syncFromGoogleSheets(true);
@@ -1226,6 +1233,7 @@ function bbRefCard(bb, idx) {
 
 function render() {
   const q = normalizeQuery(state.query);
+  renderWhatsNew();
   els.clearBtn.classList.toggle("hidden", !state.query);
   els.showMoreBtn.classList.add("hidden");
 
@@ -1418,6 +1426,205 @@ function setDrawerOpen(open) {
 menuToggleBtnEl.addEventListener("click", () => setDrawerOpen(drawerMenuEl.classList.contains("hidden")));
 $("closeDrawerBtn").addEventListener("click", () => setDrawerOpen(false));
 drawerBackdropEl.addEventListener("click", () => setDrawerOpen(false));
+
+
+// ---------------------------------------------------------------------
+// Shared indication cache (Google Sheet tab "Indikasi" + Apps Script)
+//   READ : tab "Indikasi" (columns: key | indication | source | updated), public CSV
+//   WRITE: POST to the Apps Script web app URL (optional), only for NEW drugs
+// ---------------------------------------------------------------------
+function shareIndication(key, ind) {
+  const url = getLiveConfig().scriptUrl;
+  if (!url || bbAuto.sharedKeys.has(key)) return;
+  bbAuto.sharedKeys.add(key);
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ key, indication: ind, source: "openFDA drug label" })
+  }).catch(() => bbAuto.sharedKeys.delete(key));
+}
+
+async function loadSharedIndications(cfg) {
+  try {
+    const txt = await fetchCsvOnce(buildGvizCsvUrl(cfg.sheetId, { name: "Indikasi" }));
+    const m = parseCsvMatrix(txt);
+    const h = (m[0] || []).map(normHeader);
+    const ki = h.indexOf("key");
+    const ii = h.indexOf("indication");
+    if (ki < 0 || ii < 0) return; // tab missing (Google returns another sheet) -> ignore
+    let n = 0;
+    for (let r = 1; r < m.length; r++) {
+      const key = String(m[r][ki] || "").toLowerCase().trim();
+      const ind = String(m[r][ii] || "").trim();
+      if (!key || !ind) continue;
+      bbAuto.cache[key] = { indication: ind, ts: Date.now(), shared: true }; // the sheet is the source of truth
+      bbAuto.sharedKeys.add(key);
+      n++;
+    }
+    bbAuto.sharedCount = n;
+    bbSaveCache();
+    // contribute what this device already looked up but the shared tab does not have yet
+    let pushed = 0;
+    for (const [key, v] of Object.entries(bbAuto.cache)) {
+      if (v && v.indication && !bbAuto.sharedKeys.has(key) && pushed < 40) { shareIndication(key, v.indication); pushed++; }
+    }
+    if (n) render();
+  } catch { /* shared cache is optional */ }
+}
+
+// ---------------------------------------------------------------------
+// "What's new" feed (last 7 days) — shown under the search bar, hidden while searching
+//   1) Rows whose "Tarikh Kemas kini" (update date) is within 7 days  -> same for every user
+//   2) Tabs without update dates: changes detected against the previous sync on this device
+// ---------------------------------------------------------------------
+const FEED_DAYS = 7;
+const FEED_LOG_KEY = "med_changes_log_v1";
+const FEED_SNAP_KEY = "med_snapshot_v1";
+const FEED_LIMIT = 15;
+const MONTHS = {
+  januari: 0, jan: 0, january: 0, februari: 1, feb: 1, february: 1, mac: 2, mar: 2, march: 2, april: 3, apr: 3,
+  mei: 4, may: 4, jun: 5, june: 5, julai: 6, jul: 6, july: 6, ogos: 7, ogo: 7, aug: 7, august: 7,
+  september: 8, sep: 8, sept: 8, oktober: 9, okt: 9, oct: 9, october: 9, november: 10, nov: 10,
+  disember: 11, dis: 11, dec: 11, december: 11
+};
+let feedItems = [];
+let feedExpanded = false;
+
+function parseDateLoose(str) {
+  const t = String(str || "").toLowerCase().trim();
+  if (!t) return null;
+  let m = t.match(/(\d{1,2})\s+([a-z]+)\.?,?\s+(\d{4})/);
+  if (m && MONTHS[m[2]] !== undefined) return new Date(+m[3], MONTHS[m[2]], +m[1]);
+  m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = t.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]); // dd/mm/yyyy
+  return null;
+}
+
+function loadFeedLog() {
+  try { return JSON.parse(localStorage.getItem(FEED_LOG_KEY) || "[]") || []; } catch { return []; }
+}
+function saveFeedLog(log) {
+  const cut = Date.now() - FEED_DAYS * 864e5;
+  try { localStorage.setItem(FEED_LOG_KEY, JSON.stringify(log.filter((e) => e.ts >= cut))); } catch {}
+}
+
+function recSig(r) {
+  return [r.supplier, r.manufacturer, r.brand, r.priceRm, r.status, r.contractNo, r.contractStart, r.contractEnd, r.packaging, r.moq]
+    .map((x) => String(x || "").trim().toLowerCase()).join("|");
+}
+
+function snapOf(list) {
+  const seen = new Map();
+  const out = {};
+  for (const r of list) {
+    const id = normKey(r.item) + "|" + normKey(r.kodProduk || r.mal);
+    const n = (seen.get(id) || 0) + 1;
+    seen.set(id, n);
+    out[n > 1 ? `${id}#${n}` : id] = { i: r.item, s: recSig(r), sup: r.supplier || "", pr: r.priceRm || "", st: r.status || "" };
+  }
+  return out;
+}
+
+function describeDiff(p, c) {
+  const parts = [];
+  if (p.sup !== c.sup) parts.push(`Supplier: ${p.sup || "-"} → ${c.sup || "-"}`);
+  if (p.pr !== c.pr) parts.push(`Price: ${p.pr || "-"} → ${c.pr || "-"}`);
+  if (p.st !== c.st) parts.push(`Status: ${p.st || "-"} → ${c.st || "-"}`);
+  return parts.join("; ") || "Details changed";
+}
+
+function listHasDates(list) {
+  return list.some((r) => parseDateLoose(r.updatedOn));
+}
+
+// Compare this tab with the previous sync on THIS device (only for tabs without update dates)
+function detectChanges(tabKey, list) {
+  if (!list.length || listHasDates(list)) return;
+  let snaps = {};
+  try { snaps = JSON.parse(localStorage.getItem(FEED_SNAP_KEY) || "{}") || {}; } catch { snaps = {}; }
+  const cur = snapOf(list);
+  const prev = snaps[tabKey];
+  if (prev) { // the very first sync only sets the baseline (nothing is "new" yet)
+    const ts = Date.now();
+    const found = [];
+    for (const [id, c] of Object.entries(cur)) {
+      const p = prev[id];
+      if (!p) found.push({ ts, src: tabKey, type: "New", item: c.i, note: "" });
+      else if (p.s !== c.s) found.push({ ts, src: tabKey, type: "Updated", item: c.i, note: describeDiff(p, c) });
+    }
+    for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p.i, note: "" });
+    const log = loadFeedLog();
+    if (found.length > 60) {
+      log.push({ ts, src: tabKey, type: "Updated", item: `${found.length} records`, note: "Bulk change (sheet structure or many rows edited)" });
+    } else {
+      for (const f of found) {
+        if (!log.some((e) => e.src === f.src && e.item === f.item && e.type === f.type && e.note === f.note)) log.push(f);
+      }
+    }
+    saveFeedLog(log);
+  }
+  snaps[tabKey] = cur;
+  try { localStorage.setItem(FEED_SNAP_KEY, JSON.stringify(snaps)); } catch {}
+}
+
+function refreshFeed() {
+  const now = Date.now();
+  const cut = now - FEED_DAYS * 864e5;
+  const out = [];
+  const datedTabs = new Set();
+  for (const [key, list] of [["APPL", liveState.APPL], ["KONTRAK", liveState.KONTRAK]]) {
+    for (const r of list) {
+      const d = parseDateLoose(r.updatedOn);
+      if (!d) continue;
+      datedTabs.add(key);
+      const ts = d.getTime();
+      if (ts >= cut && ts <= now + 864e5) {
+        out.push({ ts, src: key, type: /baharu|\bnew\b|tambah/i.test(r.changeNote) ? "New" : "Updated", item: r.item, note: r.changeNote || "" });
+      }
+    }
+  }
+  for (const e of loadFeedLog()) if (e.ts >= cut && !datedTabs.has(e.src)) out.push(e);
+  out.sort((a, b) => b.ts - a.ts);
+  feedItems = out;
+  renderWhatsNew();
+}
+
+function renderWhatsNew() {
+  const box = $("whatsNew");
+  if (!box) return;
+  const searching = Boolean(normalizeQuery(state.query));
+  if (searching || !feedItems.length) { box.classList.add("hidden"); return; }
+  const shown = feedExpanded ? feedItems : feedItems.slice(0, FEED_LIMIT);
+  $("wnSub").textContent = `${feedItems.length} change${feedItems.length === 1 ? "" : "s"} in the last ${FEED_DAYS} days`;
+  $("wnList").innerHTML = shown.map((e) => {
+    const srcTag = e.src === "APPL" ? "tag-appl" : "tag-contract";
+    const typeTag = e.type === "New" ? "tag-new" : e.type === "Removed" ? "tag-rem" : "tag-upd";
+    const when = new Date(e.ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    const q = extractIngredient(e.item) || e.item;
+    return `<li class="wn-row">
+      <span class="tag ${srcTag}">${e.src === "APPL" ? "APPL" : "Contract"}</span>
+      <span class="tag ${typeTag}">${escapeHtml(e.type)}</span>
+      <button type="button" class="wn-item" data-search="${escapeHtml(q)}">${escapeHtml(e.item)}</button>
+      ${e.note ? `<span class="wn-note">${escapeHtml(e.note)}</span>` : ""}
+      <span class="wn-date">${escapeHtml(when)}</span>
+    </li>`;
+  }).join("");
+  const more = $("wnMore");
+  if (feedItems.length > FEED_LIMIT) {
+    more.textContent = feedExpanded ? "Show fewer" : `Show all ${feedItems.length}`;
+    more.classList.remove("hidden");
+  } else more.classList.add("hidden");
+  box.classList.remove("hidden");
+}
+
+$("whatsNew").addEventListener("click", (e) => {
+  const sb = e.target.closest("[data-search]");
+  if (sb) { runSearch(sb.dataset.search); return; }
+  if (e.target.id === "wnMore") { feedExpanded = !feedExpanded; renderWhatsNew(); }
+});
 
 // ---------------------------------------------------------------------
 // Init
