@@ -483,3 +483,31 @@ h1 { margin: 0; font-size: 1.3rem; }
     align-items: center;
   }
 }
+
+
+/* Clean Detail Layout (v34) */
+.detail-block {
+  display: grid;
+  gap: 6px;
+}
+
+.detail-heading {
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.detail-k {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.detail-meta {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}

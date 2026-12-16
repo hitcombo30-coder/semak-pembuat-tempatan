@@ -403,28 +403,108 @@ function buildGvizCsvUrl(sheetId, gid) {
   return gid ? `${base}&gid=${encodeURIComponent(gid)}` : base;
 }
 
+function buildExportCsvUrl(sheetId, gid) {
+  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv`;
+  return gid ? `${base}&gid=${encodeURIComponent(gid)}` : base;
+}
+
+function detectHeaderRowIndex(rowsMatrix) {
+  const knownHeaderTokens = [
+    "bil", "tarikh kemas kini", "catatan pindaan", "kod produk", "kod lama",
+    "deskripsi produk", "pembungkusan", "sku", "moq", "harga",
+    "pengilang", "jenama", "pembekal", "item", "mal",
+    "no. pendaftaran", "no pendaftaran", "no kontrak", "status kontrak",
+    "nama ubat", "nama produk", "nombor rujukan"
+  ];
+  let bestIdx = rowsMatrix.length > 6 ? 6 : 0;
+  let bestScore = -1;
+  const limit = Math.min(rowsMatrix.length, 20);
+  for (let i = 0; i < limit; i++) {
+    const rowLower = rowsMatrix[i].map((c) => String(c || "").toLowerCase().replace(/\s+/g, " ").trim());
+    let score = 0;
+    for (const cell of rowLower) {
+      if (!cell) continue;
+      if (knownHeaderTokens.some((tok) => cell === tok || cell.includes(tok))) {
+        score += 2;
+      }
+    }
+    // Slight tie-breaker bonus for row 7 (index 6) where APPL sheet headers sit
+    if (i === 6 && score >= 2) {
+      score += 3;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = i;
+    }
+  }
+  return bestScore >= 2 ? bestIdx : (rowsMatrix.length > 6 ? 6 : 0);
+}
+
 function parseCsvRowsToObjects(csvText) {
   const lines = String(csvText || "").split(/\r?\n/).filter((l) => l.trim());
   if (lines.length < 2) return [];
-  const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
-  return lines.slice(1).map((line) => {
-    const vals = parseCsvLine(line);
+  const matrix = lines.map((l) => parseCsvLine(l));
+  const headerIdx = detectHeaderRowIndex(matrix);
+  const headers = matrix[headerIdx].map((h) => String(h || "").toLowerCase().replace(/\s+/g, " ").trim());
+  return matrix.slice(headerIdx + 1).map((vals) => {
     const obj = {};
     headers.forEach((h, idx) => {
-      if (h) obj[h] = vals[idx] || "";
+      if (h) obj[h] = (vals[idx] || "").trim();
     });
     return obj;
   });
 }
 
+async function fetchTextWithFallback(url) {
+  const candidates = [
+    url,
+    `https://corsproxy.io/?${encodeURIComponent(url)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+  ];
+  for (const target of candidates) {
+    try {
+      const res = await fetch(target, { cache: "no-store" });
+      if (!res.ok) continue;
+      const txt = await res.text();
+      if (txt && txt.trim().length > 20 && !txt.trim().startsWith("<!DOCTYPE html") && !txt.trim().startsWith("<html")) {
+        return txt;
+      }
+    } catch {
+      // try next candidate
+    }
+  }
+  throw new Error("Unable to fetch live sheet CSV");
+}
+
+function pickField(obj, keys) {
+  for (const k of keys) {
+    if (obj[k] && String(obj[k]).trim()) return String(obj[k]).trim();
+  }
+  const entries = Object.entries(obj);
+  for (const k of keys) {
+    const found = entries.find(([hdr, val]) => hdr.includes(k) && String(val || "").trim());
+    if (found) return String(found[1]).trim();
+  }
+  return "";
+}
+
 function mapLiveTabRowsToEntries(rawObjs, sourceType) {
   return rawObjs.map((r, idx) => {
-    const item = r["item"] || r["nama ubat di dalam phis"] || r["nama ubat"] || r["nama produk"] || r["nama"] || "";
-    const brand = r["jenama"] || r["brand"] || "";
-    const mal = r["no. pendaftaran produk"] || r["no. pendaftaran"] || r["no pendaftaran"] || r["mal"] || "";
-    const kodProduk = r["kod produk"] || r["kod_produk"] || "";
-    const kodLama = r["kod lama"] || r["kod_lama"] || "";
+    const item = pickField(r, [
+      "item", "deskripsi produk terkini", "deskripsi produk dahulu", "deskripsi produk",
+      "nama ubat di dalam phis", "nama ubat", "nama produk", "nama"
+    ]);
+    const brand = pickField(r, ["jenama terkini", "jenama dahulu", "jenama", "brand"]);
+    const mal = pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "mal"]);
+    const kodProduk = pickField(r, ["kod produk", "kod_produk"]);
+    const kodLama = pickField(r, ["kod lama", "kod_lama"]);
     const isAppl = sourceType === "APPL" || Boolean(kodProduk);
+    const notes = pickField(r, ["catatan pindaan", "catatan", "notes"]);
+    const refNo = pickField(r, [
+      "nombor rujukan kelulusan bpps, kkm dan tarikh", "nombor rujukan",
+      "no kontrak", "no. kontrak"
+    ]) || (isAppl && kodProduk ? `Kontrak APPL (${kodProduk})` : "");
+
     return {
       id: isAppl ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
       item,
@@ -432,22 +512,22 @@ function mapLiveTabRowsToEntries(rawObjs, sourceType) {
       mal,
       kodProduk,
       kodLama,
-      packaging: r["pembungkusan"] || r["packaging"] || "",
-      sku: r["sku"] || "",
-      moq: r["moq"] || "",
-      priceRm: r["harga"] || r["harga (rm)"] || r["price"] || "",
-      country: r["negara"] || r["country"] || "",
-      applCategory: isAppl ? (r["kategori"] || r["kategori appl"] || "Kategori A - Produk Ubat-ubatan") : "",
-      supplyDate: r["tarikh bekalan"] || r["tarikh pembekalan"] || "",
-      notes: r["catatan"] || r["notes"] || "",
-      contractNo: r["no kontrak"] || r["no. kontrak"] || (isAppl && kodProduk ? `Kontrak APPL (${kodProduk})` : ""),
-      contractStart: r["kontrak mula"] || r["kontrak mula "] || r["tarikh mula"] || "",
-      contractEnd: r["kontrak tamat"] || r["tarikh tamat"] || "",
-      status: r["status kontrak semasa"] || r["status pembaharuan (indikator warna)"] || r["status"] || (isAppl ? "APPL LIVE" : "AKTIF"),
-      supplier: r["pembekal"] || r["supplier"] || "",
-      manufacturer: r["buatan/ pengilang"] || r["buatan/pengilang"] || r["pengilang"] || r["manufacturer"] || "",
-      fukkmGroup: r["fukkm system/group"] || r["status pool"] || r["fukkm"] || "",
-      risk: r["risiko jurang bekalan (semakan)"] || r["risiko"] || ""
+      packaging: pickField(r, ["pembungkusan terkini", "pembungkusan dahulu", "pembungkusan", "packaging"]),
+      sku: pickField(r, ["sku"]),
+      moq: pickField(r, ["moq"]),
+      priceRm: pickField(r, ["harga", "harga (rm)", "price"]),
+      country: pickField(r, ["negara", "country"]),
+      applCategory: isAppl ? pickField(r, ["kategori", "kategori appl"]) || "Kategori A - Produk Ubat-ubatan" : "",
+      supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan", "tarikh kemas kini"]),
+      notes,
+      contractNo: refNo,
+      contractStart: pickField(r, ["kontrak mula", "tarikh mula"]),
+      contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isAppl ? "2026 (APPL 2023-2026)" : ""),
+      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isAppl ? "APPL LIVE" : "AKTIF"),
+      supplier: pickField(r, ["pembekal terkini", "pembekal dahulu", "pembekal", "supplier"]),
+      manufacturer: pickField(r, ["pengilang terkini", "pengilang dahulu", "pengilang", "buatan/ pengilang", "buatan/pengilang", "manufacturer"]),
+      fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isAppl ? "Kategori A - Produk Ubat-ubatan" : ""),
+      risk: pickField(r, ["risiko jurang bekalan (semakan)", "risiko"]) || notes
     };
   }).filter((x) => x.item || x.brand || x.mal || x.kodProduk);
 }
@@ -501,11 +581,24 @@ async function syncFromGoogleSheets(manualClick = false) {
 
   try {
     const tasks = [];
+    async function pullTabCsv(gid) {
+      const urls = [buildGvizCsvUrl(cfg.sheetId, gid), buildExportCsvUrl(cfg.sheetId, gid)];
+      for (const u of urls) {
+        try {
+          const txt = await fetchTextWithFallback(u);
+          if (txt) return txt;
+        } catch {
+          // try next endpoint
+        }
+      }
+      return "";
+    }
+
     if (cfg.kontrakGid !== "" || (!cfg.applGid && !cfg.tempatanGid)) {
       tasks.push(
-        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.kontrakGid))
-          .then((r) => (r.ok ? r.text() : ""))
-          .then((txt) => mapLiveTabRowsToEntries(parseCsvRowsToObjects(txt), "KONTRAK"))
+        pullTabCsv(cfg.kontrakGid).then((txt) =>
+          mapLiveTabRowsToEntries(parseCsvRowsToObjects(txt), "KONTRAK")
+        )
       );
     } else {
       tasks.push(Promise.resolve([]));
@@ -513,9 +606,9 @@ async function syncFromGoogleSheets(manualClick = false) {
 
     if (cfg.applGid) {
       tasks.push(
-        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.applGid))
-          .then((r) => (r.ok ? r.text() : ""))
-          .then((txt) => mapLiveTabRowsToObjects(parseCsvRowsToObjects(txt), "APPL"))
+        pullTabCsv(cfg.applGid).then((txt) =>
+          mapLiveTabRowsToObjects(parseCsvRowsToObjects(txt), "APPL")
+        )
       );
     } else {
       tasks.push(Promise.resolve([]));
@@ -523,9 +616,9 @@ async function syncFromGoogleSheets(manualClick = false) {
 
     if (cfg.tempatanGid) {
       tasks.push(
-        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.tempatanGid))
-          .then((r) => (r.ok ? r.text() : ""))
-          .then((txt) => mapLiveTempatanRows(parseCsvRowsToObjects(txt)))
+        pullTabCsv(cfg.tempatanGid).then((txt) =>
+          mapLiveTempatanRows(parseCsvRowsToObjects(txt))
+        )
       );
     } else {
       tasks.push(Promise.resolve([]));
@@ -760,22 +853,32 @@ function render() {
       ` : `<br/><span>Tempatan Record: Not matched in local manufacturer list (check MAL/name).</span>`;
 
     const detailHtml = `
-      <div class="panel panel-mfr">
-        <strong>Manufacturer:</strong> ${escapeHtml(companyName)} (${escapeHtml(mfrType)})
-        ${tempatanDetailHtml}
+      <div class="panel panel-mfr detail-block">
+        <div class="detail-heading">Manufacturer &amp; Tempatan Check</div>
+        <div class="detail-grid">
+          <div><span class="detail-k">Origin:</span> <strong>${escapeHtml(mfrType)}</strong></div>
+          <div><span class="detail-k">Manufacturer:</span> <strong>${escapeHtml((c.manufacturer || companyName || "-").replace(/\r?\n/g, " • "))}</strong></div>
+          <div><span class="detail-k">Tempatan Excel:</span> ${tempatanMatches.length > 0 ? `<strong>Matched (${tempatanMatches.length})</strong> — ${escapeHtml(tempatanHit.title || "-")}` : `<span>Not found in Tempatan Excel</span>`}</div>
+          ${tempatanHit?.holder ? `<div><span class="detail-k">Holder:</span> <span>${escapeHtml(tempatanHit.holder)}</span></div>` : ""}
+          ${tempatanHit?.address ? `<div><span class="detail-k">Address:</span> <span>${escapeHtml(tempatanHit.address)}</span></div>` : ""}
+        </div>
       </div>
-      <div class="panel panel-bb">
-        <strong>Indication:</strong> ${escapeHtml(bb ? (bb.indication || "-") : "No matching indication entry in current reference file.")}
-        ${bb?.source ? `<br/><span style="font-size:0.78rem;opacity:0.85;">Source: ${escapeHtml(bb.source)}</span>` : ""}
+      <div class="panel panel-bb detail-block">
+        <div class="detail-heading">Clinical Indication</div>
+        <div>${escapeHtml(bb ? (bb.indication || "-") : "No matching indication entry in current reference file.")}</div>
+        ${bb?.source ? `<div class="detail-meta">Source: ${escapeHtml(bb.source)}</div>` : ""}
       </div>
-      <div class="panel panel-contract">
-        <strong>APPL / Contract Status (${escapeHtml(statusLabel)}):</strong><br/>
-        Reference No.: <strong>${escapeHtml(c.contractNo || c.kodProduk || "-")}</strong> • Start: <strong>${escapeHtml(c.contractStart || "-")}</strong> • End: <strong>${escapeHtml(c.contractEnd || "-")}</strong><br/>
-        Supplier: <strong>${escapeHtml((c.supplier || "-").replace(/\r?\n/g, " • "))}</strong><br/>
-        Manufacturer: <strong>${escapeHtml((c.manufacturer || "-").replace(/\r?\n/g, " • "))}</strong><br/>
-        ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Packaging/SKU: <strong>${escapeHtml(c.packaging || "-")}</strong> (${escapeHtml(c.sku || "-")}, MOQ: ${escapeHtml(c.moq || "-")}) • Price/SKU: <strong>${escapeHtml(c.priceRm ? "RM " + c.priceRm : "-")}</strong><br/>` : ""}
-        ${c.supplyDate ? `Supply Date: <strong>${escapeHtml(c.supplyDate)}</strong><br/>` : ""}
-        Status: <strong>${escapeHtml(c.status || "-")}</strong>
+      <div class="panel panel-contract detail-block">
+        <div class="detail-heading">${escapeHtml(sourceTabLabel)} Details (${escapeHtml(statusLabel)})</div>
+        <div class="detail-grid">
+          <div><span class="detail-k">Reference No.:</span> <strong>${escapeHtml(c.contractNo || c.kodProduk || "-")}</strong></div>
+          <div><span class="detail-k">Contract Period:</span> <strong>${escapeHtml(c.contractStart || "-")}</strong> → <strong>${escapeHtml(c.contractEnd || "-")}</strong></div>
+          <div><span class="detail-k">Supplier:</span> <strong>${escapeHtml((c.supplier || "-").replace(/\r?\n/g, " • "))}</strong></div>
+          <div><span class="detail-k">Status:</span> <strong>${escapeHtml(c.status || "-")}</strong></div>
+          ${(c.packaging || c.sku || c.moq || c.priceRm) ? `<div><span class="detail-k">Packaging / Price:</span> <strong>${escapeHtml(c.packaging || "-")}</strong> (${escapeHtml(c.sku || "-")}, MOQ: ${escapeHtml(c.moq || "-")}) • <strong>${escapeHtml(c.priceRm ? "RM " + c.priceRm : "-")}</strong></div>` : ""}
+          ${c.supplyDate ? `<div><span class="detail-k">Supply Date:</span> <strong>${escapeHtml(c.supplyDate)}</strong></div>` : ""}
+          ${c.risk ? `<div><span class="detail-k">Supply Risk / Note:</span> <span>${escapeHtml(c.risk)}</span></div>` : ""}
+        </div>
       </div>
       <div class="panel panel-links">
         <strong>FUKKM &amp; NPRA:</strong>
