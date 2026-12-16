@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maklumat Ubat dan Produk Konsumabel</title>
+  <title>Medicine &amp; Consumable Search</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,47 +11,47 @@
     <div class="container">
       <div class="header-top">
         <div>
-          <h1>Maklumat Ubat dan Produk Konsumabel</h1>
-          <p class="subtitle">Pembuat Tempatan (Excel) + Kontrak Aktif &amp; APPL 2026 + Open Bluebook + FUKKM &amp; NPRA</p>
+          <h1>Medicine &amp; Consumable Search</h1>
+          <p class="subtitle">Local Manufacturers + APPL &amp; Contracts + Indication Reference + FUKKM &amp; NPRA</p>
         </div>
         <div class="header-actions">
-          <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Kontrak (CSV/XLSX/Teks)</button>
+          <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Contract (CSV/JSON)</button>
           <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
-          <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
         </div>
       </div>
 
       <div class="info-strip">
-        <span id="contractPill" class="pill ok">Kontrak: Snapshot Sedia (Boleh import CSV/JSON)</span>
-        <span id="bbPill" class="pill ok">Open Bluebook: Sedia</span>
+        <span id="contractPill" class="pill ok">Contracts &amp; APPL: Ready</span>
+        <span id="bbPill" class="pill ok">Indications: Ready</span>
       </div>
 
       <div class="search-box">
         <input
           id="searchInput"
           type="text"
-          placeholder="Taip nama produk, bahan aktif, no. MAL, pembekal, atau pengilang..."
+          placeholder="Type drug name, active ingredient, MAL/APPL code, supplier, or manufacturer..."
           autocomplete="off"
         />
-        <button id="searchBtn" class="btn btn-primary" type="button">Cari</button>
-        <button id="clearBtn" class="btn btn-secondary hidden" type="button">Padam</button>
+        <button id="searchBtn" class="btn btn-primary" type="button">Search</button>
+        <button id="clearBtn" class="btn btn-secondary hidden" type="button">Clear</button>
       </div>
 
       <div class="filters" id="catFilterGroup">
-        <button class="chip active" data-cat="ALL" type="button">Semua Kategori</button>
-        <button class="chip" data-cat="Farmaseutikal" type="button">Farmaseutikal</button>
-        <button class="chip" data-cat="Peralatan Perubatan" type="button">Peralatan Perubatan</button>
-        <button class="chip" data-cat="Peralatan Pergigian" type="button">Peralatan Pergigian</button>
-        <button class="chip" data-cat="Reagen" type="button">Reagen</button>
-        <button class="chip" data-cat="Konsumabel" type="button">Konsumabel</button>
+        <button class="chip active" data-cat="ALL" type="button">All Categories</button>
+        <button class="chip" data-cat="Farmaseutikal" type="button">Pharmaceutical</button>
+        <button class="chip" data-cat="Peralatan Perubatan" type="button">Medical Devices</button>
+        <button class="chip" data-cat="Peralatan Pergigian" type="button">Dental Devices</button>
+        <button class="chip" data-cat="Reagen" type="button">Reagents</button>
+        <button class="chip" data-cat="Konsumabel" type="button">Consumables</button>
+        <button class="chip" data-cat="APPL_KONTRAK" type="button">APPL &amp; Contracts</button>
       </div>
     </div>
   </header>
 
   <main class="container main">
     <section id="statusBanner" class="status-banner">
-      <div class="status-title" id="statusTitle">Sedia untuk carian</div>
-      <div class="status-desc" id="statusDesc">Memuatkan data pembuat tempatan...</div>
+      <div class="status-title" id="statusTitle">Ready to search</div>
+      <div class="status-desc" id="statusDesc">Loading data...</div>
     </section>
 
     <section id="resultsList" class="results-list"></section>
