@@ -71,14 +71,38 @@ function cleanCompanyOnly(mfrStr) {
 function isLocalManufacturer(mfrStr, countryStr) {
   const hay = `${mfrStr || ""} ${countryStr || ""}`.toLowerCase();
   if (!hay.trim()) return false;
-  if (hay.includes("malaysia")) return true;
-  const foreignIndicators = [
-    "india", "germany", "france", "united states", "usa", "china",
-    "slovenia", "italy", "spain", "united kingdom", "uk", "thailand",
-    "indonesia", "canada", "switzerland", "sweden", "austria", "greece",
-    "cyprus", "denmark", "romania", "belgium"
-  ];
-  return !foreignIndicators.some((c) => hay.includes(c));
+  return hay.includes("malaysia") || hay.includes("sdn. bhd") || hay.includes("sdn bhd") || hay.includes("berhad");
+}
+
+function resolveOriginFromExcel(excelMatches) {
+  return Array.isArray(excelMatches) && excelMatches.length > 0 ? "Local" : "Import";
+}
+
+function getExcelMatchesForContract(c) {
+  const cMalNorm = c._malNorm || normKey(c.mal);
+  const itemWords = String(c.item || c.brand || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 5);
+  const primaryWord = itemWords[0] || "";
+  const secondaryWord = itemWords[1] || "";
+
+  return state.products.filter((p) => {
+    const malMatch =
+      cMalNorm &&
+      cMalNorm.length >= 7 &&
+      p._malNorm &&
+      (p._malNorm === cMalNorm || p._malNorm.startsWith(cMalNorm) || cMalNorm.startsWith(p._malNorm));
+    if (malMatch) return true;
+
+    const hay = p._nameHay || "";
+    if (!primaryWord) return false;
+    if (secondaryWord) {
+      return hay.includes(primaryWord) && hay.includes(secondaryWord);
+    }
+    return hay.includes(primaryWord);
+  });
 }
 
 function toSimpleIndication(indicationStr) {
@@ -295,9 +319,13 @@ function findContractForItem(item) {
 
 function findBluebookByText(textStr) {
   const hay = String(textStr || "").toLowerCase();
+  const words = hay.split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
   for (const bb of state.bluebookList) {
     const k = String(bb.drugKey || "").toLowerCase().trim();
-    if (k && hay.includes(k)) {
+    if (!k || k.length < 4) continue;
+    if (k.includes(" ")) {
+      if (hay.includes(k)) return bb;
+    } else if (words.includes(k) || words.some((w) => w.startsWith(k) || k.startsWith(w))) {
       return bb;
     }
   }
@@ -648,8 +676,7 @@ function render() {
 
   const prodCardsHtml = prodMatches.slice(0, 50).map((item) => {
     const uid = item._uid;
-    const isLocal = isLocalManufacturer(item.manufacturer, "");
-    const mfrType = isLocal ? "Local" : "Import";
+    const mfrType = resolveOriginFromExcel([item]);
     const companyName = cleanCompanyOnly(item.manufacturer) || "-";
     const matchedContracts = findAllContractsForItem(item);
     const kontrakHits = matchedContracts.filter((x) => !isApplRecord(x));
@@ -709,18 +736,12 @@ function render() {
     const uid = c._uid;
     const isAppl = isApplRecord(c);
     const sourceTabLabel = isAppl ? "3. APPL" : "2. Kontrak";
-    const cMalNorm = c._malNorm || normKey(c.mal);
-    const itemWord = String(c.item || c.brand || "").toLowerCase().split(/\s+/)[0] || "";
-    const tempatanMatches = state.products.filter((p) => {
-      const malMatch = cMalNorm && cMalNorm.length >= 7 && p._malNorm && (p._malNorm === cMalNorm || p._malNorm.startsWith(cMalNorm) || cMalNorm.startsWith(p._malNorm));
-      const nameMatch = itemWord.length >= 5 && (p._nameHay || "").includes(itemWord);
-      return malMatch || nameMatch;
-    });
-    const isLocal = isLocalManufacturer(c.manufacturer, c.country) || tempatanMatches.length > 0;
-    const mfrType = isLocal ? "Local" : "Import";
-    const companyName = cleanCompanyOnly(c.manufacturer) || (tempatanMatches[0] ? cleanCompanyOnly(tempatanMatches[0].manufacturer) : "-");
+    const tempatanMatches = getExcelMatchesForContract(c);
+    const tempatanHit = tempatanMatches[0] || null;
+    const mfrType = resolveOriginFromExcel(tempatanMatches);
+    const companyName = cleanCompanyOnly(c.manufacturer) || (tempatanHit ? cleanCompanyOnly(tempatanHit.manufacturer) : "-");
     const sourceTrail = [sourceTabLabel];
-    if (tempatanMatches.length > 0) sourceTrail.push(`1. Tempatan (${tempatanMatches.length})`);
+    if (tempatanMatches.length > 0) sourceTrail.push(`1. Tempatan Excel (${tempatanMatches.length})`);
     const statusLabel = `${sourceTrail.join(" + ")} • Single/Multi-Source`;
     const bb = findBluebookByText(`${c.item} ${c.brand}`);
     const simpleIndication = bb ? toSimpleIndication(bb.indication) : "Not available";
@@ -728,9 +749,19 @@ function render() {
     const fullDrugName = cleanBrand ? `${c.item || cleanBrand} (${cleanBrand})` : (c.item || cleanBrand);
     const fukkmLabel = c.fukkmGroup || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
 
+    const tempatanDetailHtml = tempatanHit ? `
+        <br/><span>Tempatan Product: <strong>${escapeHtml(tempatanHit.title || "-")}</strong>${tempatanHit.subtitle ? ` (${escapeHtml(tempatanHit.subtitle)})` : ""}</span>
+        ${tempatanHit.manufacturer ? `<br/><span>Tempatan Manufacturer: <strong>${escapeHtml(tempatanHit.manufacturer)}</strong></span>` : ""}
+        ${tempatanHit.address ? `<br/><span>Address: ${escapeHtml(tempatanHit.address)}</span>` : ""}
+        ${tempatanHit.holder ? `<br/><span>Registration Holder: ${escapeHtml(tempatanHit.holder)}</span>` : ""}
+        ${tempatanHit.phone ? `<br/><span>Phone: ${escapeHtml(tempatanHit.phone)}</span>` : ""}
+        ${tempatanHit.malNo ? `<br/><span>MAL No.: <strong>${escapeHtml(tempatanHit.malNo)}</strong></span>` : ""}
+      ` : `<br/><span>Tempatan Record: Not matched in local manufacturer list (check MAL/name).</span>`;
+
     const detailHtml = `
       <div class="panel panel-mfr">
         <strong>Manufacturer:</strong> ${escapeHtml(companyName)} (${escapeHtml(mfrType)})
+        ${tempatanDetailHtml}
       </div>
       <div class="panel panel-bb">
         <strong>Indication:</strong> ${escapeHtml(bb ? (bb.indication || "-") : "No matching indication entry in current reference file.")}
@@ -767,10 +798,12 @@ function render() {
     const uid = `BB-${idx + 1}`;
     const title = String(bb.drugKey || "").toUpperCase();
     const simpleIndication = toSimpleIndication(bb.indication);
+    const bbExcelMatches = state.products.filter((p) => (p._nameHay || "").includes(String(bb.drugKey || "").toLowerCase()));
+    const bbOrigin = resolveOriginFromExcel(bbExcelMatches);
 
     const detailHtml = `
       <div class="panel panel-mfr">
-        <strong>Manufacturer:</strong> Import (Not in local manufacturer list)
+        <strong>Manufacturer:</strong> ${escapeHtml(bbOrigin)} (${bbExcelMatches.length > 0 ? `Matched in Tempatan Excel: ${bbExcelMatches.length}` : "Not found in Tempatan Excel"})
       </div>
       <div class="panel panel-bb">
         <strong>Indication:</strong> ${escapeHtml(bb.indication || "-")}<br/>

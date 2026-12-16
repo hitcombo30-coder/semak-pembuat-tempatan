@@ -299,3 +299,101 @@ h1 { margin: 0; font-size: 1.3rem; }
   .card-top { flex-direction: column; }
   .card-side { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
 }
+
+
+/* Responsive Mobile & Desktop Polish (v32) */
+.chip {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn {
+  min-height: 38px;
+}
+
+.more-info-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.panel {
+  margin-bottom: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .main {
+    padding-top: 20px;
+  }
+
+  .more-info-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-links {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 10px 0 10px;
+  }
+
+  h1 {
+    font-size: 1.15rem;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .search-box {
+    flex-wrap: wrap;
+  }
+
+  #searchInput {
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  .search-box .btn {
+    flex: 1 1 auto;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    flex-shrink: 0;
+  }
+
+  .card {
+    padding: 11px 12px;
+  }
+
+  .card-title {
+    font-size: 0.96rem;
+  }
+}
