@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Medicine &amp; Consumable Search</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=38" />
 </head>
 <body>
   <header class="header">
@@ -57,8 +57,20 @@
       <div class="drawer-pills">
         <span id="contractPill" class="pill ok">Contracts &amp; APPL: Ready</span>
         <span id="bbPill" class="pill ok">Indications: Ready</span>
-        <span id="liveSyncPill" class="pill">Live Sheet: Kontrak (gid=0) + APPL (gid=1092789583)</span>
+        <span id="liveSyncPill" class="pill">Live Sheet: Belum disync</span>
+        <span id="kontrakPill" class="pill">Kontrak: -</span>
+        <span id="applPill" class="pill">APPL: -</span>
       </div>
+      <details class="cfg-box">
+        <summary>Tetapan Google Sheet</summary>
+        <label class="cfg-label" for="cfgSheetId">Sheet ID (atau tampal URL penuh)</label>
+        <input id="cfgSheetId" class="cfg-input" type="text" autocomplete="off" />
+        <label class="cfg-label" for="cfgKontrakGid">GID tab Kontrak (kolum "Item")</label>
+        <input id="cfgKontrakGid" class="cfg-input" type="text" autocomplete="off" />
+        <label class="cfg-label" for="cfgApplGid">GID tab APPL (header baris 7, kolum "Deskripsi Produk")</label>
+        <input id="cfgApplGid" class="cfg-input" type="text" autocomplete="off" />
+        <button id="saveCfgBtn" class="btn btn-primary" type="button">Simpan &amp; Sync</button>
+      </details>
     </div>
   </aside>
 
@@ -71,6 +83,6 @@
     <section id="resultsList" class="results-list"></section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>

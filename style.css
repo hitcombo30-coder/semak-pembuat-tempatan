@@ -511,3 +511,11 @@ h1 { margin: 0; font-size: 1.3rem; }
   font-size: 0.78rem;
   opacity: 0.85;
 }
+
+
+/* Live sheet settings (v38) */
+.cfg-box { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 6px; }
+.cfg-box summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+.cfg-label { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.cfg-input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 0.85rem; background: var(--surface); color: var(--text); }
+.cfg-box .btn { margin-top: 8px; }

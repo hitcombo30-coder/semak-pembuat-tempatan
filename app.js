@@ -137,6 +137,7 @@ function indexContracts(list) {
       _uid: row.id ? String(row.id) : `CONTRACT-${i + 1}`,
       id: row.id || "",
       item,
+      itemAlt: row.itemAlt || "",
       brand: row.brand || row.jenama || "",
       mal,
       kodProduk: row.kodProduk || "",
@@ -211,9 +212,8 @@ function handleContractImport(file) {
       try {
         const arr = JSON.parse(text);
         if (Array.isArray(arr)) {
-          indexContracts(arr);
-          prepareSearchIndex();
-          render();
+          liveState.imported = arr;
+          rebuildContractsFromLive();
         }
       } catch {
         alert("Invalid JSON file.");
@@ -241,17 +241,8 @@ function handleContractImport(file) {
         risk: r["risiko jurang bekalan (semakan)"] || ""
       };
     });
-    indexContracts(rows);
-    prepareSearchIndex();
-    render();
-    syncFromGoogleSheets(false);
-    const cfg = getLiveConfig();
-    if (cfg.sheetId) {
-      syncFromGoogleSheets(false);
-      if (cfg.autoRefreshMs >= 15000) {
-        setInterval(() => syncFromGoogleSheets(false), cfg.autoRefreshMs);
-      }
-    }
+    liveState.imported = rows;
+    rebuildContractsFromLive();
   };
   reader.readAsText(file);
 }
@@ -291,7 +282,8 @@ function findAllContractsForItem(item) {
 
   const titleClean = String(item.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
   const subClean = String(item.subtitle || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
-  const subWords = subClean.split(/\s+/).filter((w) => w.length >= 5);
+  const GENERIC_WORDS = new Set(["tablet", "tablets", "capsule", "capsules", "injection", "solution", "syrup", "cream", "ointment", "suspension", "powder", "film", "coated", "sterile", "oral", "eye", "drops", "infusion"]);
+  const subWords = subClean.split(/\s+/).filter((w) => w.length >= 5 && !GENERIC_WORDS.has(w));
   const primaryActive = subWords[0] || "";
 
   if (primaryActive) {
@@ -346,6 +338,7 @@ function prepareSearchIndex() {
     c._search = [
       c.id,
       c.item,
+      c.itemAlt,
       c.brand,
       c.mal,
       c.kodProduk,
@@ -371,167 +364,127 @@ function prepareSearchIndex() {
 }
 
 
-// Live Google Sheets Sync (v28)
-// Configure via URL query (?sheetId=...&kontrakGid=...&applGid=...&tempatanGid=...) or localStorage
-const LIVE_CONFIG_KEY = "med_search_live_sheets_v28";
+// ===================================================================
+// Live Google Sheets Sync (v38)
+//  - Tab KONTRAK : header dicari automatik, nama produk = kolum "Item"
+//  - Tab APPL    : header di baris 7, nama produk = kolum "Deskripsi Produk"
+//  - Setiap tab ditarik berasingan; kalau satu gagal, yang lain tetap dipakai
+//  - Semua sebab kegagalan dipaparkan (bukan mesej generik)
+// ===================================================================
+const LIVE_CONFIG_KEY = "med_search_live_sheets_v38";
+const LIVE_DEFAULTS = {
+  sheetId: "165i_ArBwBG43MFFrzEuCbDTY4L1dn5TcyilHJKkusTA",
+  kontrakGid: "0",
+  kontrakName: "Kontrak",
+  applGid: "1092789583",
+  applName: "APPL",
+  autoRefreshMs: 60000
+};
+const APPL_HEADER_ROW = 7; // baris 7 (1-based) = index 6
+
+const liveState = { KONTRAK: [], APPL: [], imported: [], timer: null, busy: false };
 
 function getLiveConfig() {
   const params = new URLSearchParams(window.location.search);
   let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(LIVE_CONFIG_KEY) || "{}");
-  } catch {
-    saved = {};
-  }
+  try { saved = JSON.parse(localStorage.getItem(LIVE_CONFIG_KEY) || "{}"); } catch { saved = {}; }
+  const pick = (qk, sk, def) => String(params.get(qk) ?? saved[sk] ?? def ?? "").trim();
   return {
-    sheetId: (params.get("sheetId") || saved.sheetId || "165i_ArBwBG43MFFrzEuCbDTY4L1dn5TcyilHJKkusTA").trim(),
-    kontrakGid: (params.get("kontrakGid") || saved.kontrakGid || "0").trim(),
-    applGid: (params.get("applGid") || saved.applGid || "1092789583").trim(),
-    tempatanGid: (params.get("tempatanGid") || saved.tempatanGid || "").trim(),
-    autoRefreshMs: Number(params.get("refreshMs") || saved.autoRefreshMs || 60000)
+    sheetId: pick("sheetId", "sheetId", LIVE_DEFAULTS.sheetId),
+    kontrakGid: pick("kontrakGid", "kontrakGid", LIVE_DEFAULTS.kontrakGid),
+    kontrakName: pick("kontrakName", "kontrakName", LIVE_DEFAULTS.kontrakName),
+    applGid: pick("applGid", "applGid", LIVE_DEFAULTS.applGid),
+    applName: pick("applName", "applName", LIVE_DEFAULTS.applName),
+    autoRefreshMs: Number(pick("refreshMs", "autoRefreshMs", LIVE_DEFAULTS.autoRefreshMs)) || 0
   };
 }
 
 function saveLiveConfig(cfg) {
-  try {
-    localStorage.setItem(LIVE_CONFIG_KEY, JSON.stringify(cfg));
-  } catch {}
-}
-
-function buildGvizCsvUrl(sheetId, gid) {
-  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv`;
-  return gid ? `${base}&gid=${encodeURIComponent(gid)}` : base;
+  try { localStorage.setItem(LIVE_CONFIG_KEY, JSON.stringify(cfg)); } catch {}
 }
 
 function buildExportCsvUrl(sheetId, gid) {
-  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv`;
-  return gid ? `${base}&gid=${encodeURIComponent(gid)}` : base;
+  return `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/export?format=csv&gid=${encodeURIComponent(gid)}`;
+}
+function buildGvizCsvUrl(sheetId, { gid, name }) {
+  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv`;
+  if (gid !== undefined && gid !== "") return `${base}&gid=${encodeURIComponent(gid)}`;
+  return `${base}&sheet=${encodeURIComponent(name)}`;
 }
 
-function detectHeaderRowIndex(rowsMatrix) {
-  const knownHeaderTokens = [
-    "bil", "tarikh kemas kini", "catatan pindaan", "kod produk", "kod lama",
-    "deskripsi produk", "pembungkusan", "sku", "moq", "harga",
-    "pengilang", "jenama", "pembekal", "item", "mal",
-    "no. pendaftaran", "no pendaftaran", "no kontrak", "status kontrak",
-    "nama ubat", "nama produk", "nombor rujukan"
-  ];
-  let bestIdx = rowsMatrix.length > 6 ? 6 : 0;
-  let bestScore = -1;
-  const limit = Math.min(rowsMatrix.length, 20);
-  for (let i = 0; i < limit; i++) {
-    const rowLower = rowsMatrix[i].map((c) => String(c || "").toLowerCase().replace(/\s+/g, " ").trim());
-    let score = 0;
-    for (const cell of rowLower) {
-      if (!cell) continue;
-      if (knownHeaderTokens.some((tok) => cell === tok || cell.includes(tok))) {
-        score += 2;
-      }
-    }
-    // Slight tie-breaker bonus for row 7 (index 6) where APPL sheet headers sit
-    if (i === 6 && score >= 2) {
-      score += 3;
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestIdx = i;
-    }
-  }
-  return bestScore >= 2 ? bestIdx : (rowsMatrix.length > 6 ? 6 : 0);
+function normHeader(s) {
+  return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
+// CSV -> matriks. BARIS KOSONG DIKEKALKAN supaya nombor baris sepadan dengan Google Sheet.
 function parseCsvMatrix(csvText) {
-  const text = String(csvText || "");
+  const text = String(csvText || "").replace(/^﻿/, "");
   const matrix = [];
   let row = [];
   let cur = "";
   let inQuotes = false;
+  const endRow = () => { row.push(cur.trim()); matrix.push(row); row = []; cur = ""; };
 
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    const next = text[i + 1];
-
     if (ch === '"') {
-      if (inQuotes && next === '"') {
-        cur += '"';
-        i++;
-      } else {
-        inQuotes = !inQuotes;
-      }
+      if (inQuotes && text[i + 1] === '"') { cur += '"'; i++; }
+      else inQuotes = !inQuotes;
     } else if (ch === "," && !inQuotes) {
-      row.push(cur.trim());
-      cur = "";
-    } else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
-      if (ch === "\r") i++;
-      row.push(cur.trim());
-      if (row.some((cell) => cell.length > 0)) {
-        matrix.push(row);
-      }
-      row = [];
-      cur = "";
-    } else if (ch === "\r" && !inQuotes) {
-      row.push(cur.trim());
-      if (row.some((cell) => cell.length > 0)) {
-        matrix.push(row);
-      }
-      row = [];
-      cur = "";
+      row.push(cur.trim()); cur = "";
+    } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      endRow();
     } else {
       cur += ch;
     }
   }
-
-  if (cur.length > 0 || row.length > 0) {
-    row.push(cur.trim());
-    if (row.some((cell) => cell.length > 0)) {
-      matrix.push(row);
-    }
-  }
-
+  if (cur.length > 0 || row.length > 0) endRow();
   return matrix;
 }
 
-function parseCsvRowsToObjects(csvText) {
-  const matrix = parseCsvMatrix(csvText);
-  if (matrix.length < 2) return [];
-  const headerIdx = detectHeaderRowIndex(matrix);
-  const headers = matrix[headerIdx].map((h) => String(h || "").toLowerCase().replace(/\s+/g, " ").trim());
-  return matrix.slice(headerIdx + 1).map((vals) => {
-    const obj = {};
-    headers.forEach((h, idx) => {
-      if (h) obj[h] = (vals[idx] || "").trim();
-    });
-    return obj;
-  });
-}
-
-async function fetchTextWithFallback(url) {
-  const candidates = [
-    url,
-    `https://corsproxy.io/?${encodeURIComponent(url)}`,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
-  ];
-  for (const target of candidates) {
-    try {
-      const res = await fetch(target, { cache: "no-store" });
-      if (!res.ok) continue;
-      const txt = await res.text();
-      if (txt && txt.trim().length > 20 && !txt.trim().startsWith("<!DOCTYPE html") && !txt.trim().startsWith("<html")) {
-        return txt;
-      }
-    } catch {
-      // try next candidate
-    }
+// Cari baris header. APPL: cuba baris 7 dahulu, kemudian imbas. KONTRAK: imbas.
+function findHeaderRow(matrix, sourceType) {
+  const isHeader = sourceType === "APPL"
+    ? (cells) => cells.some((c) => c === "deskripsi produk" || c.startsWith("deskripsi produk"))
+    : (cells) => cells.some((c) => c === "item");
+  const norm = (r) => (r || []).map(normHeader);
+  if (sourceType === "APPL" && matrix.length >= APPL_HEADER_ROW && isHeader(norm(matrix[APPL_HEADER_ROW - 1]))) {
+    return APPL_HEADER_ROW - 1;
   }
-  throw new Error("Unable to fetch live sheet CSV");
+  const limit = Math.min(matrix.length, 40);
+  for (let i = 0; i < limit; i++) {
+    if (isHeader(norm(matrix[i]))) return i;
+  }
+  return -1;
 }
 
+function matrixToObjects(matrix, headerIdx) {
+  const headers = matrix[headerIdx].map(normHeader);
+  const out = [];
+  for (let r = headerIdx + 1; r < matrix.length; r++) {
+    const vals = matrix[r];
+    if (!vals || !vals.some((v) => String(v || "").trim())) continue;
+    const obj = {};
+    for (let c = 0; c < headers.length; c++) {
+      const h = headers[c];
+      if (!h) continue;
+      const v = String(vals[c] || "").trim();
+      if (!(h in obj) || (!obj[h] && v)) obj[h] = v; // header berulang: ambil yang ada nilai
+    }
+    out.push(obj);
+  }
+  return out;
+}
+
+// Padanan tepat dahulu, kemudian padanan separa (hanya untuk kunci >= 5 aksara)
 function pickField(obj, keys) {
   for (const k of keys) {
     if (obj[k] && String(obj[k]).trim()) return String(obj[k]).trim();
   }
   const entries = Object.entries(obj);
   for (const k of keys) {
+    if (k.length < 5) continue;
     const found = entries.find(([hdr, val]) => hdr.includes(k) && String(val || "").trim());
     if (found) return String(found[1]).trim();
   }
@@ -539,25 +492,28 @@ function pickField(obj, keys) {
 }
 
 function mapLiveTabRowsToEntries(rawObjs, sourceType) {
+  const isApplTab = sourceType === "APPL";
   return rawObjs.map((r, idx) => {
-    const item = pickField(r, [
-      "item", "deskripsi produk terkini", "deskripsi produk dahulu", "deskripsi produk",
-      "nama ubat di dalam phis", "nama ubat", "nama produk", "nama"
-    ]);
+    // --- Nama produk: APPL = "Deskripsi Produk", KONTRAK = "Item" ---
+    const item = isApplTab
+      ? pickField(r, ["deskripsi produk", "deskripsi produk terkini", "deskripsi produk dahulu"])
+      : pickField(r, ["item", "nama ubat di dalam phis", "nama ubat", "nama produk"]);
+    const itemAlt = isApplTab ? pickField(r, ["deskripsi produk dahulu"]) : "";
+
     const brand = pickField(r, ["jenama terkini", "jenama dahulu", "jenama", "brand"]);
-    const mal = pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "mal"]);
+    const mal = pickField(r, ["no. pendaftaran produk", "no. pendaftaran", "no pendaftaran", "no. mal", "mal"]);
     const kodProduk = pickField(r, ["kod produk", "kod_produk"]);
     const kodLama = pickField(r, ["kod lama", "kod_lama"]);
-    const isAppl = sourceType === "APPL" || Boolean(kodProduk);
     const notes = pickField(r, ["catatan pindaan", "catatan", "notes"]);
     const refNo = pickField(r, [
       "nombor rujukan kelulusan bpps, kkm dan tarikh", "nombor rujukan",
       "no kontrak", "no. kontrak"
-    ]) || (isAppl && kodProduk ? `Kontrak APPL (${kodProduk})` : "");
+    ]) || (isApplTab && kodProduk ? `Kontrak APPL (${kodProduk})` : "");
 
     return {
-      id: isAppl ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
+      id: isApplTab ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
       item,
+      itemAlt,
       brand,
       mal,
       kodProduk,
@@ -565,144 +521,176 @@ function mapLiveTabRowsToEntries(rawObjs, sourceType) {
       packaging: pickField(r, ["pembungkusan terkini", "pembungkusan dahulu", "pembungkusan", "packaging"]),
       sku: pickField(r, ["sku"]),
       moq: pickField(r, ["moq"]),
-      priceRm: pickField(r, ["harga", "harga (rm)", "price"]),
+      priceRm: pickField(r, ["harga terkini", "harga", "harga (rm)", "price"]),
       country: pickField(r, ["negara", "country"]),
-      applCategory: isAppl ? pickField(r, ["kategori", "kategori appl"]) || "Kategori A - Produk Ubat-ubatan" : "",
+      applCategory: isApplTab ? (pickField(r, ["kategori appl", "kategori"]) || "Kategori A - Produk Ubat-ubatan") : "",
       supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan", "tarikh kemas kini"]),
       notes,
       contractNo: refNo,
       contractStart: pickField(r, ["kontrak mula", "tarikh mula"]),
-      contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isAppl ? "2026 (APPL 2023-2026)" : ""),
-      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isAppl ? "APPL LIVE" : "AKTIF"),
+      contractEnd: pickField(r, ["kontrak tamat", "tarikh tamat"]) || (isApplTab ? "2026 (APPL 2023-2026)" : ""),
+      status: pickField(r, ["status kontrak semasa", "status pembaharuan (indikator warna)", "status"]) || (isApplTab ? "APPL LIVE" : "AKTIF"),
       supplier: pickField(r, ["pembekal terkini", "pembekal dahulu", "pembekal", "supplier"]),
       manufacturer: pickField(r, ["pengilang terkini", "pengilang dahulu", "pengilang", "buatan/ pengilang", "buatan/pengilang", "manufacturer"]),
-      fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isAppl ? "Kategori A - Produk Ubat-ubatan" : ""),
+      fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isApplTab ? "Kategori A - Produk Ubat-ubatan" : ""),
       risk: pickField(r, ["risiko jurang bekalan (semakan)", "risiko"]) || notes
     };
-  }).filter((x) => x.item || x.brand || x.mal || x.kodProduk || x.supplier || x.manufacturer);
+  }).filter((x) => x.item); // baris tanpa nama produk (Item / Deskripsi Produk) diabaikan
 }
 
-function mapLiveTempatanRows(rawObjs) {
-  return rawObjs.map((r, idx) => {
-    const malNo = r["no. pendaftaran"] || r["no. pendaftaran produk"] || r["no mal"] || r["mal"] || "";
-    return {
-      id: r["id"] || `LIVE-TMP-${idx + 1}`,
-      cat: r["kategori"] || r["cat"] || "Farmaseutikal",
-      origin: r["asal"] || r["origin"] || "TEMPATAN",
-      title: r["nama produk"] || r["jenama"] || r["title"] || r["item"] || "",
-      subtitle: r["bahan aktif"] || r["kandungan"] || r["subtitle"] || "",
-      manufacturer: r["pengilang"] || r["buatan/ pengilang"] || r["manufacturer"] || "",
-      address: r["alamat"] || r["address"] || "",
-      holder: r["pemegang pendaftaran"] || r["holder"] || "",
-      phone: r["telefon"] || r["no. telefon"] || r["phone"] || "",
-      regNo: malNo ? `Semak ${malNo}` : "",
-      malNo
-    };
-  }).filter((x) => x.title || x.subtitle || x.malNo);
+async function fetchCsvOnce(url) {
+  const res = await fetch(url, { cache: "no-store", redirect: "follow" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const txt = await res.text();
+  const head = txt.trim().slice(0, 200).toLowerCase();
+  if (!txt.trim()) throw new Error("respons kosong");
+  if (head.startsWith("<!doctype") || head.startsWith("<html")) {
+    throw new Error("dapat halaman HTML (sheet belum 'Anyone with the link can view' / perlu login)");
+  }
+  return txt;
+}
+
+// Tarik satu tab: cuba beberapa endpoint, sahkan header, pulangkan rekod.
+async function loadLiveTab(sourceType, sheetId, gid, name) {
+  const attempts = [];
+  if (gid !== "") {
+    attempts.push({ label: "export+gid", url: buildExportCsvUrl(sheetId, gid) });
+    attempts.push({ label: "gviz+gid", url: buildGvizCsvUrl(sheetId, { gid }) });
+  }
+  if (name) attempts.push({ label: "gviz+nama tab", url: buildGvizCsvUrl(sheetId, { name }) });
+  if (gid !== "") {
+    // pilihan terakhir: proksi CORS awam
+    const u = buildExportCsvUrl(sheetId, gid);
+    attempts.push({ label: "proksi", url: `https://corsproxy.io/?${encodeURIComponent(u)}` });
+  }
+
+  const errors = [];
+  for (const a of attempts) {
+    try {
+      const txt = await fetchCsvOnce(a.url);
+      const matrix = parseCsvMatrix(txt);
+      const headerIdx = findHeaderRow(matrix, sourceType);
+      if (headerIdx < 0) {
+        const want = sourceType === "APPL" ? `"Deskripsi Produk" (header baris ${APPL_HEADER_ROW})` : `"Item"`;
+        throw new Error(`header ${want} tidak dijumpai`);
+      }
+      const rows = mapLiveTabRowsToEntries(matrixToObjects(matrix, headerIdx), sourceType);
+      if (rows.length === 0) throw new Error("header dijumpai tetapi tiada baris data");
+      return { rows, via: a.label, headerRow: headerIdx + 1 };
+    } catch (e) {
+      const msg = e && e.message === "Failed to fetch"
+        ? "gagal capai (disekat CORS / rangkaian / sheet tidak public)"
+        : (e && e.message) || String(e);
+      errors.push(`${a.label}: ${msg}`);
+    }
+  }
+  const err = new Error(errors.join(" | "));
+  err.details = errors;
+  throw err;
+}
+
+function setLivePill(id, text, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = ok ? "pill ok" : "pill";
+}
+
+function rebuildContractsFromLive() {
+  indexContracts([...liveState.KONTRAK, ...liveState.APPL, ...liveState.imported]);
+  prepareSearchIndex();
+  render();
 }
 
 async function syncFromGoogleSheets(manualClick = false) {
+  if (liveState.busy) return;
   const cfg = getLiveConfig();
   if (!cfg.sheetId) {
-    if (manualClick) {
-      const entered = prompt("Masukkan Google Sheet ID (contoh: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms):");
-      if (!entered || !entered.trim()) return;
-      const kGid = prompt("GID tab Kontrak (kosongkan jika guna tab pertama/default):") || "";
-      const aGid = prompt("GID tab APPL (kosongkan jika tiada):") || "";
-      const tGid = prompt("GID tab Tempatan Excel (kosongkan jika guna products.json tempatan):") || "";
-      const updated = {
-        ...cfg,
-        sheetId: entered.trim(),
-        kontrakGid: kGid.trim(),
-        applGid: aGid.trim(),
-        tempatanGid: tGid.trim()
-      };
-      saveLiveConfig(updated);
-      return syncFromGoogleSheets(false);
-    }
+    if (manualClick) alert("Sila isi Google Sheet ID di menu dahulu.");
     return;
   }
+  liveState.busy = true;
+  setLivePill("liveSyncPill", "Live Sheet: Syncing...", false);
 
-  const livePill = document.getElementById("liveSyncPill");
-  if (livePill) {
-    livePill.textContent = "Live Sheet: Syncing...";
-    livePill.className = "pill";
+  const jobs = [
+    { key: "KONTRAK", label: "Kontrak", pill: "kontrakPill", gid: cfg.kontrakGid, name: cfg.kontrakName },
+    { key: "APPL", label: "APPL", pill: "applPill", gid: cfg.applGid, name: cfg.applName }
+  ].filter((j) => j.gid !== "" || j.name);
+
+  const settled = await Promise.allSettled(
+    jobs.map((j) => loadLiveTab(j.key, cfg.sheetId, j.gid, j.name))
+  );
+
+  const failures = [];
+  let okCount = 0;
+  settled.forEach((res, i) => {
+    const j = jobs[i];
+    if (res.status === "fulfilled") {
+      okCount++;
+      liveState[j.key] = res.value.rows;
+      setLivePill(j.pill, `${j.label}: ${res.value.rows.length} rekod (header baris ${res.value.headerRow})`, true);
+    } else {
+      failures.push(`• ${j.label}: ${res.reason.message}`);
+      const prev = liveState[j.key].length;
+      setLivePill(j.pill, `${j.label}: gagal${prev ? ` (guna data lama ${prev})` : ""}`, false);
+    }
+  });
+
+  if (okCount > 0) rebuildContractsFromLive();
+
+  const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  if (failures.length === 0) {
+    setLivePill("liveSyncPill", `Live Sheet: Synced (${nowStr})`, true);
+  } else if (okCount > 0) {
+    setLivePill("liveSyncPill", `Live Sheet: Separa berjaya (${nowStr})`, false);
+  } else {
+    setLivePill("liveSyncPill", "Live Sheet: Gagal — lihat butiran", false);
   }
 
-  try {
-    const tasks = [];
-    async function pullTabCsv(gid) {
-      const urls = [buildGvizCsvUrl(cfg.sheetId, gid), buildExportCsvUrl(cfg.sheetId, gid)];
-      for (const u of urls) {
-        try {
-          const txt = await fetchTextWithFallback(u);
-          if (txt) return txt;
-        } catch {
-          // try next endpoint
-        }
-      }
-      return "";
-    }
+  if (failures.length > 0 && manualClick) {
+    alert(
+      "Sebahagian/semua tab gagal ditarik dari Google Sheet:\n\n" + failures.join("\n") +
+      "\n\nSemak: (1) Share = 'Anyone with the link can view', (2) Sheet ID & GID betul, (3) tab ada header yang diminta."
+    );
+  }
+  liveState.busy = false;
+}
 
-    if (cfg.kontrakGid !== "" || (!cfg.applGid && !cfg.tempatanGid)) {
-      tasks.push(
-        pullTabCsv(cfg.kontrakGid).then((txt) =>
-          mapLiveTabRowsToEntries(parseCsvRowsToObjects(txt), "KONTRAK")
-        )
-      );
-    } else {
-      tasks.push(Promise.resolve([]));
-    }
-
-    if (cfg.applGid) {
-      tasks.push(
-        pullTabCsv(cfg.applGid).then((txt) =>
-          mapLiveTabRowsToObjects(parseCsvRowsToObjects(txt), "APPL")
-        )
-      );
-    } else {
-      tasks.push(Promise.resolve([]));
-    }
-
-    if (cfg.tempatanGid) {
-      tasks.push(
-        pullTabCsv(cfg.tempatanGid).then((txt) =>
-          mapLiveTempatanRows(parseCsvRowsToObjects(txt))
-        )
-      );
-    } else {
-      tasks.push(Promise.resolve([]));
-    }
-
-    const [liveKontrak, liveAppl, liveTempatan] = await Promise.all(tasks);
-    const mergedContracts = [...liveKontrak, ...liveAppl];
-
-    indexContracts(mergedContracts);
-    if (liveTempatan.length > 0) {
-      const existingProd = state.products.filter(
-        (p) => !String(p._uid || "").includes("LIVE-TMP-")
-      );
-      state.products = [...existingProd, ...liveTempatan];
-    }
-
-    prepareSearchIndex();
-    render();
-
-    const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    if (livePill) {
-      livePill.textContent = `Live Sheet: Synced (${nowStr})`;
-      livePill.className = "pill ok";
-    }
-  } catch (err) {
-    if (livePill) {
-      livePill.textContent = "Live Sheet: Check Sheet Sharing (Anyone with link)";
-      livePill.className = "pill";
-    }
-    if (manualClick) {
-      alert("Gagal tarik data live dari Google Sheet. Pastikan Google Sheet di-set 'Anyone with the link can view' dan Sheet ID / GID betul.");
-    }
+function startAutoRefresh() {
+  const cfg = getLiveConfig();
+  if (liveState.timer) clearInterval(liveState.timer);
+  liveState.timer = null;
+  if (cfg.sheetId && cfg.autoRefreshMs >= 15000) {
+    liveState.timer = setInterval(() => syncFromGoogleSheets(false), cfg.autoRefreshMs);
   }
 }
+
+function fillLiveForm() {
+  const cfg = getLiveConfig();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  set("cfgSheetId", cfg.sheetId);
+  set("cfgKontrakGid", cfg.kontrakGid);
+  set("cfgApplGid", cfg.applGid);
+}
+
+function saveLiveForm() {
+  const get = (id) => (document.getElementById(id)?.value || "").trim();
+  const cfg = getLiveConfig();
+  // URL penuh Google Sheet pun diterima: ambil ID daripadanya
+  let sid = get("cfgSheetId");
+  const m = sid.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (m) sid = m[1];
+  saveLiveConfig({
+    ...cfg,
+    sheetId: sid,
+    kontrakGid: get("cfgKontrakGid"),
+    applGid: get("cfgApplGid")
+  });
+  fillLiveForm();
+  startAutoRefresh();
+  syncFromGoogleSheets(true);
+}
+
 
 async function init() {
   try {
@@ -720,10 +708,9 @@ async function init() {
     indexContracts([]);
     prepareSearchIndex();
     render();
-    const liveCfg = getLiveConfig();
-    if (liveCfg.sheetId) {
-      syncFromGoogleSheets(false);
-    }
+    fillLiveForm();
+    startAutoRefresh();
+    syncFromGoogleSheets(false);
   } catch {
     els.statusTitle.textContent = "Failed to load data";
     els.statusDesc.textContent = "Please ensure data/products.json exists in the repository.";
@@ -1043,6 +1030,8 @@ els.searchInput.addEventListener("change", (e) => {
 });
 
 
+const saveCfgBtnEl = document.getElementById("saveCfgBtn");
+if (saveCfgBtnEl) saveCfgBtnEl.addEventListener("click", saveLiveForm);
 const liveSheetBtnEl = document.getElementById("liveSheetBtn");
 if (liveSheetBtnEl) {
   liveSheetBtnEl.addEventListener("click", () => syncFromGoogleSheets(true));
