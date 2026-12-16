@@ -26,6 +26,13 @@ const els = {
   bbPill: document.getElementById("bbPill")
 };
 
+function normalizeQueryAliases(q) {
+  const s = String(q || "").trim().toLowerCase();
+  if (!s) return "";
+  if (s === "secuki" || s.startsWith("secuki")) return "secukinumab";
+  return s;
+}
+
 function normKey(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
@@ -213,26 +220,77 @@ function handleContractImport(file) {
     indexContracts(rows);
     prepareSearchIndex();
     render();
+    syncFromGoogleSheets(false);
+    const cfg = getLiveConfig();
+    if (cfg.sheetId) {
+      syncFromGoogleSheets(false);
+      if (cfg.autoRefreshMs >= 15000) {
+        setInterval(() => syncFromGoogleSheets(false), cfg.autoRefreshMs);
+      }
+    }
   };
   reader.readAsText(file);
 }
 
-function findContractForItem(item) {
+function isApplRecord(c) {
+  if (!c) return false;
+  return (
+    String(c._uid || "").toUpperCase().startsWith("APPL") ||
+    String(c.id || "").toUpperCase().startsWith("APPL") ||
+    String(c.applCategory || "").trim().length > 0 ||
+    String(c.kodProduk || "").trim().length > 0 ||
+    String(c.status || "").toUpperCase().includes("APPL")
+  );
+}
+
+function findAllContractsForItem(item) {
+  const matches = [];
+  const seen = new Set();
   const rawMal = normKey(item.malNo || item.regNo);
+  const malCandidates = new Set();
   if (rawMal) {
-    for (const k of [rawMal, rawMal.slice(0, 12)]) {
-      if (k && state.contractByMal.has(k)) {
-        return state.contractByMal.get(k);
+    malCandidates.add(rawMal);
+    if (rawMal.length >= 12) malCandidates.add(rawMal.slice(0, 12));
+    if (/^mal\d+[a-z]+$/i.test(rawMal)) {
+      malCandidates.add(rawMal.replace(/[a-z]+$/i, ""));
+    }
+  }
+
+  for (const c of state.contractsList) {
+    const cMal = c._malNorm || normKey(c.mal);
+    const malHit = cMal && Array.from(malCandidates).some((m) => m.length >= 7 && (cMal === m || cMal.startsWith(m) || m.startsWith(cMal)));
+    if (malHit && !seen.has(c._uid)) {
+      seen.add(c._uid);
+      matches.push(c);
+    }
+  }
+
+  const titleClean = String(item.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+  const subClean = String(item.subtitle || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+  const subWords = subClean.split(/\s+/).filter((w) => w.length >= 5);
+  const primaryActive = subWords[0] || "";
+
+  if (primaryActive) {
+    for (const c of state.contractsList) {
+      if (seen.has(c._uid)) continue;
+      const cItem = String(c.item || "").toLowerCase();
+      const cBrand = String(c.brand || "").toLowerCase();
+      if (cItem.includes(primaryActive) || cBrand.includes(primaryActive) || titleClean.includes(primaryActive)) {
+        const secondaryHit = subWords.slice(1, 3).some((w) => cItem.includes(w) || cBrand.includes(w));
+        if (secondaryHit || cItem.startsWith(primaryActive)) {
+          seen.add(c._uid);
+          matches.push(c);
+        }
       }
     }
   }
-  const searchStr = `${item.title} ${item.subtitle}`.toLowerCase();
-  const firstWord = (item.subtitle || item.title).toLowerCase().split(/\s+/)[0] || "";
-  if (firstWord.length >= 4) {
-    const found = state.contractByName.find((c) => c.key.includes(firstWord) || searchStr.includes(c.key.slice(0, 14)));
-    if (found) return found.entry;
-  }
-  return null;
+
+  return matches;
+}
+
+function findContractForItem(item) {
+  const all = findAllContractsForItem(item);
+  return all[0] || null;
 }
 
 function findBluebookByText(textStr) {
@@ -280,6 +338,202 @@ function prepareSearchIndex() {
       c.risk,
       c.notes
     ].join(" ").toLowerCase();
+  }
+}
+
+
+// Live Google Sheets Sync (v28)
+// Configure via URL query (?sheetId=...&kontrakGid=...&applGid=...&tempatanGid=...) or localStorage
+const LIVE_CONFIG_KEY = "med_search_live_sheets_v28";
+
+function getLiveConfig() {
+  const params = new URLSearchParams(window.location.search);
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(LIVE_CONFIG_KEY) || "{}");
+  } catch {
+    saved = {};
+  }
+  return {
+    sheetId: (params.get("sheetId") || saved.sheetId || "165i_ArBwBG43MFFrzEuCbDTY4L1dn5TcyilHJKkusTA").trim(),
+    kontrakGid: (params.get("kontrakGid") || saved.kontrakGid || "0").trim(),
+    applGid: (params.get("applGid") || saved.applGid || "1092789583").trim(),
+    tempatanGid: (params.get("tempatanGid") || saved.tempatanGid || "").trim(),
+    autoRefreshMs: Number(params.get("refreshMs") || saved.autoRefreshMs || 60000)
+  };
+}
+
+function saveLiveConfig(cfg) {
+  try {
+    localStorage.setItem(LIVE_CONFIG_KEY, JSON.stringify(cfg));
+  } catch {}
+}
+
+function buildGvizCsvUrl(sheetId, gid) {
+  const base = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv`;
+  return gid ? `${base}&gid=${encodeURIComponent(gid)}` : base;
+}
+
+function parseCsvRowsToObjects(csvText) {
+  const lines = String(csvText || "").split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return [];
+  const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
+  return lines.slice(1).map((line) => {
+    const vals = parseCsvLine(line);
+    const obj = {};
+    headers.forEach((h, idx) => {
+      if (h) obj[h] = vals[idx] || "";
+    });
+    return obj;
+  });
+}
+
+function mapLiveTabRowsToEntries(rawObjs, sourceType) {
+  return rawObjs.map((r, idx) => {
+    const item = r["item"] || r["nama ubat di dalam phis"] || r["nama ubat"] || r["nama produk"] || r["nama"] || "";
+    const brand = r["jenama"] || r["brand"] || "";
+    const mal = r["no. pendaftaran produk"] || r["no. pendaftaran"] || r["no pendaftaran"] || r["mal"] || "";
+    const kodProduk = r["kod produk"] || r["kod_produk"] || "";
+    const kodLama = r["kod lama"] || r["kod_lama"] || "";
+    const isAppl = sourceType === "APPL" || Boolean(kodProduk);
+    return {
+      id: isAppl ? `APPL-LIVE-${idx + 1}` : `KONTRAK-LIVE-${idx + 1}`,
+      item,
+      brand,
+      mal,
+      kodProduk,
+      kodLama,
+      packaging: r["pembungkusan"] || r["packaging"] || "",
+      sku: r["sku"] || "",
+      moq: r["moq"] || "",
+      priceRm: r["harga"] || r["harga (rm)"] || r["price"] || "",
+      country: r["negara"] || r["country"] || "",
+      applCategory: isAppl ? (r["kategori"] || r["kategori appl"] || "Kategori A - Produk Ubat-ubatan") : "",
+      supplyDate: r["tarikh bekalan"] || r["tarikh pembekalan"] || "",
+      notes: r["catatan"] || r["notes"] || "",
+      contractNo: r["no kontrak"] || r["no. kontrak"] || (isAppl && kodProduk ? `Kontrak APPL (${kodProduk})` : ""),
+      contractStart: r["kontrak mula"] || r["kontrak mula "] || r["tarikh mula"] || "",
+      contractEnd: r["kontrak tamat"] || r["tarikh tamat"] || "",
+      status: r["status kontrak semasa"] || r["status pembaharuan (indikator warna)"] || r["status"] || (isAppl ? "APPL LIVE" : "AKTIF"),
+      supplier: r["pembekal"] || r["supplier"] || "",
+      manufacturer: r["buatan/ pengilang"] || r["buatan/pengilang"] || r["pengilang"] || r["manufacturer"] || "",
+      fukkmGroup: r["fukkm system/group"] || r["status pool"] || r["fukkm"] || "",
+      risk: r["risiko jurang bekalan (semakan)"] || r["risiko"] || ""
+    };
+  }).filter((x) => x.item || x.brand || x.mal || x.kodProduk);
+}
+
+function mapLiveTempatanRows(rawObjs) {
+  return rawObjs.map((r, idx) => {
+    const malNo = r["no. pendaftaran"] || r["no. pendaftaran produk"] || r["no mal"] || r["mal"] || "";
+    return {
+      id: r["id"] || `LIVE-TMP-${idx + 1}`,
+      cat: r["kategori"] || r["cat"] || "Farmaseutikal",
+      origin: r["asal"] || r["origin"] || "TEMPATAN",
+      title: r["nama produk"] || r["jenama"] || r["title"] || r["item"] || "",
+      subtitle: r["bahan aktif"] || r["kandungan"] || r["subtitle"] || "",
+      manufacturer: r["pengilang"] || r["buatan/ pengilang"] || r["manufacturer"] || "",
+      address: r["alamat"] || r["address"] || "",
+      holder: r["pemegang pendaftaran"] || r["holder"] || "",
+      phone: r["telefon"] || r["no. telefon"] || r["phone"] || "",
+      regNo: malNo ? `Semak ${malNo}` : "",
+      malNo
+    };
+  }).filter((x) => x.title || x.subtitle || x.malNo);
+}
+
+async function syncFromGoogleSheets(manualClick = false) {
+  const cfg = getLiveConfig();
+  if (!cfg.sheetId) {
+    if (manualClick) {
+      const entered = prompt("Masukkan Google Sheet ID (contoh: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms):");
+      if (!entered || !entered.trim()) return;
+      const kGid = prompt("GID tab Kontrak (kosongkan jika guna tab pertama/default):") || "";
+      const aGid = prompt("GID tab APPL (kosongkan jika tiada):") || "";
+      const tGid = prompt("GID tab Tempatan Excel (kosongkan jika guna products.json tempatan):") || "";
+      const updated = {
+        ...cfg,
+        sheetId: entered.trim(),
+        kontrakGid: kGid.trim(),
+        applGid: aGid.trim(),
+        tempatanGid: tGid.trim()
+      };
+      saveLiveConfig(updated);
+      return syncFromGoogleSheets(false);
+    }
+    return;
+  }
+
+  const livePill = document.getElementById("liveSyncPill");
+  if (livePill) {
+    livePill.textContent = "Live Sheet: Syncing...";
+    livePill.className = "pill";
+  }
+
+  try {
+    const tasks = [];
+    if (cfg.kontrakGid !== "" || (!cfg.applGid && !cfg.tempatanGid)) {
+      tasks.push(
+        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.kontrakGid))
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((txt) => mapLiveTabRowsToEntries(parseCsvRowsToObjects(txt), "KONTRAK"))
+      );
+    } else {
+      tasks.push(Promise.resolve([]));
+    }
+
+    if (cfg.applGid) {
+      tasks.push(
+        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.applGid))
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((txt) => mapLiveTabRowsToObjects(parseCsvRowsToObjects(txt), "APPL"))
+      );
+    } else {
+      tasks.push(Promise.resolve([]));
+    }
+
+    if (cfg.tempatanGid) {
+      tasks.push(
+        fetch(buildGvizCsvUrl(cfg.sheetId, cfg.tempatanGid))
+          .then((r) => (r.ok ? r.text() : ""))
+          .then((txt) => mapLiveTempatanRows(parseCsvRowsToObjects(txt)))
+      );
+    } else {
+      tasks.push(Promise.resolve([]));
+    }
+
+    const [liveKontrak, liveAppl, liveTempatan] = await Promise.all(tasks);
+    const mergedContracts = [...liveKontrak, ...liveAppl];
+
+    if (mergedContracts.length > 0) {
+      const existingNonLive = state.contractsList.filter(
+        (c) => !String(c._uid || "").includes("-LIVE-")
+      );
+      indexContracts([...existingNonLive, ...mergedContracts]);
+    }
+    if (liveTempatan.length > 0) {
+      const existingProd = state.products.filter(
+        (p) => !String(p._uid || "").includes("LIVE-TMP-")
+      );
+      state.products = [...existingProd, ...liveTempatan];
+    }
+
+    prepareSearchIndex();
+    render();
+
+    const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    if (livePill) {
+      livePill.textContent = `Live Sheet: Synced (${nowStr})`;
+      livePill.className = "pill ok";
+    }
+  } catch (err) {
+    if (livePill) {
+      livePill.textContent = "Live Sheet: Check Sheet Sharing (Anyone with link)";
+      livePill.className = "pill";
+    }
+    if (manualClick) {
+      alert("Gagal tarik data live dari Google Sheet. Pastikan Google Sheet di-set 'Anyone with the link can view' dan Sheet ID / GID betul.");
+    }
   }
 }
 
@@ -337,7 +591,8 @@ function renderCompactCard({ uid, fullDrugName, mfrType, statusLabel, simpleIndi
 }
 
 function render() {
-  const q = state.query.trim().toLowerCase();
+  const rawQ = state.query.trim().toLowerCase();
+  const q = normalizeQueryAliases(rawQ);
   els.clearBtn.classList.toggle("hidden", !state.query);
 
   const isContractTab = state.cat === "APPL_KONTRAK";
@@ -376,14 +631,15 @@ function render() {
 
   const totalCount = prodMatches.length + contractMatches.length;
 
-  const bbDirectMatches = totalCount === 0
+  const bbDirectMatches = (totalCount === 0 || q.includes("secukinumab"))
     ? state.bluebookList.filter((bb) => {
         const k = String(bb.drugKey || "").toLowerCase().trim();
         return k && (q.includes(k) || k.includes(q));
       })
     : [];
 
-  els.statusTitle.textContent = `${totalCount.toLocaleString()} results found for "${escapeHtml(state.query.trim())}"`;
+  const queryLabel = rawQ !== q ? `${escapeHtml(state.query.trim())} → ${escapeHtml(q)}` : escapeHtml(state.query.trim());
+  els.statusTitle.textContent = `${totalCount.toLocaleString()} results found for "${queryLabel}"`;
   els.statusDesc.textContent = totalCount > 0
     ? `Showing ${prodMatches.length} manufacturer records and ${contractMatches.length} APPL / Contract records.`
     : (bbDirectMatches.length > 0
@@ -395,16 +651,29 @@ function render() {
     const isLocal = isLocalManufacturer(item.manufacturer, "");
     const mfrType = isLocal ? "Local" : "Import";
     const companyName = cleanCompanyOnly(item.manufacturer) || "-";
-    const c = findContractForItem(item);
-    const statusLabel = classifyContractOrApplStatus(c);
+    const matchedContracts = findAllContractsForItem(item);
+    const kontrakHits = matchedContracts.filter((x) => !isApplRecord(x));
+    const applHits = matchedContracts.filter((x) => isApplRecord(x));
+    const c = matchedContracts[0] || null;
+    const foundSources = ["1. Tempatan"];
+    if (kontrakHits.length > 0) foundSources.push(`2. Kontrak (${kontrakHits.length})`);
+    if (applHits.length > 0) foundSources.push(`3. APPL (${applHits.length})`);
+    const statusLabel = foundSources.join(" + ");
     const bb = findBluebookByText(`${item.title} ${item.subtitle}`);
     const simpleIndication = bb ? toSimpleIndication(bb.indication) : "Not available";
     const fullDrugName = item.subtitle ? `${item.title} (${item.subtitle})` : item.title;
     const fukkmLabel = (c && c.fukkmGroup) || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
 
+    const contractsSummaryHtml = matchedContracts.length > 0
+      ? matchedContracts.slice(0, 5).map((rec) => {
+          const srcTag = isApplRecord(rec) ? "3. APPL" : "2. Kontrak";
+          return `<div style="margin-top:4px;">• <strong>[${escapeHtml(srcTag)}]</strong> ${escapeHtml(rec.item || rec.brand || "-")} — Ref: <strong>${escapeHtml(rec.contractNo || rec.kodProduk || "-")}</strong> (${escapeHtml(rec.contractStart || "-")} to ${escapeHtml(rec.contractEnd || "-")}) • Supplier: <strong>${escapeHtml(rec.supplier || "-")}</strong> • Status: <strong>${escapeHtml(rec.status || "-")}</strong></div>`;
+        }).join("")
+      : "None (not found in Kontrak or APPL tabs).";
+
     const detailHtml = `
       <div class="panel panel-mfr">
-        <strong>Manufacturer:</strong> ${escapeHtml(companyName)} (${escapeHtml(mfrType)})<br/>
+        <strong>Source 1 — Tempatan:</strong> ${escapeHtml(companyName)} (${escapeHtml(mfrType)})<br/>
         ${item.address ? `<span>Address: ${escapeHtml(item.address)}</span><br/>` : ""}
         ${item.holder ? `<span>Registration Holder: ${escapeHtml(item.holder)}</span><br/>` : ""}
         ${item.phone ? `<span>Phone: ${escapeHtml(item.phone)}</span>` : ""}
@@ -414,13 +683,8 @@ function render() {
         ${bb?.source ? `<br/><span style="font-size:0.78rem;opacity:0.85;">Source: ${escapeHtml(bb.source)}</span>` : ""}
       </div>
       <div class="panel panel-contract">
-        ${c
-          ? `<strong>APPL / Contract Status (${escapeHtml(statusLabel)}):</strong><br/>
-             Reference No.: <strong>${escapeHtml(c.contractNo || c.kodProduk || "-")}</strong> • Start: <strong>${escapeHtml(c.contractStart || "-")}</strong> • End: <strong>${escapeHtml(c.contractEnd || "-")}</strong> • Supplier: <strong>${escapeHtml(c.supplier || "-")}</strong><br/>
-             ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Packaging/SKU: <strong>${escapeHtml(c.packaging || "-")}</strong> (${escapeHtml(c.sku || "-")}, MOQ: ${escapeHtml(c.moq || "-")}) • Price/SKU: <strong>${escapeHtml(c.priceRm ? "RM " + c.priceRm : "-")}</strong><br/>` : ""}
-             Status: <strong>${escapeHtml(c.status || "-")}</strong>`
-          : `<strong>Status:</strong> None (no matching APPL or Contract record).`
-        }
+        <strong>3-Source Match (${escapeHtml(statusLabel)}):</strong><br/>
+        ${contractsSummaryHtml}
       </div>
       <div class="panel panel-links">
         <strong>FUKKM &amp; NPRA:</strong>
@@ -443,10 +707,21 @@ function render() {
 
   const contractOnlyCardsHtml = contractMatches.slice(0, 50).map((c) => {
     const uid = c._uid;
-    const isLocal = isLocalManufacturer(c.manufacturer, c.country);
+    const isAppl = isApplRecord(c);
+    const sourceTabLabel = isAppl ? "3. APPL" : "2. Kontrak";
+    const cMalNorm = c._malNorm || normKey(c.mal);
+    const itemWord = String(c.item || c.brand || "").toLowerCase().split(/\s+/)[0] || "";
+    const tempatanMatches = state.products.filter((p) => {
+      const malMatch = cMalNorm && cMalNorm.length >= 7 && p._malNorm && (p._malNorm === cMalNorm || p._malNorm.startsWith(cMalNorm) || cMalNorm.startsWith(p._malNorm));
+      const nameMatch = itemWord.length >= 5 && (p._nameHay || "").includes(itemWord);
+      return malMatch || nameMatch;
+    });
+    const isLocal = isLocalManufacturer(c.manufacturer, c.country) || tempatanMatches.length > 0;
     const mfrType = isLocal ? "Local" : "Import";
-    const companyName = cleanCompanyOnly(c.manufacturer) || "-";
-    const statusLabel = classifyContractOrApplStatus(c);
+    const companyName = cleanCompanyOnly(c.manufacturer) || (tempatanMatches[0] ? cleanCompanyOnly(tempatanMatches[0].manufacturer) : "-");
+    const sourceTrail = [sourceTabLabel];
+    if (tempatanMatches.length > 0) sourceTrail.push(`1. Tempatan (${tempatanMatches.length})`);
+    const statusLabel = `${sourceTrail.join(" + ")} • Single/Multi-Source`;
     const bb = findBluebookByText(`${c.item} ${c.brand}`);
     const simpleIndication = bb ? toSimpleIndication(bb.indication) : "Not available";
     const cleanBrand = c.brand ? c.brand.replace(/\r?\n/g, " • ") : "";
@@ -581,5 +856,11 @@ els.searchInput.addEventListener("change", (e) => {
   state.query = e.target.value;
   render();
 });
+
+
+const liveSheetBtnEl = document.getElementById("liveSheetBtn");
+if (liveSheetBtnEl) {
+  liveSheetBtnEl.addEventListener("click", () => syncFromGoogleSheets(true));
+}
 
 init();

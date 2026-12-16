@@ -49372,5 +49372,33 @@
     "status": "APPL 2023-2026 (Kod a) • Kategori L - Produk Implan (Bukan Ubat)",
     "fukkmGroup": "Kategori L - Produk Implan (Bukan Ubat)",
     "risk": "Produk APPL 2023-2026 yang telah dimuktamadkan dan boleh dipesan mengguna-pakai harga baru APPL 2023-2026 mulai tarikh pembekalan seperti yang dinyatakan.\n\nKod produk menggantikan kod 46.3001.01C."
+  },
+  {
+    "id": "KONTRAK-408",
+    "item": "Secukinumab 150mg Injection",
+    "brand": "Fraizeron 150mg...",
+    "mal": "MAL16045048A",
+    "contractNo": "KKM-18/2025/F(U)",
+    "contractStart": "7-Mar-2025",
+    "contractEnd": "6-Mar-2028",
+    "status": "Dalam proses p... (POOL FASA 2)",
+    "supplier": "Pharmaniaga ...",
+    "manufacturer": "Novartis Pharma ...",
+    "fukkmGroup": "Antineoplastic a...",
+    "risk": "Semakan Kontrak (Tab Kontrak)"
+  },
+  {
+    "id": "KONTRAK-409",
+    "item": "Secukinumab 300mg/2ml Injection",
+    "brand": "",
+    "mal": "",
+    "contractNo": "Kontrak Kali Pertama",
+    "contractStart": "-",
+    "contractEnd": "-",
+    "status": "2026_130 (Cadang POOL FASA 5)",
+    "supplier": "-",
+    "manufacturer": "-",
+    "fukkmGroup": "",
+    "risk": "Semakan Kontrak (Tab Kontrak)"
   }
 ]

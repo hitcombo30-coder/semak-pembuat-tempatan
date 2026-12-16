@@ -3046,5 +3046,11 @@
     "indication": "Antiartmia intravena (contohnya penukaran pantas takikardia supraventrikular / PSVT paroksismal ke ritma sinus) atau agen farmakologi stres diagnostik kardiologi mengikut indikasi klinikal. Tiada dalam senarai pembuat tempatan/kontrak APPL semasa — sahkan melalui FUKKM / NPRA.",
     "fukkmStatus": "Semak di Portal FUKKM / NPRA",
     "source": "Open Clinical Reference (Rujukan Am — Tiada dalam Excel Pembuat Tempatan / APPL 2026)"
+  },
+  {
+    "drugKey": "secukinumab",
+    "indication": "Agen biologi / antibodi monoklonal anti-IL-17A untuk keadaan inflamasi/dermatologi atau reumatologi tertentu mengikut kelulusan FUKKM / NPRA.",
+    "fukkmStatus": "Rujukan FUKKM / Formulari Semasa",
+    "source": "Open Clinical Reference Mapping"
   }
 ]
