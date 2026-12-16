@@ -320,12 +320,13 @@ function findContractForItem(item) {
 function findBluebookByText(textStr) {
   const hay = String(textStr || "").toLowerCase();
   const words = hay.split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+  const genericSingleKeys = new Set(["injection", "tablet", "capsule", "syrup", "cream", "ointment", "solution", "spray", "gel", "lotion"]);
   for (const bb of state.bluebookList) {
     const k = String(bb.drugKey || "").toLowerCase().trim();
     if (!k || k.length < 4) continue;
     if (k.includes(" ")) {
       if (hay.includes(k)) return bb;
-    } else if (words.includes(k) || words.some((w) => w.startsWith(k) || k.startsWith(w))) {
+    } else if (!genericSingleKeys.has(k) && (words.includes(k) || words.some((w) => w.startsWith(k) && w.length - k.length <= 4))) {
       return bb;
     }
   }
@@ -770,7 +771,8 @@ function render() {
       <div class="panel panel-contract">
         <strong>APPL / Contract Status (${escapeHtml(statusLabel)}):</strong><br/>
         Reference No.: <strong>${escapeHtml(c.contractNo || c.kodProduk || "-")}</strong> • Start: <strong>${escapeHtml(c.contractStart || "-")}</strong> • End: <strong>${escapeHtml(c.contractEnd || "-")}</strong><br/>
-        Supplier: <strong>${escapeHtml(c.supplier || "-")}</strong> • Manufacturer: <strong>${escapeHtml(c.manufacturer || "-")}</strong><br/>
+        Supplier: <strong>${escapeHtml((c.supplier || "-").replace(/\r?\n/g, " • "))}</strong><br/>
+        Manufacturer: <strong>${escapeHtml((c.manufacturer || "-").replace(/\r?\n/g, " • "))}</strong><br/>
         ${(c.packaging || c.sku || c.moq || c.priceRm) ? `Packaging/SKU: <strong>${escapeHtml(c.packaging || "-")}</strong> (${escapeHtml(c.sku || "-")}, MOQ: ${escapeHtml(c.moq || "-")}) • Price/SKU: <strong>${escapeHtml(c.priceRm ? "RM " + c.priceRm : "-")}</strong><br/>` : ""}
         ${c.supplyDate ? `Supply Date: <strong>${escapeHtml(c.supplyDate)}</strong><br/>` : ""}
         Status: <strong>${escapeHtml(c.status || "-")}</strong>
@@ -897,3 +899,30 @@ if (liveSheetBtnEl) {
 }
 
 init();
+
+
+// Hamburger Menu / Drawer Controls (v33)
+const menuToggleBtnEl = document.getElementById("menuToggleBtn");
+const closeDrawerBtnEl = document.getElementById("closeDrawerBtn");
+const drawerMenuEl = document.getElementById("drawerMenu");
+const drawerBackdropEl = document.getElementById("drawerBackdrop");
+
+function setDrawerOpen(open) {
+  if (!drawerMenuEl || !drawerBackdropEl || !menuToggleBtnEl) return;
+  drawerMenuEl.classList.toggle("hidden", !open);
+  drawerBackdropEl.classList.toggle("hidden", !open);
+  menuToggleBtnEl.setAttribute("aria-expanded", String(open));
+}
+
+if (menuToggleBtnEl) {
+  menuToggleBtnEl.addEventListener("click", () => {
+    const isCurrentlyOpen = !drawerMenuEl?.classList.contains("hidden");
+    setDrawerOpen(!isCurrentlyOpen);
+  });
+}
+if (closeDrawerBtnEl) {
+  closeDrawerBtnEl.addEventListener("click", () => setDrawerOpen(false));
+}
+if (drawerBackdropEl) {
+  drawerBackdropEl.addEventListener("click", () => setDrawerOpen(false));
+}

@@ -10,21 +10,13 @@
   <header class="header">
     <div class="container">
       <div class="header-top">
-        <div>
+        <div class="header-title-wrap">
           <h1>Medicine &amp; Consumable Search</h1>
           <p class="subtitle">Local Manufacturers + APPL &amp; Contracts + Indication Reference + FUKKM &amp; NPRA</p>
         </div>
-        <div class="header-actions">
-          <button id="liveSheetBtn" class="btn btn-secondary" type="button">⟳ Sync Live Google Sheet</button>
-          <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Contract (CSV/JSON)</button>
-          <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
-        </div>
-      </div>
-
-      <div class="info-strip">
-        <span id="contractPill" class="pill ok">Contracts &amp; APPL: Ready</span>
-        <span id="bbPill" class="pill ok">Indications: Ready</span>
-        <span id="liveSyncPill" class="pill">Live Sheet: Kontrak (gid=0) + APPL (gid=1092789583)</span>
+        <button id="menuToggleBtn" class="btn btn-secondary menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawerMenu">
+          ☰ Menu
+        </button>
       </div>
 
       <div class="search-box">
@@ -49,6 +41,26 @@
       </div>
     </div>
   </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawerMenu" class="drawer-panel hidden" aria-label="Data &amp; Sync Menu">
+    <div class="drawer-header">
+      <h2>Data, Sync &amp; Status</h2>
+      <button id="closeDrawerBtn" class="btn btn-secondary btn-sm" type="button">✕ Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-actions">
+        <button id="liveSheetBtn" class="btn btn-secondary" type="button">⟳ Sync Live Google Sheet</button>
+        <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Contract (CSV/JSON)</button>
+        <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
+      </div>
+      <div class="drawer-pills">
+        <span id="contractPill" class="pill ok">Contracts &amp; APPL: Ready</span>
+        <span id="bbPill" class="pill ok">Indications: Ready</span>
+        <span id="liveSyncPill" class="pill">Live Sheet: Kontrak (gid=0) + APPL (gid=1092789583)</span>
+      </div>
+    </div>
+  </aside>
 
   <main class="container main">
     <section id="statusBanner" class="status-banner">

@@ -397,3 +397,89 @@ h1 { margin: 0; font-size: 1.3rem; }
     font-size: 0.96rem;
   }
 }
+
+
+/* Hamburger Menu & Smooth Mobile Scroll Fix (v33) */
+.header-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 30;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 92vw);
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(15, 23, 42, 0.14);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.drawer-body {
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.drawer-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.drawer-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.panel,
+.compact-row,
+.card-title {
+  text-overflow: clip;
+  white-space: normal;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .header {
+    position: relative;
+    top: auto;
+    z-index: auto;
+  }
+
+  .header-top {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
