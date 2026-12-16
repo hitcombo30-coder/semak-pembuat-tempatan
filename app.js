@@ -440,10 +440,60 @@ function detectHeaderRowIndex(rowsMatrix) {
   return bestScore >= 2 ? bestIdx : (rowsMatrix.length > 6 ? 6 : 0);
 }
 
+function parseCsvMatrix(csvText) {
+  const text = String(csvText || "");
+  const matrix = [];
+  let row = [];
+  let cur = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (ch === '"') {
+      if (inQuotes && next === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      row.push(cur.trim());
+      cur = "";
+    } else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
+      if (ch === "\r") i++;
+      row.push(cur.trim());
+      if (row.some((cell) => cell.length > 0)) {
+        matrix.push(row);
+      }
+      row = [];
+      cur = "";
+    } else if (ch === "\r" && !inQuotes) {
+      row.push(cur.trim());
+      if (row.some((cell) => cell.length > 0)) {
+        matrix.push(row);
+      }
+      row = [];
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+
+  if (cur.length > 0 || row.length > 0) {
+    row.push(cur.trim());
+    if (row.some((cell) => cell.length > 0)) {
+      matrix.push(row);
+    }
+  }
+
+  return matrix;
+}
+
 function parseCsvRowsToObjects(csvText) {
-  const lines = String(csvText || "").split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) return [];
-  const matrix = lines.map((l) => parseCsvLine(l));
+  const matrix = parseCsvMatrix(csvText);
+  if (matrix.length < 2) return [];
   const headerIdx = detectHeaderRowIndex(matrix);
   const headers = matrix[headerIdx].map((h) => String(h || "").toLowerCase().replace(/\s+/g, " ").trim());
   return matrix.slice(headerIdx + 1).map((vals) => {
@@ -529,7 +579,7 @@ function mapLiveTabRowsToEntries(rawObjs, sourceType) {
       fukkmGroup: pickField(r, ["fukkm system/group", "status pool", "fukkm"]) || (isAppl ? "Kategori A - Produk Ubat-ubatan" : ""),
       risk: pickField(r, ["risiko jurang bekalan (semakan)", "risiko"]) || notes
     };
-  }).filter((x) => x.item || x.brand || x.mal || x.kodProduk);
+  }).filter((x) => x.item || x.brand || x.mal || x.kodProduk || x.supplier || x.manufacturer);
 }
 
 function mapLiveTempatanRows(rawObjs) {
@@ -627,12 +677,7 @@ async function syncFromGoogleSheets(manualClick = false) {
     const [liveKontrak, liveAppl, liveTempatan] = await Promise.all(tasks);
     const mergedContracts = [...liveKontrak, ...liveAppl];
 
-    if (mergedContracts.length > 0) {
-      const existingNonLive = state.contractsList.filter(
-        (c) => !String(c._uid || "").includes("-LIVE-")
-      );
-      indexContracts([...existingNonLive, ...mergedContracts]);
-    }
+    indexContracts(mergedContracts);
     if (liveTempatan.length > 0) {
       const existingProd = state.products.filter(
         (p) => !String(p._uid || "").includes("LIVE-TMP-")
@@ -672,11 +717,13 @@ async function init() {
       state.bluebookList = await bbRes.json();
       els.bbPill.textContent = `Indications: ${state.bluebookList.length} entries`;
     }
-    if (cRes && cRes.ok) {
-      indexContracts(await cRes.json());
-    }
+    indexContracts([]);
     prepareSearchIndex();
     render();
+    const liveCfg = getLiveConfig();
+    if (liveCfg.sheetId) {
+      syncFromGoogleSheets(false);
+    }
   } catch {
     els.statusTitle.textContent = "Failed to load data";
     els.statusDesc.textContent = "Please ensure data/products.json exists in the repository.";
