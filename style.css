@@ -597,3 +597,5 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 3px; 
 details.mini { margin: 6px 0; font-size: 0.8rem; }
 details.mini summary { cursor: pointer; color: var(--muted); }
 details.mini div { margin-top: 4px; overflow-wrap: anywhere; }
+
+.pill-bad { background: #fee2e2; color: #991b1b; border-color: #fecaca; }

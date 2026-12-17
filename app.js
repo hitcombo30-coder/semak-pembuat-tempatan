@@ -1,5 +1,5 @@
 // =====================================================================
-// Medicine & Consumable Search  (v48)
+// Medicine & Consumable Search  (v49)
 // Sources: 1) Local manufacturers (data/products.json)
 //          2) Contract tab (Google Sheet, column "Item")
 //          3) APPL tab (Google Sheet, header on row 7, column "Deskripsi Produk")
@@ -560,7 +560,7 @@ function findBluebookByText(textStr) {
 
 const BB_CACHE_KEY = "med_bb_auto_cache_v1";
 const BB_NEG_TTL_MS = 7 * 24 * 3600 * 1000;
-const bbAuto = { cache: {}, pending: new Set(), queue: [], running: 0, rerenderTimer: null, sharedKeys: new Set(), sharedCount: 0 };
+const bbAuto = { failUntil: {}, cache: {}, pending: new Set(), queue: [], running: 0, rerenderTimer: null, sharedKeys: new Set(), sharedCount: 0, stats: { ok: 0, miss: 0, fail: 0, err: "" } };
 try { bbAuto.cache = JSON.parse(localStorage.getItem(BB_CACHE_KEY) || "{}") || {}; } catch { bbAuto.cache = {}; }
 
 function updateBbCachePill() {
@@ -569,6 +569,16 @@ function updateBbCachePill() {
   const n = Object.values(bbAuto.cache).filter((v) => v && v.indication).length;
   el.textContent = `Indication cache: ${n} drugs` + (bbAuto.sharedCount ? ` (${bbAuto.sharedCount} shared)` : "");
   el.className = n ? "pill ok" : "pill";
+}
+
+function updateBbStatPill() {
+  const el = $("bbStatPill");
+  const t = bbAuto.stats;
+  if (!el) return;
+  if (!t.ok && !t.miss && !t.fail) { el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  el.textContent = `openFDA lookups (this session): ${t.ok} saved • ${t.miss} not on FDA • ${t.fail} failed${t.err ? ` (${t.err})` : ""}`;
+  el.className = t.fail && !t.ok ? "pill pill-bad" : "pill ok";
 }
 
 function bbSaveCache() {
@@ -640,12 +650,28 @@ async function fetchFdaIndication(term) {
   const first = term.split(" ")[0];
   if (first !== term) tries.push(`openfda.generic_name:"${first}"+OR+openfda.substance_name:"${first}"`);
   for (const s of tries) {
-    const res = await fetch(`https://api.fda.gov/drug/label.json?search=${s.replace(/ /g, "+")}&limit=5`);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000); // never hang: give up after 12 s
+    let res;
+    try {
+      res = await fetch(`https://api.fda.gov/drug/label.json?search=${s.replace(/ /g, "+")}&limit=15`, { signal: ctl.signal });
+    } catch (e) {
+      throw new Error(e && e.name === "AbortError" ? "timed out" : (e && e.message) || "Failed to fetch");
+    } finally { clearTimeout(timer); }
     if (res.status === 404) continue;
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     const results = data.results || [];
     const pickText = (r, f) => (Array.isArray(r[f]) ? r[f].join(" ") : "");
+    const score = (r) => {
+      const t = (pickText(r, "indications_and_usage") + " " + pickText(r, "dosage_and_administration")).toLowerCase();
+      let sc = 0;
+      if (/\badults?\b/.test(t)) sc += 2;
+      if (/pediatric patients (6|\d+) to|children (6|\d+) to/.test(t) && !/\badults?\b/.test(t)) sc -= 3;
+      if (pickText(r, "dosage_and_administration").trim()) sc += 1;
+      return sc;
+    };
+    results.sort((a, b) => score(b) - score(a));
     for (const r of results) {
       const ind = pickText(r, "indications_and_usage");
       if (!ind.trim()) continue;
@@ -670,21 +696,30 @@ function pumpBbQueue() {
         if (prev && prev.indication) {
           // already known (maybe edited in the shared sheet): keep that text, only add the dose
           bbAuto.cache[key] = { ...prev, dose: res.dose || "" };
+          bbAuto.stats.ok++;
           bbSaveCache();
           if (res.dose) postIndication(key, prev.indication, res.dose);
         } else if (res.indication) {
           bbAuto.cache[key] = { indication: res.indication, dose: res.dose || "", ts: Date.now() };
+          bbAuto.stats.ok++;
           bbSaveCache();
           shareIndication(key, res.indication, res.dose);
         } else {
           bbAuto.cache[key] = { indication: "", ts: Date.now(), miss: true };
+          bbAuto.stats.miss++;
           bbSaveCache();
         }
       })
-      .catch(() => { /* network error: do not cache, retry on a later search */ })
+      .catch((e) => { // network error: do not cache, retry on a later search
+        bbAuto.stats.fail++;
+        bbAuto.failUntil[key] = Date.now() + 90000; // cool-down: stop the retry loop, try again after 90 s
+        const m = String((e && e.message) || e);
+        bbAuto.stats.err = m === "Failed to fetch" ? "blocked or offline; check that api.fda.gov is reachable" : m.includes("429") ? "rate limited, try again later" : m === "timed out" ? "openFDA did not answer within 12 s" : m;
+      })
       .finally(() => {
         bbAuto.pending.delete(key);
         bbAuto.running--;
+        updateBbStatPill();
         clearTimeout(bbAuto.rerenderTimer);
         bbAuto.rerenderTimer = setTimeout(render, 150);
         pumpBbQueue();
@@ -699,7 +734,15 @@ function queueFdaLookup(key) {
   pumpBbQueue();
 }
 
+// Only medicines get an indication/dose lookup (not gloves, wipes, devices...)
+function isDrugLike(text) {
+  const t = String(text || "").toLowerCase();
+  if (/\b(glove|gloves|latex|nitrile|mask|syringe|needle|catheter|gauze|bandage|swab|wipe|cannula|suture|dressing|tape|wash|soap|sanitizer|sanitiser|examination)\b/.test(t) && !/\d\s*(mg|mcg|ml|iu|%)/.test(t)) return false;
+  return /\d\s*(mg|mcg|µg|ug|g|ml|iu|%|unit)|\b(tablet|tab|capsule|cap|injection|inj|infusion|syrup|suspension|cream|ointment|gel|drops|solution|inhaler|patch|suppository|powder|vial|ampoule)\b/.test(t);
+}
+
 function lookupAutoIndication(text, allowFetch) {
+  if (!isDrugLike(text)) return null;
   const key = extractIngredient(text);
   if (!key) return null;
   const hit = bbAuto.cache[key];
@@ -714,6 +757,7 @@ function lookupAutoIndication(text, allowFetch) {
   }
   if (hit && hit.miss && Date.now() - hit.ts < BB_NEG_TTL_MS) return null;
   if (!allowFetch) return null;
+  if ((bbAuto.failUntil[key] || 0) > Date.now()) return null; // recent failure: show "not available" instead of spinning
   queueFdaLookup(key);
   return { loading: true };
 }
@@ -1210,7 +1254,7 @@ function indicationPanel(bb) {
       <div class="detail-heading">Clinical Indication (simple)</div>
       <div>${simple ? escapeHtml(simple) : "No indication found (local reference &amp; openFDA)."}</div>
       ${ind && ind !== simple ? `<details class="mini"><summary>Full label text</summary><div>${escapeHtml(ind)}</div></details>` : ""}
-      <div class="detail-heading dose-heading">Recommended dose (adult)</div>
+      <div class="detail-heading dose-heading">Typical dose (US label)</div>
       <div>${doseBody}</div>
       ${doseFull && doseFull !== dose ? `<details class="mini"><summary>Full dosing text</summary><div>${escapeHtml(doseFull)}</div></details>` : ""}
       ${dose ? `<div class="detail-meta dose-warn">Reference only, taken from the US FDA label (openFDA). Verify with the MOH formulary or product insert before use.</div>` : ""}
