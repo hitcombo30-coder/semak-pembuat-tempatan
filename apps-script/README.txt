@@ -11,7 +11,7 @@ SHARED INDICATION CACHE - SETUP (one time, about 3 minutes)
 
 How it works
 - When anyone searches a drug whose indication is not known yet, the app looks it up once (openFDA)
-  and the Apps Script saves it in the "Indikasi" tab (key | indication | source | updated).
+  and the Apps Script saves it in the "Indikasi" tab (key | indication | source | updated | dose).
 - Everyone else reads that tab, so no one repeats the lookup.
 - You can EDIT or ADD rows in the "Indikasi" tab yourself (e.g. to correct an indication or write
   the MOH wording). The sheet is the source of truth and overrides openFDA text.
@@ -20,3 +20,6 @@ How it works
 Note: anyone who opens the app can add NEW drugs through this URL (the script only accepts
 ingredient-like keys, limits text length, never overwrites existing rows, and stops at 5000 rows).
 If it is ever abused, delete rows in the tab or create a new deployment to get a new URL.
+
+UPDATING AN EXISTING SETUP: paste the new Code.gs over the old one, then Deploy > Manage deployments > pencil icon >
+Version: New version > Deploy. The URL stays the same. The "dose" column is added automatically.

@@ -28,14 +28,23 @@ function doPost(e) {
       sh = ss.insertSheet(SHEET_NAME);
       sh.appendRow(["key", "indication", "source", "updated"]);
     }
+    const dose = String(d.dose || "").trim().slice(0, 1200);
+    if (!String(sh.getRange(1, 5).getValue()).trim()) sh.getRange(1, 5).setValue("dose"); // 5th column = recommended dose
+
     const last = sh.getLastRow();
     if (last > MAX_ROWS) return reply({ ok: false, error: "full" });
 
     if (last > 1) {
       const keys = sh.getRange(2, 1, last - 1, 1).getValues().flat().map((k) => String(k).toLowerCase().trim());
-      if (keys.indexOf(key) > -1) return reply({ ok: true, duplicate: true }); // already stored; edit it in the sheet if needed
+      const idx = keys.indexOf(key);
+      if (idx > -1) {
+        // never overwrite existing text; only fill an EMPTY dose cell
+        const cell = sh.getRange(idx + 2, 5);
+        if (dose && !String(cell.getValue()).trim()) cell.setValue(dose);
+        return reply({ ok: true, duplicate: true });
+      }
     }
-    sh.appendRow([key, ind, String(d.source || "openFDA drug label").slice(0, 80), new Date()]);
+    sh.appendRow([key, ind, String(d.source || "openFDA drug label").slice(0, 80), new Date(), dose]);
     return reply({ ok: true });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
