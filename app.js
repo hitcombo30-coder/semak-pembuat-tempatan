@@ -1,5 +1,5 @@
 // =====================================================================
-// Medicine & Consumable Search  (v41)
+// Medicine & Consumable Search  (v46)
 // Sources: 1) Local manufacturers (data/products.json)
 //          2) Contract tab (Google Sheet, column "Item")
 //          3) APPL tab (Google Sheet, header on row 7, column "Deskripsi Produk")
@@ -300,6 +300,7 @@ function indexContracts(list) {
       applCategory: row.applCategory || "",
       statusCode: row.statusCode || "",
       supplyDate: row.supplyDate || "",
+      expected: row.expected || "",
       updatedOn: row.updatedOn || "",
       changeNote: row.changeNote || "",
       notes: row.notes || "",
@@ -334,7 +335,7 @@ function prepareSearchIndex() {
     c._info = parseNameInfo(c.item, c.brand, [c.item, c.itemAlt, c.brand]);
     c._search = normSearchText([
       c.id, c.item, c.itemAlt, c.brand, c.mal, c.kodProduk, c.kodLama, c.contractNo, c.contractStart, c.contractEnd,
-      c.supplier, c.manufacturer, c.country, c.supplyDate, c.updatedOn, c.changeNote, c.applCategory, c.statusCode, c.packaging, c.sku,
+      c.supplier, c.manufacturer, c.country, c.supplyDate, c.expected, c.updatedOn, c.changeNote, c.applCategory, c.statusCode, c.packaging, c.sku,
       c.priceRm, c.fukkmGroup, c.status, c.risk, c.notes
     ]);
   }
@@ -528,6 +529,7 @@ function handleContractImport(file) {
         status: r["status kontrak semasa"] || r["status pembaharuan (indikator warna)"] || "ACTIVE",
         supplier: r["pembekal"] || "",
         manufacturer: r["buatan/ pengilang"] || "",
+        expected: r["jangkaan kontrak"] || "",
         fukkmGroup: r["fukkm system/group"] || r["status pool"] || "",
         risk: r["risiko jurang bekalan (semakan)"] || ""
       };
@@ -841,6 +843,7 @@ function mapLiveTabRowsToEntries(rawObjs, sourceType) {
       priceRm: pickField(r, ["harga jualan per sku (rm)", "harga terkini", "harga", "harga (rm)", "price"]),
       country: pickField(r, ["negara", "country"]),
       applCategory: isApplTab ? (pickField(r, ["kategori appl", "kategori"]) || "Category A - Medicinal Products") : "",
+      expected: pickField(r, ["jangkaan kontrak"]) || pickTD(r, "jangkaan kontrak") || pickField(r, ["jangkaan"]),
       supplyDate: pickField(r, ["tarikh bekalan", "tarikh pembekalan"]),
       updatedOn: pickField(r, ["tarikh kemas kini"]),
       changeNote: pickField(r, ["catatan perubahan", "catatan pindaan"]),
@@ -1060,6 +1063,7 @@ function renderRecord(rec, level) {
   if (rec.manufacturer) rows.push(field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(rec.manufacturer))}</strong>`));
   if (rec.brand) rows.push(field("Brand", escapeHtml(rec.brand.replace(/\r?\n/g, " • "))));
   if (rec.mal) rows.push(field("Registration no.", escapeHtml(rec.mal)));
+  if (rec.expected) rows.push(field("Expected contract", `<strong>${escapeHtml(rec.expected.replace(/\r?\n/g, " "))}</strong>`));
   rows.push(field("Status", `<strong>${escapeHtml(rec.status || "-")}</strong>`));
   if (rec.packaging || rec.sku || rec.moq || rec.priceRm) {
     rows.push(field("Packaging / Price", `<strong>${escapeHtml(rec.packaging || "-")}</strong> (${escapeHtml(rec.sku || "-")}, MOQ: ${escapeHtml(rec.moq || "-")}) • <strong>${escapeHtml(rec.priceRm ? "RM " + rec.priceRm : "-")}</strong>`));
@@ -1516,7 +1520,7 @@ const TRACKED = [
   ["item", "Item name"], ["packaging", "Packaging"], ["supplier", "Supplier"], ["manufacturer", "Manufacturer"],
   ["brand", "Brand"], ["priceRm", "Price"], ["status", "Status"], ["contractNo", "Reference"],
   ["contractStart", "Start date"], ["contractEnd", "End date"], ["moq", "MOQ"], ["sku", "SKU"],
-  ["mal", "Reg. no."], ["notes", "Note"]
+  ["mal", "Reg. no."], ["notes", "Note"], ["expected", "Expected contract"]
 ];
 const clip = (v) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 120);
 const short = (v) => (v.length > 50 ? v.slice(0, 47) + "…" : v);
@@ -1536,7 +1540,7 @@ function snapOf(list) {
 function describeDiff(p, c) {
   const parts = [];
   TRACKED.forEach(([, label], i) => {
-    if (p[i] !== c[i]) parts.push(`${label}: ${short(p[i]) || "-"} → ${short(c[i]) || "-"}`);
+    if ((p[i] || "") !== c[i]) parts.push(`${label}: ${short(p[i] || "") || "-"} → ${short(c[i]) || "-"}`);
   });
   const shown = parts.slice(0, 4).join("; ");
   return (shown + (parts.length > 4 ? ` (+${parts.length - 4} more)` : "")) || "Details changed";
@@ -1556,7 +1560,7 @@ function detectChanges(tabKey, list) {
     for (const [id, c] of Object.entries(cur)) {
       const p = prev[id];
       if (!p) found.push({ ts, src: tabKey, type: "New", item: c[0], note: "" });
-      else if (p.join("\u0001") !== c.join("\u0001")) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
+      else if (c.some((v, i) => v !== (p[i] || ""))) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
     }
     for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p[0], note: "" });
     const log = loadFeedLog();
