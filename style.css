@@ -591,3 +591,9 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 3px; 
 .tag-new { background: #dcfce7; color: #166534; }
 .tag-upd { background: #fef3c7; color: #92400e; }
 .tag-rem { background: #fee2e2; color: #991b1b; }
+
+.dose-heading { margin-top: 10px; }
+.dose-warn { color: #92400e; }
+details.mini { margin: 6px 0; font-size: 0.8rem; }
+details.mini summary { cursor: pointer; color: var(--muted); }
+details.mini div { margin-top: 4px; overflow-wrap: anywhere; }

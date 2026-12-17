@@ -1,5 +1,5 @@
 // =====================================================================
-// Medicine & Consumable Search  (v47)
+// Medicine & Consumable Search  (v48)
 // Sources: 1) Local manufacturers (data/products.json)
 //          2) Contract tab (Google Sheet, column "Item")
 //          3) APPL tab (Google Sheet, header on row 7, column "Deskripsi Produk")
@@ -91,7 +91,7 @@ function cleanCompanyOnly(mfrStr) {
 }
 
 function toSimpleIndication(indicationStr) {
-  const raw = String(indicationStr || "").trim();
+  const raw = stripRefs(indicationStr);
   if (!raw) return "Not available";
   const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
   return firstSentence.length > 130 ? firstSentence.slice(0, 127).trim() + "..." : firstSentence;
@@ -576,13 +576,63 @@ function bbSaveCache() {
   updateBbCachePill();
 }
 
+// Remove label cross-references such as "(1.1)", "(5.2, 5.3)" or "[see Dosage and Administration (2.1)]"
+function stripRefs(t) {
+  return String(t || "")
+    .replace(/\[[^\]]*\bsee\b[^\]]*\]/gi, " ")
+    .replace(/\((?:\s*\d+(?:\.\d+)*\s*,?)+\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function clipAtWord(t, max) {
+  return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : t;
+}
+
 function cleanFdaIndication(raw) {
-  let t = String(raw || "").replace(/\s+/g, " ").trim();
+  let t = stripRefs(raw);
   t = t.replace(/^(\d+(\.\d+)?\s*)?INDICATIONS?\s*(&|AND)\s*USAGE\s*:?\s*/i, "")
     .replace(/^(\d+(\.\d+)?\s*)+/, "")
     .replace(/^INDICATIONS?\s*(&|AND)\s*USAGE\s*:?\s*/i, "")
     .replace(/^(\d+(\.\d+)?\s*)+/, "");
-  return t.length > 1200 ? t.slice(0, 1197) + "..." : t;
+  return clipAtWord(t.replace(/\s+([.,;:])/g, "$1"), 1200);
+}
+
+function cleanFdaDose(raw) {
+  let t = stripRefs(raw);
+  t = t.replace(/^(\d+(\.\d+)?\s*)?DOSAGE\s*(&|AND)\s*ADMINISTRATION\s*:?\s*/i, "")
+    .replace(/^(\d+(\.\d+)?\s*)+/, "")
+    .replace(/^(?:[A-Z][A-Za-z-]+\s){1,5}(?=(?:The|Adults?|For|Recommended)\s)/, "") // leading subsection title, e.g. "Dosage Guidelines"
+    .replace(/\s+([.,;:])/g, "$1");
+  return clipAtWord(t, 900);
+}
+
+// One-line indication for people in a hurry
+function simplifyIndication(raw) {
+  const t = stripRefs(raw);
+  if (!t) return "";
+  let first = t.split(/(?<=[.!?])\s+/)[0] || t;
+  const colon = first.indexOf(":");
+  if (colon > 40) first = first.slice(0, colon) + " (see full label text for the list)";
+  return clipAtWord(first, 240);
+}
+
+// Pick the sentences that actually state an amount (e.g. "600 mg every 12 hours")
+function summariseDose(raw) {
+  const t = String(raw || "").trim();
+  if (!t) return "";
+  const sents = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const hasAmount = /\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|ml|units?|iu)\b/i;
+  const prefer = /(recommended|usual|adults?|daily|every|once|twice|per day|times)/i;
+  let picks = sents.filter((x) => hasAmount.test(x) && prefer.test(x)).slice(0, 2);
+  if (!picks.length) picks = sents.filter((x) => hasAmount.test(x)).slice(0, 2);
+  if (!picks.length) picks = sents.slice(0, 1);
+  return clipAtWord(picks.join(" "), 320);
+}
+
+// Generic category text (not drug-specific) from the local reference file
+function isGenericIndication(t) {
+  return /(per|depending on|according to)\s+(the\s+)?(clinical|preparation|specific|indication)|FUKKM|NPRA|verify/i.test(String(t || ""));
 }
 
 async function fetchFdaIndication(term) {
@@ -594,12 +644,20 @@ async function fetchFdaIndication(term) {
     if (res.status === 404) continue;
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
-    for (const r of data.results || []) {
-      const ind = Array.isArray(r.indications_and_usage) ? r.indications_and_usage.join(" ") : "";
-      if (ind.trim()) return cleanFdaIndication(ind);
+    const results = data.results || [];
+    const pickText = (r, f) => (Array.isArray(r[f]) ? r[f].join(" ") : "");
+    for (const r of results) {
+      const ind = pickText(r, "indications_and_usage");
+      if (!ind.trim()) continue;
+      let dose = pickText(r, "dosage_and_administration");
+      if (!dose.trim()) {
+        const other = results.find((x) => pickText(x, "dosage_and_administration").trim());
+        dose = other ? pickText(other, "dosage_and_administration") : "";
+      }
+      return { indication: cleanFdaIndication(ind), dose: cleanFdaDose(dose) };
     }
   }
-  return "";
+  return { indication: "", dose: "" };
 }
 
 function pumpBbQueue() {
@@ -607,10 +665,21 @@ function pumpBbQueue() {
     const key = bbAuto.queue.shift();
     bbAuto.running++;
     fetchFdaIndication(key)
-      .then((ind) => {
-        bbAuto.cache[key] = ind ? { indication: ind, ts: Date.now() } : { indication: "", ts: Date.now(), miss: true };
-        bbSaveCache();
-        if (ind) shareIndication(key, ind);
+      .then((res) => {
+        const prev = bbAuto.cache[key];
+        if (prev && prev.indication) {
+          // already known (maybe edited in the shared sheet): keep that text, only add the dose
+          bbAuto.cache[key] = { ...prev, dose: res.dose || "" };
+          bbSaveCache();
+          if (res.dose) postIndication(key, prev.indication, res.dose);
+        } else if (res.indication) {
+          bbAuto.cache[key] = { indication: res.indication, dose: res.dose || "", ts: Date.now() };
+          bbSaveCache();
+          shareIndication(key, res.indication, res.dose);
+        } else {
+          bbAuto.cache[key] = { indication: "", ts: Date.now(), miss: true };
+          bbSaveCache();
+        }
       })
       .catch(() => { /* network error: do not cache, retry on a later search */ })
       .finally(() => {
@@ -623,25 +692,47 @@ function pumpBbQueue() {
   }
 }
 
+function queueFdaLookup(key) {
+  if (bbAuto.pending.has(key)) return;
+  bbAuto.pending.add(key);
+  bbAuto.queue.push(key);
+  pumpBbQueue();
+}
+
 function lookupAutoIndication(text, allowFetch) {
   const key = extractIngredient(text);
   if (!key) return null;
   const hit = bbAuto.cache[key];
   if (hit && hit.indication) {
-    return { drugKey: key, indication: hit.indication, fukkmStatus: "Check FUKKM Portal", source: "openFDA drug label (auto-lookup, saved in cache)" };
+    let fetching = false;
+    if (hit.dose === undefined && allowFetch) { queueFdaLookup(key); fetching = true; } // older entry without dose
+    return {
+      drugKey: key, indication: hit.indication, dose: hit.dose || "", fetching,
+      fukkmStatus: "Check FUKKM Portal",
+      source: hit.shared ? "Shared indication list (Google Sheet)" : "openFDA drug label (auto-lookup, saved in cache)"
+    };
   }
   if (hit && hit.miss && Date.now() - hit.ts < BB_NEG_TTL_MS) return null;
   if (!allowFetch) return null;
-  if (!bbAuto.pending.has(key)) {
-    bbAuto.pending.add(key);
-    bbAuto.queue.push(key);
-    pumpBbQueue();
-  }
+  queueFdaLookup(key);
   return { loading: true };
 }
 
+// Local reference first; when it is only a generic category text, prefer the drug-specific label text.
+// The dose always comes from the label lookup.
 function findIndication(textStr, ingredientHint, allowFetch = true) {
-  return findBluebookByText(textStr) || lookupAutoIndication(ingredientHint || textStr, allowFetch);
+  const local = findBluebookByText(textStr);
+  const auto = lookupAutoIndication(ingredientHint || textStr, allowFetch);
+  if (!local) return auto;
+  const ready = auto && !auto.loading ? auto : null;
+  const useAuto = ready && isGenericIndication(local.indication);
+  return {
+    ...local,
+    indication: useAuto ? ready.indication : local.indication,
+    source: useAuto ? ready.source : local.source,
+    dose: ready ? ready.dose : "",
+    fetching: Boolean(auto && (auto.loading || auto.fetching))
+  };
 }
 
 function indicationText(bb) {
@@ -1018,7 +1109,7 @@ function renderMoreInfoButton(uid) {
   return `<button class="btn btn-secondary btn-sm more-info-btn" data-uid="${escapeHtml(uid)}" type="button">${label}</button>`;
 }
 
-function renderCompactCard({ uid, titleHtml, mfrType, statusLabel, simpleIndication, codeLabel, detailHtml }) {
+function renderCompactCard({ uid, titleHtml, mfrType, statusLabel, simpleIndication, codeLabel, detailHtml, extraRows = "" }) {
   const isOpen = state.expandedIds.has(uid);
   return `
     <article class="card">
@@ -1028,6 +1119,7 @@ function renderCompactCard({ uid, titleHtml, mfrType, statusLabel, simpleIndicat
           <div class="compact-lines">
             <div class="compact-row"><span class="row-label">Manufacturer :</span> <strong>${escapeHtml(mfrType)}</strong></div>
             <div class="compact-row"><span class="row-label">Status :</span> <strong>${escapeHtml(statusLabel)}</strong></div>
+            ${extraRows}
             <div class="compact-row"><span class="row-label">Indication :</span> <span>${escapeHtml(simpleIndication)}</span></div>
           </div>
         </div>
@@ -1103,10 +1195,25 @@ function linksPanel(fukkmLabel) {
 }
 
 function indicationPanel(bb) {
+  if (bb && bb.loading) {
+    return `<div class="panel panel-bb detail-block"><div class="detail-heading">Clinical Indication &amp; Dose</div><div>Looking up indication and dose (openFDA)...</div></div>`;
+  }
+  const ind = bb ? String(bb.indication || "") : "";
+  const simple = simplifyIndication(ind);
+  const doseFull = bb ? String(bb.dose || "") : "";
+  const dose = summariseDose(doseFull);
+  const doseBody = dose
+    ? escapeHtml(dose)
+    : (bb && bb.fetching ? "Looking up dose (openFDA)..." : "Not available. Refer to the product insert or MOH formulary.");
   return `
     <div class="panel panel-bb detail-block">
-      <div class="detail-heading">Clinical Indication</div>
-      <div>${escapeHtml(indicationText(bb))}</div>
+      <div class="detail-heading">Clinical Indication (simple)</div>
+      <div>${simple ? escapeHtml(simple) : "No indication found (local reference &amp; openFDA)."}</div>
+      ${ind && ind !== simple ? `<details class="mini"><summary>Full label text</summary><div>${escapeHtml(ind)}</div></details>` : ""}
+      <div class="detail-heading dose-heading">Recommended dose (adult)</div>
+      <div>${doseBody}</div>
+      ${doseFull && doseFull !== dose ? `<details class="mini"><summary>Full dosing text</summary><div>${escapeHtml(doseFull)}</div></details>` : ""}
+      ${dose ? `<div class="detail-meta dose-warn">Reference only, taken from the US FDA label (openFDA). Verify with the MOH formulary or product insert before use.</div>` : ""}
       ${bb && bb.source ? `<div class="detail-meta">Source: ${escapeHtml(bb.source)}</div>` : ""}
     </div>`;
 }
@@ -1210,7 +1317,8 @@ function contractCard(c, cardIdx, terms) {
   }
 
   return renderCompactCard({
-    uid, titleHtml: highlight(fullName, terms), mfrType, statusLabel, simpleIndication, codeLabel: c.mal || c.kodProduk || "-", detailHtml
+    uid, titleHtml: highlight(fullName, terms), mfrType, statusLabel, simpleIndication, codeLabel: c.mal || c.kodProduk || "-", detailHtml,
+    extraRows: c.supplier ? `<div class="compact-row"><span class="row-label">Supplier :</span> <strong>${escapeHtml(c.supplier.replace(/\r?\n/g, " • "))}</strong></div>` : ""
   });
 }
 
@@ -1437,16 +1545,21 @@ drawerBackdropEl.addEventListener("click", () => setDrawerOpen(false));
 //   READ : tab "Indikasi" (columns: key | indication | source | updated), public CSV
 //   WRITE: POST to the Apps Script web app URL (optional), only for NEW drugs
 // ---------------------------------------------------------------------
-function shareIndication(key, ind) {
+function postIndication(key, ind, dose) {
   const url = getLiveConfig().scriptUrl;
-  if (!url || bbAuto.sharedKeys.has(key)) return;
-  bbAuto.sharedKeys.add(key);
+  if (!url) return;
   fetch(url, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ key, indication: ind, source: "openFDA drug label" })
-  }).catch(() => bbAuto.sharedKeys.delete(key));
+    body: JSON.stringify({ key, indication: ind, dose: dose || "", source: "openFDA drug label" })
+  }).catch(() => {});
+}
+
+function shareIndication(key, ind, dose) {
+  if (!getLiveConfig().scriptUrl || bbAuto.sharedKeys.has(key)) return;
+  bbAuto.sharedKeys.add(key);
+  postIndication(key, ind, dose);
 }
 
 async function loadSharedIndications(cfg) {
@@ -1456,13 +1569,16 @@ async function loadSharedIndications(cfg) {
     const h = (m[0] || []).map(normHeader);
     const ki = h.indexOf("key");
     const ii = h.indexOf("indication");
+    const di = h.indexOf("dose");
     if (ki < 0 || ii < 0) return; // tab missing (Google returns another sheet) -> ignore
     let n = 0;
     for (let r = 1; r < m.length; r++) {
       const key = String(m[r][ki] || "").toLowerCase().trim();
       const ind = String(m[r][ii] || "").trim();
       if (!key || !ind) continue;
-      bbAuto.cache[key] = { indication: ind, ts: Date.now(), shared: true }; // the sheet is the source of truth
+      const sheetDose = di >= 0 ? String(m[r][di] || "").trim() : "";
+      const prevDose = bbAuto.cache[key] && bbAuto.cache[key].dose;
+      bbAuto.cache[key] = { indication: ind, dose: sheetDose || prevDose || undefined, ts: Date.now(), shared: true }; // the sheet is the source of truth
       bbAuto.sharedKeys.add(key);
       n++;
     }
@@ -1471,7 +1587,7 @@ async function loadSharedIndications(cfg) {
     // contribute what this device already looked up but the shared tab does not have yet
     let pushed = 0;
     for (const [key, v] of Object.entries(bbAuto.cache)) {
-      if (v && v.indication && !bbAuto.sharedKeys.has(key) && pushed < 40) { shareIndication(key, v.indication); pushed++; }
+      if (v && v.indication && !bbAuto.sharedKeys.has(key) && pushed < 40) { shareIndication(key, v.indication, v.dose); pushed++; }
     }
     if (n) render();
   } catch { /* shared cache is optional */ }
