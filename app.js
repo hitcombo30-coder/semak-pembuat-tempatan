@@ -1232,7 +1232,8 @@ function linksPanel(fukkmLabel) {
   return `
     <div class="panel panel-links">
       <strong>FUKKM &amp; NPRA:</strong>
-      <span class="badge badge-cat">${escapeHtml(fukkmLabel)}</span>
+      <span class="badge badge-cat" title="Taken from the FUKKM System/Group column of your Google Sheet; not verified against the FUKKM portal">${escapeHtml(fukkmLabel)}</span>
+      <span class="drawer-note" style="margin:0">(class from Contract sheet)</span>
       <a class="ref-link" href="${FUKKM_URL}" target="_blank" rel="noopener noreferrer">Open FUKKM Portal ↗</a>
       <a class="ref-link" href="${QUEST3_URL}" target="_blank" rel="noopener noreferrer">Check Quest3+ NPRA ↗</a>
     </div>`;
