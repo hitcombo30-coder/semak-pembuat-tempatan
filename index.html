@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Medicine &amp; Consumable Search</title>
-  <link rel="stylesheet" href="style.css?v=51" />
+  <link rel="stylesheet" href="style.css?v=53" />
 </head>
 <body>
   <header class="header">
@@ -87,6 +87,8 @@
         <label class="cfg-label" for="cfgScriptUrl">Shared indication cache: Apps Script web app URL (optional)</label>
         <input id="cfgScriptUrl" class="cfg-input" type="text" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" />
         <button id="saveCfgBtn" class="btn btn-primary" type="button">Save &amp; Sync</button>
+        <button id="testScriptBtn" class="btn btn-secondary btn-sm" type="button">Test shared cache &amp; send my saved drugs</button>
+        <p id="testScriptMsg" class="drawer-note"></p>
       </details>
       <button id="clearCacheBtn" class="btn btn-secondary btn-sm" type="button">Clear saved data on this device</button>
       <p class="drawer-note">Live data refreshes when the app opens, when you return to it after 10+ minutes, and every 10 minutes while open. The last successful sync is saved on this device so results appear instantly.</p>
@@ -109,6 +111,6 @@
     <button id="showMoreBtn" class="btn btn-secondary show-more hidden" type="button">Show more</button>
   </main>
 
-  <script src="app.js?v=51"></script>
+  <script src="app.js?v=53"></script>
 </body>
 </html>

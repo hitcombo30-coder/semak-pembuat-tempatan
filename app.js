@@ -1563,6 +1563,27 @@ els.sourceFilterGroup.addEventListener("click", (e) => {
 
 $("searchBtn").addEventListener("click", () => runSearch(els.searchInput.value));
 $("saveCfgBtn").addEventListener("click", saveLiveForm);
+$("testScriptBtn").addEventListener("click", async () => {
+  const msg = $("testScriptMsg");
+  const url = ($("cfgScriptUrl").value || "").trim() || getLiveConfig().scriptUrl;
+  if (!url) { msg.textContent = "No Apps Script URL entered. Paste the web app URL (ends with /exec) above, press Save & Sync, then test again."; return; }
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(url)) { msg.textContent = "This does not look like a web app URL. It must start with https://script.google.com/macros/s/ and end with /exec."; return; }
+  msg.textContent = "Testing...";
+  try {
+    const r = await fetch(url, { method: "GET" });
+    const t = await r.text();
+    if (!/indication cache/.test(t)) { msg.textContent = "The URL answered, but not with the indication-cache script. Check that you deployed Code.gs and that 'Who has access' is Anyone."; return; }
+  } catch (e) {
+    msg.textContent = "Could not reach the script. In Apps Script use Deploy > Manage deployments, check 'Who has access' = Anyone, and copy the /exec URL again.";
+    return;
+  }
+  saveLiveConfig({ ...getLiveConfig(), scriptUrl: url });
+  let n = 0;
+  for (const [key, v] of Object.entries(bbAuto.cache)) {
+    if (v && v.indication && !v.shared && !/glove|latex|wash|examination|mask|syringe|needle|catheter|gauze|swab|wipe/.test(key)) { postIndication(key, v.indication, v.dose); bbAuto.sharedKeys.add(key); n++; }
+  }
+  msg.textContent = `Connected OK. Sent ${n} saved drug(s) to the Indikasi tab. Refresh the Sheet in a few seconds to see them.`;
+});
 $("liveSheetBtn").addEventListener("click", () => syncFromGoogleSheets(true));
 $("clearCacheBtn").addEventListener("click", () => {
   if (!confirm("Clear saved Google Sheet data and the indication cache on this device?")) return;
@@ -1643,7 +1664,7 @@ async function loadSharedIndications(cfg) {
 //   2) Tabs without update dates: changes detected against the previous sync on this device
 // ---------------------------------------------------------------------
 const FEED_DAYS = 7;
-const FEED_LOG_KEY = "med_changes_log_v2";
+const FEED_LOG_KEY = "med_changes_log_v3";
 const FEED_SNAP_KEY = "med_snapshot_v2";
 const FEED_LIMIT = 15;
 const MONTHS = {
@@ -1658,7 +1679,7 @@ let feedExpanded = false;
 function parseDateLoose(str) {
   const t = String(str || "").toLowerCase().trim();
   if (!t) return null;
-  let m = t.match(/(\d{1,2})\s+([a-z]+)\.?,?\s+(\d{4})/);
+  let m = t.match(/(\d{1,2})[\s\-]+([a-z]+)\.?,?[\s\-]+(\d{4})/);
   if (m && MONTHS[m[2]] !== undefined) return new Date(+m[3], MONTHS[m[2]], +m[1]);
   m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
@@ -1697,10 +1718,23 @@ function snapOf(list) {
   return out;
 }
 
+// Ignore drift of formula-driven columns: a days-remaining counter in "End date",
+// or an "Expected contract" date that only shifts by a few days.
+function realChange(i, a, b) {
+  if (a === undefined || a === b) return false;
+  const f = TRACKED[i][0];
+  if (f === "contractEnd" && /^-?[\d,]+(\.\d+)?$/.test(a) && /^-?[\d,]+(\.\d+)?$/.test(b)) return false;
+  if (f === "expected") {
+    const da = parseDateLoose(a), db = parseDateLoose(b);
+    if (da && db && Math.abs(da - db) <= 45 * 864e5) return false;
+  }
+  return true;
+}
+
 function describeDiff(p, c) {
   const parts = [];
   TRACKED.forEach(([, label], i) => {
-    if (p[i] !== undefined && p[i] !== c[i]) parts.push(`${label}: ${short(p[i]) || "-"} → ${short(c[i]) || "-"}`);
+    if (realChange(i, p[i], c[i])) parts.push(`${label}: ${short(p[i]) || "-"} → ${short(c[i]) || "-"}`);
   });
   const shown = parts.slice(0, 4).join("; ");
   return (shown + (parts.length > 4 ? ` (+${parts.length - 4} more)` : "")) || "Details changed";
@@ -1720,7 +1754,7 @@ function detectChanges(tabKey, list) {
     for (const [id, c] of Object.entries(cur)) {
       const p = prev[id];
       if (!p) found.push({ ts, src: tabKey, type: "New", item: c[0], note: "" });
-      else if (c.some((v, i) => p[i] !== undefined && v !== p[i])) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
+      else if (c.some((v, i) => realChange(i, p[i], v))) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
     }
     for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p[0], note: "" });
     const log = loadFeedLog();
