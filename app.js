@@ -1,5 +1,5 @@
 // =====================================================================
-// Medicine & Consumable Search  (v46)
+// Medicine & Consumable Search  (v47)
 // Sources: 1) Local manufacturers (data/products.json)
 //          2) Contract tab (Google Sheet, column "Item")
 //          3) APPL tab (Google Sheet, header on row 7, column "Deskripsi Produk")
@@ -1483,7 +1483,7 @@ async function loadSharedIndications(cfg) {
 //   2) Tabs without update dates: changes detected against the previous sync on this device
 // ---------------------------------------------------------------------
 const FEED_DAYS = 7;
-const FEED_LOG_KEY = "med_changes_log_v1";
+const FEED_LOG_KEY = "med_changes_log_v2";
 const FEED_SNAP_KEY = "med_snapshot_v2";
 const FEED_LIMIT = 15;
 const MONTHS = {
@@ -1540,7 +1540,7 @@ function snapOf(list) {
 function describeDiff(p, c) {
   const parts = [];
   TRACKED.forEach(([, label], i) => {
-    if ((p[i] || "") !== c[i]) parts.push(`${label}: ${short(p[i] || "") || "-"} → ${short(c[i]) || "-"}`);
+    if (p[i] !== undefined && p[i] !== c[i]) parts.push(`${label}: ${short(p[i]) || "-"} → ${short(c[i]) || "-"}`);
   });
   const shown = parts.slice(0, 4).join("; ");
   return (shown + (parts.length > 4 ? ` (+${parts.length - 4} more)` : "")) || "Details changed";
@@ -1560,14 +1560,14 @@ function detectChanges(tabKey, list) {
     for (const [id, c] of Object.entries(cur)) {
       const p = prev[id];
       if (!p) found.push({ ts, src: tabKey, type: "New", item: c[0], note: "" });
-      else if (c.some((v, i) => v !== (p[i] || ""))) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
+      else if (c.some((v, i) => p[i] !== undefined && v !== p[i])) found.push({ ts, src: tabKey, type: "Updated", item: c[0], note: describeDiff(p, c) });
     }
     for (const [id, p] of Object.entries(prev)) if (!cur[id]) found.push({ ts, src: tabKey, type: "Removed", item: p[0], note: "" });
     const log = loadFeedLog();
     const total = Object.keys(cur).length;
     if (found.length > Math.max(60, total * 0.4)) {
       // looks like the sheet structure changed, not real edits: do not flood the list
-      log.push({ ts, src: tabKey, type: "Updated", item: `${found.length} records`, note: "Bulk change (sheet structure changed or many rows edited)" });
+      log.push({ ts, src: tabKey, type: "Updated", bulk: true, item: `${found.length} records`, note: "Bulk change (sheet structure changed or many rows edited)" });
     } else {
       for (const f of found) {
         if (!log.some((e) => e.src === f.src && e.item === f.item && e.type === f.type && e.note === f.note)) log.push(f);
@@ -1624,7 +1624,7 @@ function renderWhatsNew() {
     return `<li class="wn-row">
       <span class="tag ${srcTag}">${e.src === "APPL" ? "APPL" : "Contract"}</span>
       <span class="tag ${typeTag}">${escapeHtml(e.type)}</span>
-      <button type="button" class="wn-item" data-search="${escapeHtml(q)}">${escapeHtml(e.item)}</button>
+      ${e.bulk ? `<strong>${escapeHtml(e.item)}</strong>` : `<button type="button" class="wn-item" data-search="${escapeHtml(q)}">${escapeHtml(e.item)}</button>`}
       ${e.note ? `<span class="wn-note">${escapeHtml(e.note)}</span>` : ""}
       <span class="wn-date">${escapeHtml(when)}</span>
     </li>`;
