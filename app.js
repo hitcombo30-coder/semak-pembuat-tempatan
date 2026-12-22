@@ -1641,7 +1641,8 @@ $("testScriptBtn").addEventListener("click", async () => {
   for (const [key, v] of Object.entries(bbAuto.cache)) {
     if (v && v.indication && !v.shared && !/glove|latex|wash|examination|mask|syringe|needle|catheter|gauze|swab|wipe/.test(key)) { postIndication(key, v.indication, v.dose); bbAuto.sharedKeys.add(key); n++; }
   }
-  msg.textContent = `Connected OK. Sent ${n} saved drug(s) to the Indikasi tab. Refresh the Sheet in a few seconds to see them.`;
+  const sentCh = pushLocalChanges(new Set(sharedChanges.map(chId)));
+  msg.textContent = `Connected OK. Sent ${n} saved drug(s) to the Indikasi tab and ${sentCh} change(s) to the Perubahan tab. Refresh the Sheet in a few seconds to see them.`;
 });
 $("liveSheetBtn").addEventListener("click", () => syncFromGoogleSheets(true));
 $("clearCacheBtn").addEventListener("click", () => {
@@ -1815,28 +1816,34 @@ function postChange(e) {
   }).catch(() => {});
 }
 
+function pushLocalChanges(have) {
+  const cut = Date.now() - FEED_DAYS * 864e5;
+  let pushed = 0;
+  for (const e of loadFeedLog()) if (e.ts >= cut && !e.bulk && !have.has(chId(e)) && pushed < 40) { postChange(e); pushed++; }
+  return pushed;
+}
+
 async function loadSharedChanges(cfg) {
+  let out = [];
   try {
     const txt = await fetchCsvOnce(buildGvizCsvUrl(cfg.sheetId, { name: "Perubahan" }));
     const m = parseCsvMatrix(txt);
     const h = (m[0] || []).map(normHeader);
     const ix = (n) => h.indexOf(n);
-    if (ix("id") < 0 || ix("item") < 0 || ix("ts") < 0) return; // tab missing -> ignore
     const cut = Date.now() - FEED_DAYS * 864e5;
-    const out = [];
-    for (let r = 1; r < m.length; r++) {
-      const ts = Number(String(m[r][ix("ts")] || "").replace(/[^0-9]/g, ""));
-      const item = String(m[r][ix("item")] || "").trim();
-      if (!ts || ts < cut || !item) continue;
-      out.push({ ts, src: String(m[r][ix("src")] || "").trim() === "APPL" ? "APPL" : "KONTRAK", type: String(m[r][ix("type")] || "Updated").trim(), item, note: String(m[r][ix("note")] || "").trim() });
+    // tab not created yet: Google then returns another sheet. Treat it as empty so the first changes still get sent.
+    if (ix("id") >= 0 && ix("item") >= 0 && ix("ts") >= 0) {
+      for (let r = 1; r < m.length; r++) {
+        const ts = Number(String(m[r][ix("ts")] || "").replace(/[^0-9]/g, ""));
+        const item = String(m[r][ix("item")] || "").trim();
+        if (!ts || ts < cut || !item) continue;
+        out.push({ ts, src: String(m[r][ix("src")] || "").trim() === "APPL" ? "APPL" : "KONTRAK", type: String(m[r][ix("type")] || "Updated").trim(), item, note: String(m[r][ix("note")] || "").trim() });
+      }
     }
-    sharedChanges = out;
-    // contribute what this device detected but the shared tab does not have yet
-    const have = new Set(out.map(chId));
-    let pushed = 0;
-    for (const e of loadFeedLog()) if (e.ts >= cut && !e.bulk && !have.has(chId(e)) && pushed < 40) { postChange(e); pushed++; }
-    refreshFeed();
-  } catch { /* shared feed is optional */ }
+  } catch { return; /* network problem: shared feed is optional */ }
+  sharedChanges = out;
+  pushLocalChanges(new Set(out.map(chId))); // contribute what this device detected but the shared tab does not have yet
+  refreshFeed();
 }
 
 function detectChanges(tabKey, list) {
