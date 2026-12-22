@@ -811,6 +811,9 @@ function indicationText(bb) {
 const LIVE_CONFIG_KEY = "med_search_live_sheets_v41";
 const LIVE_CACHE_KEY = "med_live_data_cache_v1";
 const LIVE_DEFAULTS = {
+  // Paste your Apps Script web app URL between the quotes (ends with /exec).
+  // Then every device (phones, PCs, colleagues) shares the indication cache and What's new feed without any setup.
+  scriptUrl: "https://script.google.com/macros/s/AKfycbzydEU4AEA54330mBFMgHjyODoZcZ-PFEC_updigYg8afkCJY2w0m9sVvfdL7Ympk3LSw/exec",
   sheetId: "165i_ArBwBG43MFFrzEuCbDTY4L1dn5TcyilHJKkusTA",
   kontrakGid: "0",
   kontrakName: "Kontrak",
@@ -835,7 +838,7 @@ function getLiveConfig() {
     applGid: pick("applGid", "applGid", LIVE_DEFAULTS.applGid),
     applName: pick("applName", "applName", LIVE_DEFAULTS.applName),
     autoRefreshMs: Number(pick("refreshMs", "autoRefreshMs", LIVE_DEFAULTS.autoRefreshMs)) || 0,
-    scriptUrl: pick("scriptUrl", "scriptUrl", "")
+    scriptUrl: params.get("scriptUrl") || String(saved.scriptUrl || "").trim() || LIVE_DEFAULTS.scriptUrl || ""
   };
 }
 
