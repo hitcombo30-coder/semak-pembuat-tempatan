@@ -846,15 +846,34 @@ function saveLiveConfig(cfg) {
   try { localStorage.setItem(LIVE_CONFIG_KEY, JSON.stringify(cfg)); } catch {}
 }
 
+// Compact format: field names once + value arrays (about 3x smaller than a list of objects),
+// so the saved copy fits phones' ~5 MB browser storage limit.
+const LIVE_CACHE_V2 = "med_live_cache_v2";
+function packRecs(list) {
+  const keys = list.length ? Object.keys(list[0]) : [];
+  return { keys, rows: list.map((r) => keys.map((k) => (r[k] == null ? "" : r[k]))) };
+}
+function unpackRecs(p) {
+  if (Array.isArray(p)) return p;
+  if (!p || !Array.isArray(p.rows)) return [];
+  return p.rows.map((row) => { const o = {}; p.keys.forEach((k, i) => { o[k] = row[i]; }); return o; });
+}
 function saveLiveCache() {
-  try {
-    localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ ts: Date.now(), KONTRAK: liveState.KONTRAK, APPL: liveState.APPL }));
-  } catch { /* quota exceeded: skip caching */ }
+  const payload = JSON.stringify({ ts: Date.now(), K: packRecs(liveState.KONTRAK), A: packRecs(liveState.APPL) });
+  const attempt = () => { localStorage.setItem(LIVE_CACHE_V2, payload); liveState.cacheErr = ""; };
+  try { attempt(); } catch {
+    try { localStorage.removeItem(LIVE_CACHE_KEY); attempt(); } // free the old, larger copy and retry
+    catch { liveState.cacheErr = "storage full"; return; }
+  }
+  try { localStorage.removeItem(LIVE_CACHE_KEY); } catch {}
 }
 
 function loadLiveCache() {
   try {
-    const c = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || "null");
+    let c = null;
+    const v2 = JSON.parse(localStorage.getItem(LIVE_CACHE_V2) || "null");
+    if (v2) c = { ts: v2.ts, KONTRAK: unpackRecs(v2.K), APPL: unpackRecs(v2.A) };
+    else c = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || "null");
     if (!c) return false;
     liveState.KONTRAK = Array.isArray(c.KONTRAK) ? c.KONTRAK : [];
     liveState.APPL = Array.isArray(c.APPL) ? c.APPL : [];
@@ -1117,7 +1136,7 @@ async function syncFromGoogleSheets(manualClick = false) {
   loadSharedIndications(cfg); // shared indication cache (non-blocking)
   loadSharedChanges(cfg); // shared what's-new feed (non-blocking)
   const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})`, true);
+  if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})` + (liveState.cacheErr ? " - could not save a copy on this device (storage full)" : ""), !liveState.cacheErr);
   else if (okCount > 0) setLivePill("liveSyncPill", `Live Sheet: partly synced (${nowStr})`, false);
   else setLivePill("liveSyncPill", "Live Sheet: failed (see details)", false);
 
@@ -1627,7 +1646,7 @@ $("testScriptBtn").addEventListener("click", async () => {
 $("liveSheetBtn").addEventListener("click", () => syncFromGoogleSheets(true));
 $("clearCacheBtn").addEventListener("click", () => {
   if (!confirm("Clear saved Google Sheet data and the indication cache on this device?")) return;
-  try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(BB_CACHE_KEY); } catch {}
+  try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(LIVE_CACHE_V2); localStorage.removeItem(BB_CACHE_KEY); } catch {}
   location.reload();
 });
 
