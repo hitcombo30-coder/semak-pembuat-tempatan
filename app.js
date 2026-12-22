@@ -59,12 +59,30 @@ function collapseUnits(s) {
   return String(s || "").replace(/(\d)\s+(mg|mcg|g|ml|iu|l|%)(?![a-z])/gi, "$1$2");
 }
 
+// Same drug, different names (UK / INN / US). Both the query and the data are
+// rewritten to one spelling so either name finds the record.
+const DRUG_SYNONYMS = [
+  [/\blignocaine\b/g, "lidocaine"], [/\badrenaline\b/g, "epinephrine"], [/\bnoradrenaline\b/g, "norepinephrine"],
+  [/\bfrusemide\b/g, "furosemide"], [/\balbuterol\b/g, "salbutamol"], [/\bnitroglycerin\b/g, "glyceryl trinitrate"],
+  [/\bacetaminophen\b/g, "paracetamol"], [/\brifampin\b/g, "rifampicin"], [/\bciclosporin\b/g, "cyclosporine"],
+  [/\bmeperidine\b/g, "pethidine"], [/\bphenobarbitone\b/g, "phenobarbital"], [/\bcefalexin\b/g, "cephalexin"],
+  [/\bchlorphenamine\b/g, "chlorpheniramine"], [/\bcolestyramine\b/g, "cholestyramine"], [/\bsulphate\b/g, "sulfate"],
+  [/\bsulphonamide\b/g, "sulfonamide"], [/\bdicycloverine\b/g, "dicyclomine"], [/\bglibenclamide\b/g, "glyburide"]
+];
+// openFDA uses US names
+const FDA_NAMES = { paracetamol: "acetaminophen", rifampicin: "rifampin", cyclosporine: "cyclosporine", pethidine: "meperidine", salbutamol: "albuterol", "glyceryl trinitrate": "nitroglycerin" };
+function canonDrug(s) {
+  let t = String(s || "").toLowerCase();
+  for (const [re, to] of DRUG_SYNONYMS) t = t.replace(re, to);
+  return t;
+}
+
 function normalizeQuery(q) {
-  return collapseUnits(String(q || "").toLowerCase().replace(/\s+/g, " ").trim());
+  return collapseUnits(canonDrug(String(q || "")).toLowerCase().replace(/\s+/g, " ").trim());
 }
 
 function normSearchText(parts) {
-  return collapseUnits(parts.filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, " "));
+  return collapseUnits(canonDrug(parts.filter(Boolean).join(" ")).toLowerCase().replace(/\s+/g, " "));
 }
 
 function highlight(text, terms) {
@@ -175,7 +193,7 @@ function getForm(text) {
 
 // Active ingredient words only (no strengths, forms, salts)
 function ingTokens(text, max = 3) {
-  const words = String(text || "").toLowerCase()
+  const words = canonDrug(text)
     .replace(/\([^)]*\)/g, " ")
     .replace(STRENGTH_RE, " ")
     .replace(/[0-9][0-9.,]*/g, " ")
@@ -645,7 +663,8 @@ function isGenericIndication(t) {
   return /(per|depending on|according to)\s+(the\s+)?(clinical|preparation|specific|indication)|FUKKM|NPRA|verify/i.test(String(t || ""));
 }
 
-async function fetchFdaIndication(term) {
+async function fetchFdaIndication(term0) {
+  const term = FDA_NAMES[term0] || term0;
   const tries = [`openfda.generic_name:"${term}"+OR+openfda.substance_name:"${term}"`];
   const first = term.split(" ")[0];
   if (first !== term) tries.push(`openfda.generic_name:"${first}"+OR+openfda.substance_name:"${first}"`);
@@ -1093,6 +1112,7 @@ async function syncFromGoogleSheets(manualClick = false) {
     rebuildContractsFromLive();
   }
   loadSharedIndications(cfg); // shared indication cache (non-blocking)
+  loadSharedChanges(cfg); // shared what's-new feed (non-blocking)
   const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})`, true);
   else if (okCount > 0) setLivePill("liveSyncPill", `Live Sheet: partly synced (${nowStr})`, false);
@@ -1371,12 +1391,28 @@ function bbRefCard(bb, idx) {
   const uid = `BB-${idx + 1}`;
   const title = String(bb.drugKey || "").toUpperCase();
   const key = String(bb.drugKey || "").toLowerCase();
-  const localCount = state.products.filter((p) => (p._nameHay || "").includes(key)).length;
+  const localList = state.products.filter((p) => (p._nameHay || "").includes(key));
+  const localCount = localList.length;
+  const localRowHtml = (p) => `
+      <div class="rec">
+        <div class="rec-head"><span class="tag tag-local">Local</span> ${escapeHtml(p.subtitle && p.subtitle !== p.title ? `${p.title} (${p.subtitle})` : p.title)}</div>
+        <div class="detail-grid">
+          ${field("Manufacturer", `<strong>${escapeHtml(cleanCompanyOnly(p.manufacturer) || "-")}</strong>`)}
+          ${p.holder ? field("Registration holder", escapeHtml(p.holder)) : ""}
+          ${p.address ? field("Address", escapeHtml(p.address)) : ""}
+          ${p.phone ? field("Phone", escapeHtml(p.phone)) : ""}
+          ${field("Registration no.", escapeHtml(codeOf(p)))}
+        </div>
+      </div>`;
   let detailHtml = "";
   if (state.expandedIds.has(uid)) {
+    const head = localList.slice(0, 10).map(localRowHtml).join("");
+    const rest = localList.slice(10, 80);
     detailHtml = `
-      <div class="panel panel-mfr">
-        <strong>Manufacturer:</strong> ${localCount ? `Local (${localCount} matching local products)` : "Import (no local product found)"}
+      <div class="panel panel-mfr detail-block">
+        <div class="detail-heading">${localCount ? `Local products containing "${escapeHtml(key)}" (${localCount})` : "Manufacturer"}</div>
+        ${localCount ? `<div class="related-note">Matched by name only. Strength and form are not compared here.</div>${head}` : "<div>Import (no local product found)</div>"}
+        ${rest.length ? `<details class="mini"><summary>Show ${rest.length}${localCount > 80 ? " of " + (localCount - 10)  : ""} more</summary>${rest.map(localRowHtml).join("")}</details>` : ""}
       </div>
       ${indicationPanel(bb)}
       <div class="panel panel-contract"><strong>Status:</strong> None (not in current Contract or APPL records)</div>
@@ -1743,6 +1779,44 @@ function describeDiff(p, c) {
 
 // Compare this tab with the previous successful sync on THIS device.
 // The very first sync only sets the baseline (nothing is "new" yet).
+// ---- Shared change feed (Google Sheet tab "Perubahan"): every device sees what any device detected ----
+let sharedChanges = [];
+const chHash = (str) => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const chId = (e) => chHash([e.src, e.type, normKey(e.item), e.note || ""].join("|"));
+
+function postChange(e) {
+  const url = getLiveConfig().scriptUrl;
+  if (!url || e.bulk) return;
+  fetch(url, {
+    method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "change", id: chId(e), ts: e.ts, src: e.src, type: e.type, item: e.item, note: e.note || "" })
+  }).catch(() => {});
+}
+
+async function loadSharedChanges(cfg) {
+  try {
+    const txt = await fetchCsvOnce(buildGvizCsvUrl(cfg.sheetId, { name: "Perubahan" }));
+    const m = parseCsvMatrix(txt);
+    const h = (m[0] || []).map(normHeader);
+    const ix = (n) => h.indexOf(n);
+    if (ix("id") < 0 || ix("item") < 0 || ix("ts") < 0) return; // tab missing -> ignore
+    const cut = Date.now() - FEED_DAYS * 864e5;
+    const out = [];
+    for (let r = 1; r < m.length; r++) {
+      const ts = Number(String(m[r][ix("ts")] || "").replace(/[^0-9]/g, ""));
+      const item = String(m[r][ix("item")] || "").trim();
+      if (!ts || ts < cut || !item) continue;
+      out.push({ ts, src: String(m[r][ix("src")] || "").trim() === "APPL" ? "APPL" : "KONTRAK", type: String(m[r][ix("type")] || "Updated").trim(), item, note: String(m[r][ix("note")] || "").trim() });
+    }
+    sharedChanges = out;
+    // contribute what this device detected but the shared tab does not have yet
+    const have = new Set(out.map(chId));
+    let pushed = 0;
+    for (const e of loadFeedLog()) if (e.ts >= cut && !e.bulk && !have.has(chId(e)) && pushed < 40) { postChange(e); pushed++; }
+    refreshFeed();
+  } catch { /* shared feed is optional */ }
+}
+
 function detectChanges(tabKey, list) {
   if (!list.length) return;
   let snaps = {};
@@ -1765,7 +1839,7 @@ function detectChanges(tabKey, list) {
       log.push({ ts, src: tabKey, type: "Updated", bulk: true, item: `${found.length} records`, note: "Bulk change (sheet structure changed or many rows edited)" });
     } else {
       for (const f of found) {
-        if (!log.some((e) => e.src === f.src && e.item === f.item && e.type === f.type && e.note === f.note)) log.push(f);
+        if (!log.some((e) => e.src === f.src && e.item === f.item && e.type === f.type && e.note === f.note)) { log.push(f); postChange(f); }
       }
     }
     saveFeedLog(log);
@@ -1792,9 +1866,12 @@ function refreshFeed() {
       }
     }
   }
-  // 2) value changes detected on this device; merged into the dated entry when both exist
-  for (const e of loadFeedLog()) {
+  // 2) value changes detected by any device (shared sheet) or this one; merged into the dated entry when both exist
+  const seenCh = new Set();
+  for (const e of [...sharedChanges, ...loadFeedLog()]) {
     if (e.ts < cut) continue;
+    const cid = chId(e);
+    if (!e.bulk) { if (seenCh.has(cid)) continue; seenCh.add(cid); }
     const de = byDate.get(e.src + "|" + normKey(e.item));
     if (de && e.type === "Updated" && e.note) de.note = (de.note ? de.note + " — " : "") + e.note;
     else if (!de) out.push(e);
