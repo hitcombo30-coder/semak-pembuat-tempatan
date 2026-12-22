@@ -1705,7 +1705,7 @@ const TRACKED = [
   ["mal", "Reg. no."], ["notes", "Note"], ["expected", "Expected contract"]
 ];
 const clip = (v) => String(v || "").replace(/\s+/g, " ").trim().slice(0, 120);
-const short = (v) => (v.length > 50 ? v.slice(0, 47) + "…" : v);
+const short = (v) => (v.length > 110 ? v.slice(0, 107) + "…" : v);
 
 function snapOf(list) {
   const seen = new Map();
@@ -1804,6 +1804,19 @@ function refreshFeed() {
   renderWhatsNew();
 }
 
+function wnChanges(e) {
+  if (e.type === "New") return `<div class="wn-chg wn-chg-new">New item added to the ${e.src === "APPL" ? "APPL" : "Contract"} sheet</div>`;
+  if (!e.note) return "";
+  const parts = String(e.note).split("; ").map((p) => {
+    const m = p.match(/^([^:]+): (.*) → (.*)$/);
+    if (!m) return `<div class="wn-chg">${escapeHtml(p)}</div>`;
+    const oldV = m[2] === "-" ? "(empty)" : m[2];
+    const newV = m[3] === "-" ? "(empty)" : m[3];
+    return `<div class="wn-chg"><strong>${escapeHtml(m[1])}</strong><span class="wn-old">${escapeHtml(oldV)}</span><span class="wn-arrow">→</span><span class="wn-new">${escapeHtml(newV)}</span></div>`;
+  });
+  return `<div class="wn-changes">${parts.join("")}</div>`;
+}
+
 function renderWhatsNew() {
   const box = $("whatsNew");
   if (!box) return;
@@ -1820,7 +1833,7 @@ function renderWhatsNew() {
       <span class="tag ${srcTag}">${e.src === "APPL" ? "APPL" : "Contract"}</span>
       <span class="tag ${typeTag}">${escapeHtml(e.type)}</span>
       ${e.bulk ? `<strong>${escapeHtml(e.item)}</strong>` : `<button type="button" class="wn-item" data-search="${escapeHtml(q)}">${escapeHtml(e.item)}</button>`}
-      ${e.note ? `<span class="wn-note">${escapeHtml(e.note)}</span>` : ""}
+      ${wnChanges(e)}
       <span class="wn-date">${escapeHtml(when)}</span>
     </li>`;
   }).join("");

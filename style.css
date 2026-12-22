@@ -599,3 +599,11 @@ details.mini summary { cursor: pointer; color: var(--muted); }
 details.mini div { margin-top: 4px; overflow-wrap: anywhere; }
 
 .pill-bad { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+.wn-changes { flex-basis: 100%; display: grid; gap: 3px; margin-top: 2px; }
+.wn-chg { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; line-height: 1.4; }
+.wn-chg strong { display: block; color: var(--text); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .02em; }
+.wn-old { text-decoration: line-through; color: #a14b3b; }
+.wn-arrow { margin: 0 6px; }
+.wn-new { color: #1d6b4f; font-weight: 600; }
+.wn-chg-new { color: #1d6b4f; }
