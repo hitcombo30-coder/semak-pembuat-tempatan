@@ -16,6 +16,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.action === "change") return handleChange(d);
     const key = String(d.key || "").toLowerCase().trim();
     const ind = String(d.indication || "").trim();
 
@@ -51,6 +52,28 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Shared "What's new" feed: tab "Perubahan" (id | ts | src | type | item | note | logged)
+function handleChange(d) {
+  const id = String(d.id || "");
+  const src = d.src === "APPL" ? "APPL" : "KONTRAK";
+  const type = ["New", "Updated", "Removed"].indexOf(d.type) > -1 ? d.type : "";
+  const item = String(d.item || "").trim().slice(0, 200);
+  const note = String(d.note || "").trim().slice(0, 600);
+  const ts = Number(d.ts);
+  if (!/^[a-z0-9]{3,20}$/.test(id) || !type || !item || !ts || Math.abs(Date.now() - ts) > 8 * 864e5) return reply({ ok: false, error: "invalid" });
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("Perubahan");
+  if (!sh) { sh = ss.insertSheet("Perubahan"); sh.appendRow(["id", "ts", "src", "type", "item", "note", "logged"]); }
+  const last = sh.getLastRow();
+  if (last > 1) {
+    const ids = sh.getRange(2, 1, last - 1, 1).getValues().flat();
+    if (ids.indexOf(id) > -1) return reply({ ok: true, duplicate: true });
+  }
+  if (last > 3000) sh.deleteRows(2, 1000); // drop the oldest rows
+  sh.appendRow([id, ts, src, type, item, note, new Date()]);
+  return reply({ ok: true });
 }
 
 function doGet() {

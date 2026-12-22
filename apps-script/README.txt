@@ -23,3 +23,5 @@ If it is ever abused, delete rows in the tab or create a new deployment to get a
 
 UPDATING AN EXISTING SETUP: paste the new Code.gs over the old one, then Deploy > Manage deployments > pencil icon >
 Version: New version > Deploy. The URL stays the same. The "dose" column is added automatically.
+
+SHARED WHAT'S NEW (v59+): Code.gs also creates a tab "Perubahan" automatically and stores every change any device detects, so all users see the same list. Redeploy as a NEW VERSION after pasting the new Code.gs.
