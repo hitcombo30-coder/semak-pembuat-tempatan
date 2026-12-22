@@ -858,20 +858,47 @@ function unpackRecs(p) {
   if (!p || !Array.isArray(p.rows)) return [];
   return p.rows.map((row) => { const o = {}; p.keys.forEach((k, i) => { o[k] = row[i]; }); return o; });
 }
-function saveLiveCache() {
-  const payload = JSON.stringify({ ts: Date.now(), K: packRecs(liveState.KONTRAK), A: packRecs(liveState.APPL) });
-  const attempt = () => { localStorage.setItem(LIVE_CACHE_V2, payload); liveState.cacheErr = ""; };
-  try { attempt(); } catch {
-    try { localStorage.removeItem(LIVE_CACHE_KEY); attempt(); } // free the old, larger copy and retry
-    catch { liveState.cacheErr = "storage full"; return; }
-  }
-  try { localStorage.removeItem(LIVE_CACHE_KEY); } catch {}
+// IndexedDB holds the big saved copies (phones limit localStorage to ~5 MB); localStorage is only a fallback.
+function idbOpen() {
+  return new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error("no indexedDB"));
+    const r = indexedDB.open("med_search_db", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbGet(k) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => { const q = db.transaction("kv", "readonly").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+}
+async function idbSet(k, v) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); });
 }
 
-function loadLiveCache() {
+async function saveLiveCache() {
+  const obj = { ts: Date.now(), K: packRecs(liveState.KONTRAK), A: packRecs(liveState.APPL) };
+  try {
+    await idbSet(LIVE_CACHE_V2, obj);
+    liveState.cacheErr = "";
+    try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(LIVE_CACHE_V2); } catch {} // free the old copies
+    return;
+  } catch { /* fall back to localStorage */ }
+  const payload = JSON.stringify(obj);
+  try { localStorage.setItem(LIVE_CACHE_V2, payload); liveState.cacheErr = ""; }
+  catch {
+    try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(FEED_SNAP_KEY); localStorage.setItem(LIVE_CACHE_V2, payload); liveState.cacheErr = ""; }
+    catch { liveState.cacheErr = "storage full"; }
+  }
+}
+
+async function loadLiveCache() {
   try {
     let c = null;
-    const v2 = JSON.parse(localStorage.getItem(LIVE_CACHE_V2) || "null");
+    let v2 = null;
+    try { v2 = await idbGet(LIVE_CACHE_V2); } catch {}
+    if (!v2) { try { v2 = JSON.parse(localStorage.getItem(LIVE_CACHE_V2) || "null"); } catch {} }
     if (v2) c = { ts: v2.ts, KONTRAK: unpackRecs(v2.K), APPL: unpackRecs(v2.A) };
     else c = JSON.parse(localStorage.getItem(LIVE_CACHE_KEY) || "null");
     if (!c) return false;
@@ -1128,8 +1155,8 @@ async function syncFromGoogleSheets(manualClick = false) {
 
   if (okCount > 0) {
     liveState.lastSync = Date.now();
-    saveLiveCache();
-    jobs.forEach((j, i) => { if (settled[i].status === "fulfilled") detectChanges(j.key, liveState[j.key]); });
+    await saveLiveCache();
+    for (let i = 0; i < jobs.length; i++) if (settled[i].status === "fulfilled") await detectChanges(jobs[i].key, liveState[jobs[i].key]);
     refreshFeed();
     rebuildContractsFromLive();
   }
@@ -1648,6 +1675,7 @@ $("liveSheetBtn").addEventListener("click", () => syncFromGoogleSheets(true));
 $("clearCacheBtn").addEventListener("click", () => {
   if (!confirm("Clear saved Google Sheet data and the indication cache on this device?")) return;
   try { localStorage.removeItem(LIVE_CACHE_KEY); localStorage.removeItem(LIVE_CACHE_V2); localStorage.removeItem(BB_CACHE_KEY); } catch {}
+  try { idbOpen().then((db) => db.transaction("kv", "readwrite").objectStore("kv").clear()); } catch {}
   location.reload();
 });
 
@@ -1846,10 +1874,11 @@ async function loadSharedChanges(cfg) {
   refreshFeed();
 }
 
-function detectChanges(tabKey, list) {
+async function detectChanges(tabKey, list) {
   if (!list.length) return;
   let snaps = {};
-  try { snaps = JSON.parse(localStorage.getItem(FEED_SNAP_KEY) || "{}") || {}; } catch { snaps = {}; }
+  try { snaps = (await idbGet(FEED_SNAP_KEY)) || null; } catch { snaps = null; }
+  if (!snaps) { try { snaps = JSON.parse(localStorage.getItem(FEED_SNAP_KEY) || "{}") || {}; } catch { snaps = {}; } } // also migrates the old localStorage copy
   const cur = snapOf(list);
   const prev = snaps[tabKey];
   if (prev) {
@@ -1874,7 +1903,8 @@ function detectChanges(tabKey, list) {
     saveFeedLog(log);
   }
   snaps[tabKey] = cur;
-  try { localStorage.setItem(FEED_SNAP_KEY, JSON.stringify(snaps)); } catch { /* quota: baseline not saved, no false alerts */ }
+  try { await idbSet(FEED_SNAP_KEY, snaps); try { localStorage.removeItem(FEED_SNAP_KEY); } catch {} }
+  catch { try { localStorage.setItem(FEED_SNAP_KEY, JSON.stringify(snaps)); } catch { /* quota: baseline not saved, no false alerts */ } }
 }
 
 function refreshFeed() {
@@ -1979,7 +2009,7 @@ async function init() {
   }
   fillLiveForm();
   updateBbCachePill();
-  loadLiveCache(); // show last saved Google Sheet data instantly
+  await loadLiveCache(); // show last saved Google Sheet data instantly
   indexContracts([...liveState.KONTRAK, ...liveState.APPL]);
   prepareSearchIndex();
   render();
