@@ -1665,7 +1665,7 @@ async function loadSharedIndications(cfg) {
 //   2) Tabs without update dates: changes detected against the previous sync on this device
 // ---------------------------------------------------------------------
 const FEED_DAYS = 7;
-const FEED_LOG_KEY = "med_changes_log_v3";
+const FEED_LOG_KEY = "med_changes_log_v4";
 const FEED_SNAP_KEY = "med_snapshot_v2";
 const FEED_LIMIT = 15;
 const MONTHS = {
@@ -1727,7 +1727,7 @@ function realChange(i, a, b) {
   if (f === "contractEnd" && /^-?[\d,]+(\.\d+)?$/.test(a) && /^-?[\d,]+(\.\d+)?$/.test(b)) return false;
   if (f === "expected") {
     const da = parseDateLoose(a), db = parseDateLoose(b);
-    if (da && db && Math.abs(da - db) <= 45 * 864e5) return false;
+    if (da && db) return false; // date -> date is a recalculated (formula) value, not an edit
   }
   return true;
 }
