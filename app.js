@@ -1205,6 +1205,7 @@ async function syncFromGoogleSheets(manualClick = false) {
     rebuildContractsFromLive();
   }
   loadSharedIndications(cfg); // shared indication cache (non-blocking)
+  loadMdar(cfg);
   loadSharedChanges(cfg); // shared what's-new feed (non-blocking)
   const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   if (!failures.length) setLivePill("liveSyncPill", `Live Sheet: synced (${nowStr})` + (liveState.cacheErr ? " - could not save a copy on this device (storage full)" : ""), !liveState.cacheErr);
@@ -1746,14 +1747,23 @@ function render() {
     }
   }
   if (total === 0 && fmCount) els.statusDesc.textContent = "Not in Local, Contract or APPL lists. Found in the MOH Formulary (reference only).";
+  let mdaCards = "";
+  if (mdar.ready && state.source === "ALL" && !isContractTab && state.cat !== "Farmaseutikal") {
+    const md = mdar.items.filter((d) => terms.every((t) => d._s.includes(t)));
+    if (md.length) {
+      mdaCards = `<div class="fm-heading">Registered with MDA (medical device register): ${md.length}</div>` + md.slice(0, 10).map(mdarCard).join("") +
+        (md.length > 10 ? `<div class="detail-meta">${md.length - 10} more. Add more words to narrow down.</div>` : "");
+      if (total === 0) els.statusDesc.textContent = "Not in Local, Contract or APPL lists. Found in the MDA device register.";
+    }
+  }
   let q3Card = "";
   const q3q = terms.length === 1 ? terms[0] : "";
-  if (total === 0 && !fmCount && !bbDirectMatches.length && q3q.length >= 5 && getLiveConfig().scriptUrl) {
+  if (total === 0 && !fmCount && !mdaCards && !bbDirectMatches.length && q3q.length >= 5 && getLiveConfig().scriptUrl) {
     q3Card = state.q3Search === q3q
       ? `<div class="fm-heading">Quest3+ lookup</div><div class="card"><div class="card-main">${q3Box(q3q, true)}</div></div>`
       : `<div class="fm-heading">Nothing found in the lists above.</div><button type="button" class="btn btn-secondary q3-search-btn" data-q="${escapeHtml(q3q)}">Search Quest3+ for “${escapeHtml(q3q)}”</button>`;
   }
-  els.resultsList.innerHTML = html + fmCards + bbDirectMatches.slice(0, 10).map(bbRefCard).join("") + q3Card;
+  els.resultsList.innerHTML = html + fmCards + mdaCards + bbDirectMatches.slice(0, 10).map(bbRefCard).join("") + q3Card;
   hydrateQ3();
 
   if (total > visible.length) {
@@ -2072,6 +2082,43 @@ function pushLocalChanges(have) {
   let pushed = 0;
   for (const e of loadFeedLog()) if (e.ts >= cut && !e.bulk && !have.has(chId(e)) && pushed < 40) { postChange(e); pushed++; }
   return pushed;
+}
+
+// ---- MDA medical device registrations (tab "MDA" or "MDAR", pasted from mdar.mda.gov.my) ----
+const mdar = { items: [], ready: false };
+async function loadMdar(cfg) {
+  for (const name of ["MDA", "MDAR"]) {
+    try {
+      const m = parseCsvMatrix(await fetchCsvOnce(buildGvizCsvUrl(cfg.sheetId, { name })));
+      const h = (m[0] || []).map(normHeader);
+      const iN = h.indexOf("device name"), iR = h.indexOf("registration no"), iE = h.indexOf("establishment"), iV = h.indexOf("validity");
+      if (iN < 0 || iR < 0) continue; // tab missing: Google returns another sheet
+      const seen = new Set(), items = [];
+      for (let r = 1; r < m.length; r++) {
+        const reg = String(m[r][iR] || "").trim(), nm = String(m[r][iN] || "").trim();
+        if (!reg || !nm || seen.has(reg)) continue;
+        seen.add(reg);
+        const est = iE >= 0 ? String(m[r][iE] || "").trim() : "", val = iV >= 0 ? String(m[r][iV] || "").trim() : "";
+        items.push({ nm, reg, est, val, _s: normSearchText([nm, reg, est]) });
+      }
+      mdar.items = items; mdar.ready = items.length > 0;
+      if (state.query) render();
+      return;
+    } catch { /* optional */ }
+  }
+}
+
+function mdarCard(d, idx) {
+  const uid = "MDA-" + d.reg;
+  const exp = (d.val.split("-").pop() || "").trim().match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  const expired = exp && new Date(+exp[3], +exp[2] - 1, +exp[1]) < new Date();
+  const detailHtml = `<div class="panel panel-contract detail-block">
+      <div class="detail-grid">${field("Device", escapeHtml(d.nm))}${field("Registration no.", `<strong>${escapeHtml(d.reg)}</strong>`)}${field("Establishment (registration holder)", escapeHtml(d.est || "-"))}${field("Validity", escapeHtml(d.val || "-"))}</div>
+      <div class="detail-meta">Source: Medical Device Authority register (MDAR), copied into the MDA tab of your Sheet. Check mdar.mda.gov.my for the current status.</div></div>`;
+  return renderCompactCard({
+    uid, titleHtml: escapeHtml(d.nm), mfrType: d.est || "-", statusLabel: "MDA registered" + (expired ? " (validity ended)" : ""),
+    simpleIndication: "Medical device (no drug indication)", codeLabel: d.reg, detailHtml
+  });
 }
 
 async function loadSharedChanges(cfg) {
