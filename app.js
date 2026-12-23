@@ -783,7 +783,50 @@ function lookupAutoIndication(text, allowFetch) {
 
 // Local reference first; when it is only a generic category text, prefer the drug-specific label text.
 // The dose always comes from the label lookup.
+// ---- MOH Medicines Formulary (MyFormulary) -------------------------------------------
+// Category codes in the official file are numbers. Only codes confirmed on MyFormulary are named here;
+// add the others as you confirm them, e.g. 6: "A".
+const FORMULARY_CATEGORY = { 1: "A*" };
+const formulary = { items: [], meta: null, ready: false, cache: new Map() };
+
+function formularyInfo(rec) {
+  if (!rec._i) rec._i = parseNameInfo(rec.n, rec.n, [rec.n]);
+  return rec._i;
+}
+
+function formularyLookup(text) {
+  if (!formulary.ready || !text) return null;
+  const key = String(text).toLowerCase();
+  if (formulary.cache.has(key)) return formulary.cache.get(key);
+  const q = parseNameInfo(text, text, [text]);
+  const order = { exact: 0, unverified: 1, related: 2 };
+  let best = null;
+  for (const rec of formulary.items) {
+    const lvl = matchLevel(q, formularyInfo(rec));
+    if (!lvl) continue;
+    if (!best || order[lvl] < order[best.level] || (order[lvl] === order[best.level] && rec.n.length < best.rec.n.length)) best = { rec, level: lvl };
+  }
+  formulary.cache.set(key, best);
+  return best;
+}
+
+function formularyAsIndication(m) {
+  const r = m.rec;
+  const cat = FORMULARY_CATEGORY[r.c] ? `Category ${FORMULARY_CATEGORY[r.c]}` : (r.c ? `Category code ${r.c}` : "");
+  return {
+    official: true,
+    indication: r.ind,
+    dose: r.dose,
+    source: `MOH Medicines Formulary (MyFormulary v${formulary.meta ? formulary.meta.version : ""})`,
+    formulary: r,
+    level: m.level,
+    category: cat
+  };
+}
+
 function findIndication(textStr, ingredientHint, allowFetch = true) {
+  const fm = formularyLookup(textStr) || formularyLookup(ingredientHint);
+  if (fm) return formularyAsIndication(fm);
   const local = findBluebookByText(textStr);
   const auto = lookupAutoIndication(ingredientHint || textStr, allowFetch);
   if (!local) return auto;
@@ -1308,7 +1351,101 @@ function linksPanel(fukkmLabel) {
     </div>`;
 }
 
+function formularyPanel(bb) {
+  const r = bb.formulary;
+  const same = bb.level === "exact"
+    ? "Same ingredient, strength and form"
+    : bb.level === "unverified" ? "Same ingredient (strength or form not stated)" : "Same ingredient, but a different strength or form. Check the dose";
+  const sec = (title, txt) => (txt ? `<details class="mini"><summary>${title}</summary><div class="pre-line">${escapeHtml(txt)}</div></details>` : "");
+  const doseShort = r.dose.length > 420 ? clipAtWord(r.dose, 420) : r.dose;
+  return `
+    <div class="panel panel-bb panel-formulary detail-block">
+      <div class="detail-heading">Clinical Indication (MOH Formulary)</div>
+      <div class="pre-line">${escapeHtml(r.ind || "Not stated.")}</div>
+      <div class="detail-heading dose-heading">Recommended dose (MOH Formulary)</div>
+      <div class="pre-line">${escapeHtml(doseShort || "Not stated.")}</div>
+      ${doseShort !== r.dose ? `<details class="mini"><summary>Full dosing text</summary><div class="pre-line">${escapeHtml(r.dose)}</div></details>` : ""}
+      ${r.psx ? `<div class="detail-heading dose-heading">Prescriber restriction</div><div class="pre-line">${escapeHtml(r.psx)}</div>` : ""}
+      <div class="detail-meta">${[bb.category, r.neml ? "On NEML" : "Not on NEML", r.sg.length ? r.sg.join(" > ") : ""].filter(Boolean).map(escapeHtml).join(" • ")}</div>
+      ${sec("Contraindications", r.ci)}${sec("Precautions", r.pre)}${sec("Adverse reactions", r.adr)}${sec("Interactions", r.int)}
+      <div class="detail-meta">Formulary entry: <strong>${escapeHtml(r.n)}</strong> (${escapeHtml(same)}${r.mdc ? ", MDC " + escapeHtml(r.mdc) : ""})</div>
+      <div class="detail-meta">Source: ${escapeHtml(bb.source)}${formulary.meta ? ", dated " + escapeHtml(formulary.meta.date) : ""}</div>
+    </div>`;
+}
+
+// ---- Registered products on Quest3+ (looked up through your Apps Script, cached in the "Quest3" tab) ----
+const q3Mem = new Map();
+function q3Query(text) {
+  const t = ingTokens(text, 3)[0];
+  return t && t.length >= 5 ? t : "";
+}
+
+function q3Box(text, force) {
+  const cfg = getLiveConfig();
+  if (!cfg.scriptUrl || (!force && !isDrugLike(text))) return "";
+  const q = q3Query(text);
+  if (!q) return "";
+  const strengths = [...parseStrengths(text)].join("|");
+  return `<div class="panel panel-q3 detail-block q3-box" data-q="${escapeHtml(q)}" data-str="${escapeHtml(strengths)}"><div class="detail-heading">Registered products (Quest3+)</div><div class="q3-body">Loading from Quest3+...</div></div>`;
+}
+
+function q3Load(q) {
+  if (q3Mem.has(q)) return q3Mem.get(q);
+  const p = (async () => {
+    const key = "q3:" + q;
+    try { const c = await idbGet(key); if (c && Date.now() - c.ts < 7 * 864e5) return c.data; } catch {}
+    const url = getLiveConfig().scriptUrl;
+    let data = null;
+    for (let i = 0; i < 6; i++) { // each call fetches up to 20 product pages; repeat until all are cached
+      const r = await fetch(`${url}?action=quest&q=${encodeURIComponent(q)}`);
+      data = await r.json();
+      if (!data.ok) throw new Error(data.error || "Quest3+ lookup failed");
+      if (!data.pending) break;
+    }
+    if (!data.pending) { try { await idbSet(key, { ts: Date.now(), data }); } catch {} }
+    return data;
+  })();
+  q3Mem.set(q, p);
+  p.catch(() => q3Mem.delete(q));
+  return p;
+}
+
+function q3CopyText(items) {
+  const n = (arr) => arr.map((x, i) => `${i + 1}. ${x}`).join("\n");
+  return `Brand:\n${n(items.map((r) => r.brand))}\n\nReg. No:\n${n(items.map((r) => r.mal))}\n\nManufacturer:\n${n(items.map((r) => (r.manufacturer || "-") + (r.country ? " / " + r.country : "")))}`;
+}
+
+async function fillQ3(el) {
+  const body = el.querySelector(".q3-body");
+  try {
+    const d = await q3Load(el.dataset.q);
+    const strs = new Set(el.dataset.str ? el.dataset.str.split("|").filter(Boolean) : []);
+    const items = (d.items || []).map((it) => ({ ...it, match: strs.size > 0 && [...parseStrengths(it.brand)].some((k) => strs.has(k)) }));
+    if (!items.length) { body.textContent = `No registered product found for "${el.dataset.q}" on Quest3+.`; return; }
+    const matched = items.filter((i) => i.match);
+    const shown = matched.length ? matched : items;
+    el._q3items = shown;
+    const row = (i) => `<div class="q3-row"><strong>${escapeHtml(i.brand)}</strong><div>${escapeHtml(i.mal)} • ${escapeHtml(i.holder || "-")}</div><div>Manufacturer: ${escapeHtml(i.manufacturer || (i.detail ? "-" : "(loading)"))}${i.country ? " / " + escapeHtml(i.country) : ""}</div></div>`;
+    const rest = items.filter((i) => !shown.includes(i));
+    body.innerHTML = `
+      <div class="detail-meta">${items.length} registered product(s) with "${escapeHtml(el.dataset.q)}"${matched.length ? `; ${matched.length} with the same strength shown first` : (strs.size ? "; none with the exact same strength in the name, showing all" : "")}.</div>
+      ${shown.slice(0, 15).map(row).join("")}
+      ${shown.length > 15 ? `<details class="mini"><summary>Show ${shown.length - 15} more</summary>${shown.slice(15).map(row).join("")}</details>` : ""}
+      ${rest.length ? `<details class="mini"><summary>Other strengths or forms (${rest.length})</summary>${rest.map(row).join("")}</details>` : ""}
+      ${d.pending ? `<div class="detail-meta">${d.pending} product(s) still loading. Close and reopen to continue.</div>` : ""}
+      <button class="btn btn-secondary btn-sm q3-copy" type="button">Copy brand / MAL / manufacturer</button>
+      <div class="detail-meta">Source: Quest3+ (NPRA), read through your Apps Script and saved in the Quest3 tab.</div>`;
+  } catch (e) {
+    body.textContent = "Could not load from Quest3+ (" + (e && e.message ? e.message : "error") + "). Check the Apps Script deployment.";
+  }
+}
+
+function hydrateQ3() {
+  document.querySelectorAll(".q3-box:not([data-done])").forEach((el) => { el.dataset.done = "1"; fillQ3(el); });
+}
+
 function indicationPanel(bb) {
+  if (bb && bb.official) return formularyPanel(bb);
   if (bb && bb.loading) {
     return `<div class="panel panel-bb detail-block"><div class="detail-heading">Clinical Indication &amp; Dose</div><div>Looking up indication and dose (openFDA)...</div></div>`;
   }
@@ -1350,7 +1487,7 @@ function productCard(item, cardIdx, terms) {
   const bb = findIndication(`${item.title} ${item.subtitle}`, item.subtitle || item.title, cardIdx < 10 || state.expandedIds.has(uid));
   const simpleIndication = bb && bb.loading ? "Looking up indication (openFDA)..." : (bb ? toSimpleIndication(bb.indication) : "Not available");
   const fullName = item.subtitle && item.subtitle !== item.title ? `${item.title} (${item.subtitle})` : item.title;
-  const fukkmLabel = (hits[0] && hits[0].fukkmGroup) || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
+  const fukkmLabel = (hits[0] && hits[0].fukkmGroup) || (bb && bb.formulary && bb.formulary.sg.join(" > ")) || (bb && bb.fukkmStatus) || "Check FUKKM Portal";
 
   let detailHtml = "";
   if (state.expandedIds.has(uid)) {
@@ -1370,6 +1507,7 @@ function productCard(item, cardIdx, terms) {
         </div>
       </div>
       ${indicationPanel(bb)}
+      ${q3Box(`${item.title} ${item.subtitle}`)}
       <div class="panel panel-contract detail-block">
         <div class="detail-heading">Contract &amp; APPL records for this product</div>
         ${contractsHtml}
@@ -1427,6 +1565,7 @@ function contractCard(c, cardIdx, terms) {
         ${localHtml}${relLocal}
       </div>
       ${indicationPanel(bb)}
+      ${q3Box(c.item)}
       ${linksPanel(fukkmLabel)}`;
   }
 
@@ -1464,6 +1603,7 @@ function bbRefCard(bb, idx) {
         ${rest.length ? `<details class="mini"><summary>Show ${rest.length}${localCount > 80 ? " of " + (localCount - 10)  : ""} more</summary>${rest.map(localRowHtml).join("")}</details>` : ""}
       </div>
       ${indicationPanel(bb)}
+      ${q3Box(key, true)}
       <div class="panel panel-contract"><strong>Status:</strong> None (not in current Contract or APPL records)</div>
       ${linksPanel(bb.fukkmStatus || "Check FUKKM Portal")}`;
   }
@@ -1543,6 +1683,7 @@ function render() {
   const visible = entries.slice(0, state.limit);
   const html = visible.map((e, i) => (e.kind === "p" ? productCard(e.x, i, terms) : contractCard(e.x, i, terms))).join("");
   els.resultsList.innerHTML = html + bbDirectMatches.slice(0, 10).map(bbRefCard).join("");
+  hydrateQ3();
 
   if (total > visible.length) {
     els.showMoreBtn.textContent = `Show more (${(total - visible.length).toLocaleString()} remaining)`;
@@ -1554,6 +1695,15 @@ function render() {
 // Events
 // ---------------------------------------------------------------------
 els.resultsList.addEventListener("click", (e) => {
+  const cp = e.target.closest(".q3-copy");
+  if (cp) {
+    const box = cp.closest(".q3-box");
+    const text = q3CopyText((box && box._q3items) || []);
+    const done = () => { cp.textContent = "Copied. Paste into your sheet cell."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => window.prompt("Copy:", text));
+    else window.prompt("Copy:", text);
+    return;
+  }
   const sb = e.target.closest("[data-search]");
   if (sb) { runSearch(sb.dataset.search); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const btn = e.target.closest(".more-info-btn");
@@ -1992,10 +2142,21 @@ $("whatsNew").addEventListener("click", (e) => {
 // ---------------------------------------------------------------------
 async function init() {
   try {
-    const [prodRes, bbRes] = await Promise.all([
+    const [prodRes, bbRes, fmRes] = await Promise.all([
       fetch("./data/products.json"),
-      fetch("./data/open_bluebook_indications.json")
+      fetch("./data/open_bluebook_indications.json"),
+      fetch("./data/formulary.json").catch(() => null)
     ]);
+    if (fmRes && fmRes.ok) {
+      try {
+        const f = await fmRes.json();
+        formulary.items = f.items || [];
+        formulary.meta = { version: f.version, date: f.date };
+        formulary.ready = formulary.items.length > 0;
+        const pill = document.getElementById("formularyPill");
+        if (pill) { pill.textContent = `MOH Formulary: ${formulary.items.length} entries (v${f.version})`; pill.classList.remove("hidden"); }
+      } catch { /* formulary is optional */ }
+    }
     if (!prodRes.ok) throw new Error("Failed to load data");
     state.products = await prodRes.json();
     if (bbRes && bbRes.ok) {

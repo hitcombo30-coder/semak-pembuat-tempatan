@@ -607,3 +607,11 @@ details.mini div { margin-top: 4px; overflow-wrap: anywhere; }
 .wn-arrow { margin: 0 6px; }
 .wn-new { color: #1d6b4f; font-weight: 600; }
 .wn-chg-new { color: #1d6b4f; }
+
+.pre-line { white-space: pre-line; overflow-wrap: anywhere; }
+.panel-formulary { background: #eef7f1; }
+
+.panel-q3 { background: #f4f1fb; }
+.q3-row { padding: 6px 0; border-top: 1px dashed var(--line, #d9dde3); font-size: 0.86rem; overflow-wrap: anywhere; }
+.q3-row:first-of-type { border-top: 0; }
+.q3-copy { margin-top: 8px; }
