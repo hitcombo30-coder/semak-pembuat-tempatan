@@ -1,0 +1,3056 @@
+[
+ {
+  "drugKey": "apixaban",
+  "indication": "Antithrombotic / antiplatelet / anticoagulant agent for prevention of thromboembolic events, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ascorbic",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "atenolol",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "atorvastatin",
+  "indication": "Lipid-modifying (antilipemic) agent for managing blood cholesterol/triglyceride levels (verify at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "abiraterone",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "acarbose",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "acetylcysteine",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "acetylsalicylic",
+  "indication": "Antithrombotic / antiplatelet / anticoagulant agent for prevention of thromboembolic events, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "acriflavine",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "acyclovir",
+  "indication": "Antiviral agent for treatment/management of viral infections, per preparation and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "alfacalcidol",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "alprazolam",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "amiloride",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "amlodipine",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "amoxicillin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "apd",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "azithromycin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "bisoprolol",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "baclofen",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "beclomethasone",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "benzalkonium",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "betamethasone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "bisacodyl",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "bromhexine",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "budesonide",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "bumetanide",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "celecoxib",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "chlorhexidine",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "calcipotriol",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "calcitriol",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "calcium",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "capd",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "capecitabine",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "captopril",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "carbamazepine",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "carminative",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "carvedilol",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cefepime",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cefotaxime",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ceftazidime",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ceftriaxone",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cefuroxime",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cephalexin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cetirizine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cetrimide",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "chlorpheniramine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "chlorpromazine",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cholecalciferol",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ciprofloxacin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clarithromycin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clindamycin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clobetasol",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clobetasone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clonazepam",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clopidogrel",
+  "indication": "Antithrombotic / antiplatelet / anticoagulant agent for prevention of thromboembolic events, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clotrimazole",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cloxacillin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "clozapine",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "cyanocobalamin",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "dapagliflozin",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "doxycycline",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "dabigatran",
+  "indication": "Antithrombotic / antiplatelet / anticoagulant agent for prevention of thromboembolic events, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "desloratadine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "dexamethasone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "diazepam",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "diclofenac",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "diphenhydramine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "domperidone",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "duloxetine",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "escitalopram",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "etoricoxib",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "empagliflozin",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "enalapril",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "entecavir",
+  "indication": "Antiviral agent for treatment/management of viral infections, per preparation and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "erythromycin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "esomeprazole",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ezetimibe",
+  "indication": "Lipid-modifying (antilipemic) agent for managing blood cholesterol/triglyceride levels (verify at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "famotidine",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ferrous",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "fluconazole",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "fluoxetine",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "fluticasone",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "folic",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "frusemide",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "fusidic",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "gabapentin",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "gefitinib",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "gemfibrozil",
+  "indication": "Lipid-modifying (antilipemic) agent for managing blood cholesterol/triglyceride levels (verify at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "gentamicin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "glibenclamide",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "gliclazide",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "hydrochlorothiazide",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "haloperidol",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "heparin",
+  "indication": "Antithrombotic / antiplatelet / anticoagulant agent for prevention of thromboembolic events, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "hydrocortisone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "hydrogen",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "hyoscine",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ibuprofen",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "imatinib",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "insulin",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ipratropium",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "isosorbide",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "itraconazole",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ketoconazole",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ketoprofen",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "ketotifen",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "levocetirizine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lactulose",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lamivudine",
+  "indication": "Antiviral agent for treatment/management of viral infections, per preparation and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "leflunomide",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lenalidomide",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "letrozole",
+  "indication": "Oncology / antineoplastic / immunomodulating therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "leucovorin",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "levetiracetam",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "levofloxacin",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lidocaine",
+  "indication": "Anti-infective / antiseptic / antifungal, topical or systemic, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "linezolid",
+  "indication": "Antibiotic / anti-infective for treating susceptible bacterial infections, per clinical indication and FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lithium",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "loperamide",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "loratadine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "lorazepam",
+  "indication": "Central nervous system / psychiatric / antiepileptic / anxiolytic / antipsychotic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "losartan",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "mefenamic",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "metformin",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "magnesium",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "mebeverine",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "mecobalamin",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "meloxicam",
+  "indication": "Non-steroidal anti-inflammatory drug (NSAID) / analgesic for relief of pain and inflammation (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "methylprednisolone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "metoclopramide",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "metoprolol",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "miconazole",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "mupirocin",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "omeprazole",
+  "indication": "Gastrointestinal agent / antacid / antispasmodic / antiemetic / laxative, per preparation and clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "orphenadrine",
+  "indication": "Analgesic and antipyretic for relief of fever and mild to moderate pain (verify the specific preparation's indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "paracetamol",
+  "indication": "Analgesic and antipyretic for relief of fever and mild to moderate pain (verify the specific preparation's indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "polymyxin",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "prednisolone",
+  "indication": "Topical/systemic corticosteroid for steroid-responsive inflammatory or dermatological conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "promethazine",
+  "indication": "Antihistamine / anti-allergic agent for relief of allergy and rhinitis symptoms (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "rosuvastatin",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "simvastatin",
+  "indication": "Lipid-modifying (antilipemic) agent for managing blood cholesterol/triglyceride levels (verify at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "sacubitril",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "salbutamol",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "salmeterol",
+  "indication": "Respiratory agent / bronchodilator / inhaled corticosteroid or mucolytic, per clinical preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "sitagliptin",
+  "indication": "Hypoglycaemic / blood glucose control agent for managing diabetes mellitus (verify the specific indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "sodium",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "soft",
+  "indication": "Vitamin, mineral or electrolyte supplement for deficiency or clinical need, depending on the preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "tramadol",
+  "indication": "Analgesic and antipyretic for relief of fever and mild to moderate pain (verify the specific preparation's indication at FUKKM/NPRA).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "valsartan",
+  "indication": "Cardiovascular / antihypertensive / diuretic / antianginal agent, per preparation and FUKKM/NPRA clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (local active-ingredient match)"
+ },
+ {
+  "drugKey": "abacavir",
+  "indication": "Related indication reference (Abacavir Sulphate 600mg + Lamivudine 300mg Tablet/Kapsul). Verify the full clinical indication via the FUKKM / NPRA reference.",
+  "fukkmStatus": "Antiinfectives for Systemic Use > Antivirals for Systemic Use",
+  "source": "Open Reference + Contract Data"
+ },
+ {
+  "drugKey": "acetylsalicylate",
+  "indication": "Related indication reference (Acetylsalicylate Acid 100mg & Glycine 45mg Tablet/Kapsul). Verify the full clinical indication via the FUKKM / NPRA reference.",
+  "fukkmStatus": "Blood and Blood Forming Organs > Antithrombotic Agents",
+  "source": "Open Reference + Contract Data"
+ },
+ {
+  "drugKey": "acitretin",
+  "indication": "Related indication reference (Acitretin 10mg Capsule). Verify the full clinical indication via the FUKKM / NPRA reference.",
+  "fukkmStatus": "Dermatologicals > Antipsoriatics",
+  "source": "Open Reference + Contract Data"
+ },
+ {
+  "drugKey": "adalimumab",
+  "indication": "Related indication reference (Adalimumab 40mg Injection). Verify the full clinical indication via the FUKKM / NPRA reference.",
+  "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Immunosuppresants",
+  "source": "Open Reference + Contract Data"
+ },
+ {
+  "drugKey": "afatinib",
+  "indication": "Related indication reference (Afatinib Dimaleate 30mg Film-Coated Tablet). Verify the full clinical indication via the FUKKM / NPRA reference.",
+  "fukkmStatus": "Antineoplastic and Immunomodulating Agents > Antineoplastic Agents",
+  "source": "Open Reference + Contract Data"
+ },
+ {
+  "drugKey": "iron sucrose",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ascorbic acid",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "folic acid",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "lignocaine",
+  "indication": "Local anaesthetic for nerve block, epidural, or infiltration/regional anaesthesia, per clinical procedure.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "urea",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "salicylic acid",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "adrenaline",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "montelukast",
+  "indication": "Bronchodilator, inhaled corticosteroid or respiratory agent for asthma and COPD, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "albendazole",
+  "indication": "Anthelmintic / antiparasitic for treating worm infections or intestinal/systemic parasites.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "alfuzosin",
+  "indication": "Urological agent / benign prostatic hyperplasia (BPH), per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "allopurinol",
+  "indication": "Agent for managing hyperuricaemia or gout attacks, per clinical guidelines.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "amikacin",
+  "indication": "Specific-spectrum or systemic antibiotic / anti-infective for susceptible bacterial infections, per FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "aqueous cream",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "beclometasone",
+  "indication": "Bronchodilator, inhaled corticosteroid or respiratory agent for asthma and COPD, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "atropine",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "mometasone",
+  "indication": "Corticosteroid for steroid-responsive inflammation of the skin, eye, ear, or systemic conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "glucose",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "balanced electrolyte",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "benzoic acid",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "benzyl benzoate",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ubidecarenone",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "bupivacaine",
+  "indication": "Local anaesthetic for nerve block, epidural, or infiltration/regional anaesthesia, per clinical procedure.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "calcium carbonate",
+  "indication": "Antacid / antiflatulent for relief of heartburn, gastric discomfort and bloating.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "calamine",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "carbamide",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "cefoperazone",
+  "indication": "Specific-spectrum or systemic antibiotic / anti-infective for susceptible bacterial infections, per FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "charcoal",
+  "indication": "Antidiarrhoeal or gastrointestinal adsorbent for relief of acute/chronic diarrhoea, per indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "chloramphenicol",
+  "indication": "Topical/ophthalmic/otic antibiotic for localised bacterial infections of the skin, eye or ear.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "colchicine",
+  "indication": "Agent for managing hyperuricaemia or gout attacks, per clinical guidelines.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "colistimethate",
+  "indication": "Specific-spectrum or systemic antibiotic / anti-infective for susceptible bacterial infections, per FUKKM/NPRA guidance.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "crotamiton",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dexmedetomidine",
+  "indication": "Controlled anaesthetic, sedative, or opioid/anaesthetic analgesic agent, per clinical protocol.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dopamine",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dutasteride",
+  "indication": "Urological agent / benign prostatic hyperplasia (BPH), per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "danazol",
+  "indication": "Hormonal / gynaecological / endocrine agent for reproductive or hormonal indications, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "deferasirox",
+  "indication": "Iron chelator for reducing iron overload from chronic blood transfusion.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "deferiprone",
+  "indication": "Iron chelator for reducing iron overload from chronic blood transfusion.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dextrose",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dihydrocodeine",
+  "indication": "Opioid analgesic for relief of moderate to severe pain, per clinical indication and guidelines.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dimenhydrinate",
+  "indication": "Antiemetic / prokinetic / anti-vertigo agent for relief of nausea, vomiting or vestibular symptoms, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "dobutamine",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ephedrine",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "essential phospholipids",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "fluorodeoxyglucose",
+  "indication": "Radiopharmaceutical / nuclear medicine diagnostic imaging agent (e.g. PET/SPECT scans).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "fdg",
+  "indication": "Radiopharmaceutical / nuclear medicine diagnostic imaging agent (e.g. PET/SPECT scans).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "fluvoxamine",
+  "indication": "SSRI/SNRI antidepressant for depression, anxiety or OCD, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "febuxostat",
+  "indication": "Agent for managing hyperuricaemia or gout attacks, per clinical guidelines.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "fentanyl",
+  "indication": "Controlled anaesthetic, sedative, or opioid/anaesthetic analgesic agent, per clinical protocol.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "fluphenazine",
+  "indication": "Antipsychotic for managing psychotic disorders such as schizophrenia, per psychiatric indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "gelofusine",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "glycerin",
+  "indication": "Laxative for relief of constipation or bowel preparation, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "gamma benzene",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "glucosamine",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "granisetron",
+  "indication": "5-HT3 receptor antagonist antiemetic for prevention/treatment of nausea and vomiting (e.g. chemotherapy- or surgery-related).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "alendronate",
+  "indication": "Bisphosphonate for prevention or treatment of osteoporosis / bone metabolism disorders.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "hydrogen peroxide",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "hydroxyprogesterone",
+  "indication": "Hormonal / gynaecological / endocrine agent for reproductive or hormonal indications, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "magnesium trisilicate",
+  "indication": "Antacid / antiflatulent for relief of heartburn, gastric discomfort and bloating.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "potassium",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ketamine",
+  "indication": "Controlled anaesthetic, sedative, or opioid/anaesthetic analgesic agent, per clinical protocol.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "arginine",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "carnitine",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "liquid paraffin",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "medroxyprogesterone",
+  "indication": "Hormonal / gynaecological / endocrine agent for reproductive or hormonal indications, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "aspirin",
+  "indication": "Antithrombotic agent (anticoagulant or antiplatelet) for prevention and treatment of blood clots/thromboembolism.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "aluminium hydroxide",
+  "indication": "Antacid / antiflatulent for relief of heartburn, gastric discomfort and bloating.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "mannitol",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "midazolam",
+  "indication": "Controlled anaesthetic, sedative, or opioid/anaesthetic analgesic agent, per clinical protocol.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "morphine",
+  "indication": "Opioid analgesic for relief of moderate to severe pain, per clinical indication and guidelines.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "mycophenolate",
+  "indication": "Oncology / antineoplastic / immunosuppressant therapy; refer to the specific indication and FUKKM/NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "povidone",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "neomycin",
+  "indication": "Topical/ophthalmic/otic antibiotic for localised bacterial infections of the skin, eye or ear.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "noradrenaline",
+  "indication": "Resuscitation, vasopressor, inotropic or emergency/cardiovascular anticholinergic agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "norethisterone",
+  "indication": "Hormonal / gynaecological / endocrine agent for reproductive or hormonal indications, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "nystatin",
+  "indication": "Antifungal agent for treating superficial or systemic fungal infections, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ondansetron",
+  "indication": "5-HT3 receptor antagonist antiemetic for prevention/treatment of nausea and vomiting (e.g. chemotherapy- or surgery-related).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ofloxacin",
+  "indication": "Topical/ophthalmic/otic antibiotic for localised bacterial infections of the skin, eye or ear.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "olanzapine",
+  "indication": "Antipsychotic for managing psychotic disorders such as schizophrenia, per psychiatric indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "peritoneal dialysis",
+  "indication": "Haematinic / vitamin / mineral supplement, electrolyte or intravenous infusion solution, or dialysis solution, per clinical need.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "aciclovir",
+  "indication": "Antiviral agent for managing specific viral infections, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "diphenoxylate",
+  "indication": "Antidiarrhoeal or gastrointestinal adsorbent for relief of acute/chronic diarrhoea, per indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "terbutaline",
+  "indication": "Bronchodilator, inhaled corticosteroid or respiratory agent for asthma and COPD, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "theophylline",
+  "indication": "Bronchodilator, inhaled corticosteroid or respiratory agent for asthma and COPD, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "pregabalin",
+  "indication": "Neurological / antiepileptic / muscle relaxant / psychiatric agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "pantoprazole",
+  "indication": "Proton pump inhibitor (PPI) or H2 antagonist for gastric acid-related conditions such as GERD and peptic ulcer.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "perindopril",
+  "indication": "Cardiovascular / antihypertensive / antianginal / heart failure agent, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "permethrin",
+  "indication": "Antiseptic, keratolytic, emollient or topical antiparasitic for skin care, wounds or infestations.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "propranolol",
+  "indication": "Cardiovascular / antihypertensive / antianginal / heart failure agent, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "quetiapine",
+  "indication": "Antipsychotic for managing psychotic disorders such as schizophrenia, per psychiatric indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "rivaroxaban",
+  "indication": "Antithrombotic agent (anticoagulant or antiplatelet) for prevention and treatment of blood clots/thromboembolism.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ropivacaine",
+  "indication": "Local anaesthetic for nerve block, epidural, or infiltration/regional anaesthesia, per clinical procedure.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ramipril",
+  "indication": "Cardiovascular / antihypertensive / antianginal / heart failure agent, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "ranitidine",
+  "indication": "Proton pump inhibitor (PPI) or H2 antagonist for gastric acid-related conditions such as GERD and peptic ulcer.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "sertraline",
+  "indication": "SSRI/SNRI antidepressant for depression, anxiety or OCD, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "simethicone",
+  "indication": "Antacid / antiflatulent for relief of heartburn, gastric discomfort and bloating.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "telmisartan",
+  "indication": "Cardiovascular / antihypertensive / antianginal / heart failure agent, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "terbinafine",
+  "indication": "Antifungal agent for treating superficial or systemic fungal infections, per preparation.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "topiramate",
+  "indication": "Neurological / antiepileptic / muscle relaxant / psychiatric agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "triamcinolone",
+  "indication": "Corticosteroid for steroid-responsive inflammation of the skin, eye, ear, or systemic conditions.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "vildagliptin",
+  "indication": "Antidiabetic agent for blood glucose control in type 2 diabetes mellitus (or type 1, depending on the type of insulin).",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "valaciclovir",
+  "indication": "Antiviral agent for managing specific viral infections, per clinical indication and FUKKM/NPRA.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "warfarin",
+  "indication": "Antithrombotic agent (anticoagulant or antiplatelet) for prevention and treatment of blood clots/thromboembolism.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "valproate",
+  "indication": "Neurological / antiepileptic / muscle relaxant / psychiatric agent, per clinical indication.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping (v11)"
+ },
+ {
+  "drugKey": "aqueous",
+  "indication": "APPL 2026 product reference: Aqueous Cream (100 g) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "benzoic",
+  "indication": "APPL 2026 product reference: Benzoic Acid Compound (Whitfield's) Ointment 450 g (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "methyl",
+  "indication": "APPL 2026 product reference: Methyl Salicylate 25 % Ointment (30 g) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "oseltamivir",
+  "indication": "APPL 2026 product reference: Oseltamivir 60 mg / 5 ml Oral Suspension (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "paraffin",
+  "indication": "APPL 2026 product reference: Paraffin Liquid BP / Mineral Oil USP (External) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "silver",
+  "indication": "APPL 2026 product reference: Silver Sulfadiazine 1% Cream 500 g (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "salicylic",
+  "indication": "APPL 2026 product reference: Salicylic Acid 2% Ointment 15 g (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sevoflurane",
+  "indication": "APPL 2026 product reference: Sevoflurane Liquid (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "soda",
+  "indication": "APPL 2026 product reference: Soda Lime Granules BP/USP (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sunitinib",
+  "indication": "APPL 2026 product reference: Sunitinib 12.5mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "benzyl",
+  "indication": "APPL 2026 product reference: Benzyl Benzoate, Zinc Oxide and Balsam Peru Suppository (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "timolol",
+  "indication": "APPL 2026 product reference: Timolol Maleate 0.5% Eye Drops (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "acetazolamide",
+  "indication": "APPL 2026 product reference: Acetazolamide 250 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "benzhexol",
+  "indication": "APPL 2026 product reference: Benzhexol 2 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "bromocriptine",
+  "indication": "APPL 2026 product reference: Bromocriptine Mesylate 2.5 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "carbimazole",
+  "indication": "APPL 2026 product reference: Carbimazole 5 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "levodopa",
+  "indication": "APPL 2026 product reference: Levodopa 100 mg and Carbidopa 25 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "cinnarizine",
+  "indication": "APPL 2026 product reference: Cinnarizine 25 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "digoxin",
+  "indication": "APPL 2026 product reference: Digoxin 0.25 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "diltiazem",
+  "indication": "APPL 2026 product reference: Diltiazem HCl 30 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ivabradine",
+  "indication": "APPL 2026 product reference: Ivabradine 5mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "essential",
+  "indication": "APPL 2026 product reference: Essential Phospholipids, Nicotinamide, Cyanocobalamine, Tocopheryl, Pyridoxine, Thiamine, Riboflavine Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "felodipine",
+  "indication": "APPL 2026 product reference: Felodipine 5mg Extended Release Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "glyceryl",
+  "indication": "APPL 2026 product reference: Glyceryl Trinitrate 0.5 mg Sublingual Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "isoniazid",
+  "indication": "APPL 2026 product reference: Isoniazid 100 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "lopinavir",
+  "indication": "APPL 2026 product reference: Lopinavir 200 mg & Ritonavir 50 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "levothyroxine",
+  "indication": "APPL 2026 product reference: Levothyroxine Sodium 25 mcg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "labetalol",
+  "indication": "APPL 2026 product reference: Labetalol HCl 100 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "methyldopa",
+  "indication": "APPL 2026 product reference: Methyldopa 250 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "metronidazole",
+  "indication": "APPL 2026 product reference: Metronidazole 200 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "mirtazapine",
+  "indication": "APPL 2026 product reference: Mirtazapine 15mg Orodispersible Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "nifedipine",
+  "indication": "APPL 2026 product reference: Nifedipine 10 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "nilotinib",
+  "indication": "APPL 2026 product reference: Nilotinib 150mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pentoxifylline",
+  "indication": "APPL 2026 product reference: Pentoxifylline 400 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "phenytoin",
+  "indication": "APPL 2026 product reference: Phenytoin Sodium 30 mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "prazosin",
+  "indication": "APPL 2026 product reference: Prazosin HCl 1 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "primaquine",
+  "indication": "APPL 2026 product reference: Primaquine 7.5 mg Base Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "prochlorperazine",
+  "indication": "APPL 2026 product reference: Prochlorperazine Maleate 5 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "prolase",
+  "indication": "APPL 2026 product reference: Prolase Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pyrazinamide",
+  "indication": "APPL 2026 product reference: Pyrazinamide 500 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pyridostigmine",
+  "indication": "APPL 2026 product reference: Pyridostigmine Bromide 60 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pazopanib",
+  "indication": "APPL 2026 product reference: Pazopanib Hydrochloride 200mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "spironolactone",
+  "indication": "APPL 2026 product reference: Spironolactone 25 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "selegiline",
+  "indication": "APPL 2026 product reference: Selegiline HCl 5 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "solifenacin",
+  "indication": "APPL 2026 product reference: Solifenacin Succinate 5mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sevelamer",
+  "indication": "APPL 2026 product reference: Sevelamer 800mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "salicylazosulfapyridine",
+  "indication": "APPL 2026 product reference: Salicylazosulfapyridine 500 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "thiamine",
+  "indication": "APPL 2026 product reference: Thiamine Mononitrate 10 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "trifluoperazine",
+  "indication": "APPL 2026 product reference: Trifluoperazine HCI 5 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tamoxifen",
+  "indication": "APPL 2026 product reference: Tamoxifen Citrate 20 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tofacitinib",
+  "indication": "APPL 2026 product reference: Tofacitinib Citrate 5mg Film Coated Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "verapamil",
+  "indication": "APPL 2026 product reference: Verapamil HCl 40 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "zidovudine",
+  "indication": "APPL 2026 product reference: Zidovudine 300 mg & Lamivudine 150 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "amino",
+  "indication": "APPL 2026 product reference: Amino Acid Injection (100 ml) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "aminophylline",
+  "indication": "APPL 2026 product reference: Aminophylline 25 mg / ml in 10 ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "dantrolene",
+  "indication": "APPL 2026 product reference: Dantrolene Sodium 20 mg Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "flupenthixol",
+  "indication": "APPL 2026 product reference: Flupenthixol Decanoate 20 mg / ml lnjection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "fomepizole",
+  "indication": "APPL 2026 product reference: Fomepizole 1 g / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "hydroxocobalamin",
+  "indication": "APPL 2026 product reference: Hydroxocobalamin 5 g Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "iron",
+  "indication": "APPL 2026 product reference: Iron Dextran 50 mg Fe / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "methylene",
+  "indication": "APPL 2026 product reference: Methylene Blue 0.5% Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "naloxone",
+  "indication": "APPL 2026 product reference: Naloxone HCl 0.4 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "neostigmine",
+  "indication": "APPL 2026 product reference: Neostigmine Methylsulphate 2.5 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "nalbuphine",
+  "indication": "APPL 2026 product reference: Nalbuphine HCl 10 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "multivitamin",
+  "indication": "APPL 2026 product reference: Multivitamin Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "peritoneal",
+  "indication": "APPL 2026 product reference: Peritoneal Dialysis Solution (4.25% Dextrose, 5 Litres) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "vitamin",
+  "indication": "APPL 2026 product reference: Vitamin K1 10 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pralidoxime",
+  "indication": "APPL 2026 product reference: Pralidoxime 25 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "streptokinase",
+  "indication": "APPL 2026 product reference: Streptokinase 1,500,000 IU Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "water",
+  "indication": "APPL 2026 product reference: Water For Injection (10 ml) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ampicillin",
+  "indication": "APPL 2026 product reference: Ampicillin Sodium 500 mg Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "antivenene",
+  "indication": "APPL 2026 product reference: Antivenene Cobra Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "factor",
+  "indication": "APPL 2026 product reference: Factor VIII Injection (500 IU Per Vial) (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "benzathine",
+  "indication": "APPL 2026 product reference: Benzathine Penicillin 2.4 MIU (1.8 g) Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ciclosporin",
+  "indication": "APPL 2026 product reference: Ciclosporin 100 mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "glucagon",
+  "indication": "APPL 2026 product reference: Glucagon 1 mg / ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "griseofulvin",
+  "indication": "APPL 2026 product reference: Griseofulvin 125mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "human",
+  "indication": "APPL 2026 product reference: Human Normal Globulin Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "haemato",
+  "indication": "APPL 2026 product reference: Haemato Polyvalent Snake Antivenin Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "imipenem",
+  "indication": "APPL 2026 product reference: Imipenem 500 mg and Cilastatin 500 mg Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "modified",
+  "indication": "APPL 2026 product reference: Modified Fluid Gelatin 4% Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "neuro",
+  "indication": "APPL 2026 product reference: Neuro Polyvalent Snake Antivenin Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "benzylpenicillin",
+  "indication": "APPL 2026 product reference: Benzylpenicillin 5 Mega Unit (3 g) Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "phenoxymethyl",
+  "indication": "APPL 2026 product reference: Phenoxymethyl Penicillin 125 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "king",
+  "indication": "APPL 2026 product reference: King Cobra Antivenin Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "rifampicin",
+  "indication": "APPL 2026 product reference: Rifampicin 150 mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "streptomycin",
+  "indication": "APPL 2026 product reference: Streptomycin Sulphate 1 g Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sulphamethoxazole",
+  "indication": "APPL 2026 product reference: Sulphamethoxazole 400 mg & Trimethoprim 80 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tetracycline",
+  "indication": "APPL 2026 product reference: Tetracycline HCl 250 mg Capsule (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tenofovir",
+  "indication": "APPL 2026 product reference: Tenofovir Disoproxil Fumarate 300 mg Tablet (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "vancomycin",
+  "indication": "APPL 2026 product reference: Vancomycin HCl 500 mg Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "iopamidol",
+  "indication": "APPL 2026 product reference: Iopamidol 30.62 gram in 50 ml Injection (Category A - Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A - Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "desferrioxamine",
+  "indication": "APPL 2026 product reference: Desferrioxamine B Methanesulphonate 0.5 g Injection (Category A1 - Medicinal Products (Air-conditioned Storage, Cold Chain Delivery)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A1 - Medicinal Products (Air-conditioned Storage, Cold Chain Delivery)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "propofol",
+  "indication": "APPL 2026 product reference: Propofol 10 mg / ml (1%) Injection (Category A1 - Medicinal Products (Air-conditioned Storage, Cold Chain Delivery)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category A1 - Medicinal Products (Air-conditioned Storage, Cold Chain Delivery)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "artificial",
+  "indication": "APPL 2026 product reference: Artificial Tears / Hypromellose 0.3% w/v Eye Drops without Preservative, 0.8mL Ampoule (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pre-cut",
+  "indication": "APPL 2026 product reference: Pre-cut Gamgee (20cm x 20cm) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "absorbable",
+  "indication": "APPL 2026 product reference: Absorbable Hemostat Agent 5.1cm x 7.6cm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "crepe",
+  "indication": "APPL 2026 product reference: Crepe Bandage BPC 7.5cm Length 4.5m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "orthopedic",
+  "indication": "APPL 2026 product reference: Orthopedic Bandage 5cm x 2.75m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "bandage",
+  "indication": "APPL 2026 product reference: Bandage Triangular (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "white",
+  "indication": "APPL 2026 product reference: White Open Weave (W.O.W) Bandage 2.5cm x 5.5m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "combined",
+  "indication": "APPL 2026 product reference: Combined Dressing Roll (Gauze & Cotton) 500 g (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "dressing",
+  "indication": "APPL 2026 product reference: Dressing Retention Tape Self Adhesive 2.5 cm x 10 m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "hydrofiber",
+  "indication": "APPL 2026 product reference: Hydrofiber Impregnated With Silver (Ag) Dressing 10cm x 10cm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "haemodialysis",
+  "indication": "APPL 2026 product reference: Haemodialysis Bicarbonate Powder - Bag (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "transparent",
+  "indication": "APPL 2026 product reference: Transparent Intravenous (IV) Dressing With U-Notch (7.0cm x 8.5cm) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "instrument",
+  "indication": "APPL 2026 product reference: Instrument Wipe (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "keyhole",
+  "indication": "APPL 2026 product reference: Keyhole Dressing (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "hypoallergenic",
+  "indication": "APPL 2026 product reference: Hypoallergenic Surgical Tape 1.25cm x 9.1m (Silk-Like Tape) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "medicated",
+  "indication": "APPL 2026 product reference: Medicated Tulle Gauze Dressing Impregnated With Chlorhexidine Acetate 0.5 % Size 15cm x 100cm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ointment",
+  "indication": "APPL 2026 product reference: Ointment Cadexomer Iodine Wound Dressing 20gm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "plaster",
+  "indication": "APPL 2026 product reference: Plaster of Paris 5cm x 2.7m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "elastic",
+  "indication": "APPL 2026 product reference: Elastic Adhesive Bandage 7.5cm x 2.75m (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sterile",
+  "indication": "APPL 2026 product reference: Sterile Cotton Swab (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "super",
+  "indication": "APPL 2026 product reference: Super Oxidised Hypochlorous Acid (HOCI) Solution 500ml Bottle (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "wound",
+  "indication": "APPL 2026 product reference: Wound Hygiene and Cleansing - Bottled Ionised Biovailable Cleansing Solution 500ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "autoclave",
+  "indication": "APPL 2026 product reference: Autoclave Tape (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "abdominal",
+  "indication": "APPL 2026 product reference: Abdominal Gauze Pack with X-Ray Detectable Line (Size: 20cm x 20cm) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "amies",
+  "indication": "APPL 2026 product reference: Amies Media With Charcoal (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "test",
+  "indication": "APPL 2026 product reference: Test Strip For Urine Glucose and Albumin (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "container",
+  "indication": "APPL 2026 product reference: Container Seal (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "chest",
+  "indication": "APPL 2026 product reference: Chest Tube Size 24Fr (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "disposable",
+  "indication": "APPL 2026 product reference: Disposable Proctoscope (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "extension",
+  "indication": "APPL 2026 product reference: Extension Tube with T-Connector (10 cm) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "multi-drug",
+  "indication": "APPL 2026 product reference: Multi-Drug Urine Test Panel 5 Parameter (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "medical",
+  "indication": "APPL 2026 product reference: Medical Guide Wire 0.025inch x 60cm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "medication",
+  "indication": "APPL 2026 product reference: Medication Cup 30ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "needle",
+  "indication": "APPL 2026 product reference: Needle Free Injection Stopper (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "plastic",
+  "indication": "APPL 2026 product reference: Plastic Container with Screw Cap, Capacity 90ml (Non-Sterile) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pasteur",
+  "indication": "APPL 2026 product reference: Pasteur Pipette 1ml Sterile (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "skin",
+  "indication": "APPL 2026 product reference: Skin Marker (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "sterilisation",
+  "indication": "APPL 2026 product reference: Sterilisation Plain Top Paper Bag 90mm x 50mm x 250mm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "suction",
+  "indication": "APPL 2026 product reference: Suction Liner 1.5L with Filter Safety Valve (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "non-sterile",
+  "indication": "APPL 2026 product reference: Non-sterile Bottled Ultrasound Gel (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "urine",
+  "indication": "APPL 2026 product reference: Urine Pregnancy Test (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "vomit",
+  "indication": "APPL 2026 product reference: Vomit Bag (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "vaginal",
+  "indication": "APPL 2026 product reference: Vaginal Ring Pessary Size 62mm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "arterial",
+  "indication": "APPL 2026 product reference: Arterial Blood Gas Heparinised Syringe 1cc (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "angled",
+  "indication": "APPL 2026 product reference: Angled Chemoport Needle Size 20G (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "yankauer",
+  "indication": "APPL 2026 product reference: Yankauer Suction Tip (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "paediatric",
+  "indication": "APPL 2026 product reference: Paediatric Yaunker Suction Tube (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "injection",
+  "indication": "APPL 2026 product reference: Injection Stopper (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "iris",
+  "indication": "APPL 2026 product reference: Iris Hooks (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "intermittent",
+  "indication": "APPL 2026 product reference: Intermittent Urinary Catheter (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "mucus",
+  "indication": "APPL 2026 product reference: Mucus Extractor Size 6Fr (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ophthalmic",
+  "indication": "APPL 2026 product reference: Ophthalmic Viscosurgical Device (OVD) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "oral",
+  "indication": "APPL 2026 product reference: Oral Syringe for Medication Size 3ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pigtail",
+  "indication": "APPL 2026 product reference: Pigtail Drainage Catheter, 8Fr x 30cm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "safety",
+  "indication": "APPL 2026 product reference: Safety Disposable Push Button Blood Lancet Size 28G/1.8mm (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "single",
+  "indication": "APPL 2026 product reference: Single Chamber Underwater Seal Chest Drainage (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "slit",
+  "indication": "APPL 2026 product reference: Slit Knife 15 degree (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "scalpel",
+  "indication": "APPL 2026 product reference: Scalpel Blade Size 10 (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "winged",
+  "indication": "APPL 2026 product reference: Winged Chemoport Needle Size 20G with Y Connector (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "resuscitator",
+  "indication": "APPL 2026 product reference: Resuscitator Bag - Bag Valve Mask (Manual - Adult) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "endotracheal",
+  "indication": "APPL 2026 product reference: Endotracheal Tube Size 4.0mm (Non-Cuffed) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "high",
+  "indication": "APPL 2026 product reference: High Flow Oxygen Mask (Adult) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "nasal",
+  "indication": "APPL 2026 product reference: Nasal Oxygen Cannula (Child) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "simple",
+  "indication": "APPL 2026 product reference: Simple Oxygen Mask (Adult) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "venturi",
+  "indication": "APPL 2026 product reference: Venturi Oxygen Mask (Adult) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "aerosol",
+  "indication": "APPL 2026 product reference: Aerosol Mask (Adult) With Connecting Tube (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "angiocatheter",
+  "indication": "APPL 2026 product reference: Angiocatheter 14G 5.25in (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "blood",
+  "indication": "APPL 2026 product reference: Blood Collection Holder (Sterile) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "transfer",
+  "indication": "APPL 2026 product reference: Transfer Blood Bag 300 ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "double",
+  "indication": "APPL 2026 product reference: Double Blood Bag CPDA-1 450 ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "triple",
+  "indication": "APPL 2026 product reference: Triple Blood Bag CPD 450 ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "microdrip",
+  "indication": "APPL 2026 product reference: Microdrip Chamber Solution Administration Set (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "intravenous",
+  "indication": "APPL 2026 product reference: Intravenous Infusion Set with Needle Free System (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "plaque",
+  "indication": "APPL 2026 product reference: Plaque Disclosing Dye (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "microscope",
+  "indication": "APPL 2026 product reference: Microscope Glass Slide (Frosted End) (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "catheter",
+  "indication": "APPL 2026 product reference: Catheter Foley 2 Way Balloon Size 12Fr: 5cc - 10cc (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "chemotherapy",
+  "indication": "APPL 2026 product reference: Chemotherapy Gloves Size 5.5 (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "feeding",
+  "indication": "APPL 2026 product reference: Feeding Tube Size 05 Fg (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ryles",
+  "indication": "APPL 2026 product reference: Ryles Tube Size 12 Fg (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "adult",
+  "indication": "APPL 2026 product reference: Adult Urine Bag (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "balance",
+  "indication": "APPL 2026 product reference: Balance Salt Solution (BSS) 500ml (Category B - Non-Medicinal Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category B - Non-Medicinal Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "alcohol",
+  "indication": "APPL 2026 product reference: Alcohol 96% (For Internal Use Only) (Category C - Flammable & Liquid Products (Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category C - Flammable & Liquid Products (Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "liquid",
+  "indication": "APPL 2026 product reference: Liquid Hydrogen Peroxide 130 Volume BP (Category C - Flammable & Liquid Products (Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category C - Flammable & Liquid Products (Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ethyl",
+  "indication": "APPL 2026 product reference: Ethyl Chloride 100 ml Spray (Category C - Flammable & Liquid Products (Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category C - Flammable & Liquid Products (Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "aeroplast",
+  "indication": "APPL 2026 product reference: Aeroplast Plastic Surgical Spray (Category C - Flammable & Liquid Products (Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category C - Flammable & Liquid Products (Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "phenobarbitone",
+  "indication": "APPL 2026 product reference: Phenobarbitone 30 mg Tablet (Category D - Psychotropic & Dangerous Drugs Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category D - Psychotropic & Dangerous Drugs Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "thiopental",
+  "indication": "APPL 2026 product reference: Thiopental Sodium 500 mg Injection (Category D - Psychotropic & Dangerous Drugs Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category D - Psychotropic & Dangerous Drugs Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "pethidine",
+  "indication": "APPL 2026 product reference: Pethidine HCl 50 mg / ml Injection (Category D - Psychotropic & Dangerous Drugs Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category D - Psychotropic & Dangerous Drugs Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tetanus",
+  "indication": "APPL 2026 product reference: Tetanus Toxoid Injection (10 Doses) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "haemophilus",
+  "indication": "APPL 2026 product reference: Haemophilus Influenza Type B Conjugate Vaccine Injection (1 Dose) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "measles",
+  "indication": "APPL 2026 product reference: Measles, Mumps and Rubella (MMR) Vaccine Injection (2 Doses) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "hepatitis",
+  "indication": "APPL 2026 product reference: Hepatitis B Vaccine Injection (Paeds) (1 Dose) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "meningococcal",
+  "indication": "APPL 2026 product reference: Meningococcal A, C, Y, W 135 Vaccine Injection (1 Dose) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "typhoid",
+  "indication": "APPL 2026 product reference: Typhoid Vaccine Injection (1 Dose) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "diphtheria",
+  "indication": "APPL 2026 product reference: Diphtheria, Tetanus, Pertussis, (Acellular, component), Hepatitis B (rDNA), Poliomyelitis (Inactivated) and Haemophilus Influenzae Type B Conjugate Vaccine (adsorbed) (DTaP-IPV-HB-Hib) Injection (1 Dose) (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "dinoprostone",
+  "indication": "APPL 2026 product reference: Dinoprostone (Prostagladin E2) 3 mg Vaginal Tablet (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "atracurium",
+  "indication": "APPL 2026 product reference: Atracurium Besylate 10 mg / ml in 2.5 ml Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "oxytocin",
+  "indication": "APPL 2026 product reference: Oxytocin 5 units & Ergometrine Maleate 0.5 mg / ml Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "filgrastim",
+  "indication": "APPL 2026 product reference: Filgrastim (G-CSF) 30 MU / ml Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "suxamethonium",
+  "indication": "APPL 2026 product reference: Suxamethonium Chloride 50 mg / ml lnjection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "anti",
+  "indication": "APPL 2026 product reference: Anti RhD Gamma Globulin 250 mcg / 2 ml Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "amphotericin",
+  "indication": "APPL 2026 product reference: Amphotericin B 50 mg Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "octreotide",
+  "indication": "APPL 2026 product reference: Octreotide 0.1 mg / ml Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "erythropoietin",
+  "indication": "APPL 2026 product reference: Erythropoietin Human Recombinant Alfa 4000 IU Prefilled Syringe (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "recombinant",
+  "indication": "APPL 2026 product reference: Recombinant Factor VIII 250 IU Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tuberculin",
+  "indication": "APPL 2026 product reference: Tuberculin PPD Injection (Category E - Cold & Frozen Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category E - Cold & Frozen Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "compound",
+  "indication": "APPL 2026 product reference: Compound Sodium Lactate (Hartmann's Solution) (Category F - Direct Delivery Products (Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category F - Direct Delivery Products (Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "cotton",
+  "indication": "APPL 2026 product reference: Cotton Wool 0.6g (Balls) (Category G - Bulk Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category G - Bulk Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "petri",
+  "indication": "APPL 2026 product reference: Petri Dishes (Category G - Bulk Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category G - Bulk Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "surgical",
+  "indication": "APPL 2026 product reference: Surgical Latex Rubber Glove (Powdered) Size 5.5 (Category G - Bulk Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category G - Bulk Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "dental",
+  "indication": "APPL 2026 product reference: Dental Stone (Category H - Dental Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category H - Dental Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "azathioprine",
+  "indication": "APPL 2026 product reference: Azathioprine 50 mg Tablet (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "fluorouracil",
+  "indication": "APPL 2026 product reference: Fluorouracil 1 g / 20 ml Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ifosfamide",
+  "indication": "APPL 2026 product reference: Ifosfamide 1 g Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "methotrexate",
+  "indication": "APPL 2026 product reference: Methotrexate 25 mg / ml Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "bleomycin",
+  "indication": "APPL 2026 product reference: Bleomycin 15 mg Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "epirubicin",
+  "indication": "APPL 2026 product reference: Epirubicin 50 mg Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "vincristine",
+  "indication": "APPL 2026 product reference: Vincristine Sulphate 1 mg / ml Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "doxorubicin",
+  "indication": "APPL 2026 product reference: Doxorubicin HCl 50 mg Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "l-asparaginase",
+  "indication": "APPL 2026 product reference: L-Asparaginase 10,000 IU Injection (Category I - Cytotoxic Products). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category I - Cytotoxic Products",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "austin",
+  "indication": "APPL 2026 product reference: Austin Moore Narrow Stem Stainless Steel (Head Size Range: 38 mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "hexagonal",
+  "indication": "APPL 2026 product reference: Hexagonal Bolts, Length 22mm (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "ender",
+  "indication": "APPL 2026 product reference: Ender Nails 4.5 mm (Length Range: 420 mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "kuntcher",
+  "indication": "APPL 2026 product reference: Kuntcher Nails 10.0 mm (Length Range: 20 cm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "broad",
+  "indication": "APPL 2026 product reference: Broad Self Compression Plate 4.5 mm (Holes Range: 4) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "buttress",
+  "indication": "APPL 2026 product reference: Buttress T-Plate 4.5mm (Hole Range: 4) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "butress",
+  "indication": "APPL 2026 product reference: Butress L-Plate (Right Angled) 4.5 mm (Hole Range: 3) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "curved",
+  "indication": "APPL 2026 product reference: Curved Reconstruction Plate 3.5mm (Holes Range: 8) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "clover",
+  "indication": "APPL 2026 product reference: Clover Leaf Plate 3.5 mm (Hole Range: 3) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "cobra",
+  "indication": "APPL 2026 product reference: Cobra Head Plate 4.5 mm (Hole Range: 8) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "condylar",
+  "indication": "APPL 2026 product reference: Condylar Butress Plate (Left Angled) 4.5 mm (Hole Range: 7) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "carbon",
+  "indication": "APPL 2026 product reference: Carbon External Fixator Dia. 11.0mm Connecting Bar, Length 100mm (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "self",
+  "indication": "APPL 2026 product reference: Self Compression Plate 3.5mm (Hole Range: 4) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "epiphysis",
+  "indication": "APPL 2026 product reference: Epiphysis Mini Plates 2.0 mm (Range: Left L-Obligue) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "large",
+  "indication": "APPL 2026 product reference: Large T-Plate 4.5 mm (Hole Range: 3) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "lateral",
+  "indication": "APPL 2026 product reference: Lateral Tibia Plate (Left Angled) 4.5 mm (Hole Range: 5) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "lc-self",
+  "indication": "APPL 2026 product reference: LC-Self Compression Plate 3.5 mm (Hole Range: 2) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "limited",
+  "indication": "APPL 2026 product reference: Limited Contact - Broad Self Compression Plate 4.5 mm (Holes Range: 7) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "narrow",
+  "indication": "APPL 2026 product reference: Narrow Self Compression Plate 4.5 mm (Holes Range: 2) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "quarter",
+  "indication": "APPL 2026 product reference: Quarter Tubular Plate 2.7 mm (Hole Range: 3) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "straight",
+  "indication": "APPL 2026 product reference: Straight Reconstruction Plate 3.5mm (Hole Range: 20) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "semi-tubular",
+  "indication": "APPL 2026 product reference: Semi-Tubular Plate 4.5 mm (Hole Range: 2) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "small",
+  "indication": "APPL 2026 product reference: Small T-Plate (Obligue Angled) 3.5 mm (Hole Range: 3) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "spoon",
+  "indication": "APPL 2026 product reference: Spoon Plate 4.5 mm (Hole Range: 5) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "steinmann",
+  "indication": "APPL 2026 product reference: Steinmann Pins 3.5mm With Trocar Tip (Length Range: 150mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "supracondylar",
+  "indication": "APPL 2026 product reference: Supracondylar Plates 95 Degress (Hole Range: 6) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "rush",
+  "indication": "APPL 2026 product reference: Rush Pins 2.4 mm (Length Range: 25 mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "bone",
+  "indication": "APPL 2026 product reference: Bone Screw Washers (Range: Outer 7.0 mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "schanz",
+  "indication": "APPL 2026 product reference: Schanz Screws 4.0mm (Length Range: 125mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "external",
+  "indication": "APPL 2026 product reference: External Fixator Dia. 8.0mm Connecting Bar, Length 100mm (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "thompson",
+  "indication": "APPL 2026 product reference: Thompson Standard Stem Stainless Steel (Head Size Range: 38mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tube",
+  "indication": "APPL 2026 product reference: Tube to Pin Clamp, Connection Schanz Screw 5.0mm to 11.0mm Tube (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "cerclage",
+  "indication": "APPL 2026 product reference: Cerclage Wires, Length 10 Meters (Diameter Range: 1.0mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "tulang",
+  "indication": "APPL 2026 product reference: Tulang Gantian Hydroxyapatite Size SM 2cc (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "calibrated",
+  "indication": "APPL 2026 product reference: Calibrated Guide Wires, 2.5mm, Length 230mm (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "kirchner",
+  "indication": "APPL 2026 product reference: Kirchner Wires 0.9mm, Trocar Tip Single (Length Range: 150mm) (Category L - Implant Products (Non-Medicinal)). Verify the specific clinical indication via FUKKM / NPRA.",
+  "fukkmStatus": "Category L - Implant Products (Non-Medicinal)",
+  "source": "APPL Product List (APL) 2026"
+ },
+ {
+  "drugKey": "adenosine",
+  "indication": "Intravenous antiarrhythmic (e.g. rapid conversion of paroxysmal supraventricular tachycardia / PSVT to sinus rhythm) or cardiac pharmacological stress-testing agent, per clinical indication. Not in the current local manufacturer or APPL contract lists; verify via FUKKM / NPRA.",
+  "fukkmStatus": "Check on the FUKKM / NPRA Portal",
+  "source": "Open Clinical Reference (general reference; not in the local manufacturer Excel / APPL 2026)"
+ },
+ {
+  "drugKey": "secukinumab",
+  "indication": "Biologic / anti-IL-17A monoclonal antibody for certain inflammatory, dermatological or rheumatological conditions, per FUKKM / NPRA approval.",
+  "fukkmStatus": "FUKKM Reference / Current Formulary",
+  "source": "Open Clinical Reference Mapping"
+ }
+]

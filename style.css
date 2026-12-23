@@ -615,3 +615,6 @@ details.mini div { margin-top: 4px; overflow-wrap: anywhere; }
 .q3-row { padding: 6px 0; border-top: 1px dashed var(--line, #d9dde3); font-size: 0.86rem; overflow-wrap: anywhere; }
 .q3-row:first-of-type { border-top: 0; }
 .q3-copy { margin-top: 8px; }
+
+.fm-heading{margin:14px 2px 6px;font-weight:700;font-size:.92rem;color:#475569}
+.q3-search-btn{margin:6px 0}

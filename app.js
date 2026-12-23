@@ -14,6 +14,7 @@ const state = {
   contractsList: [],
   bluebookList: [],
   expandedIds: new Set(),
+  q3Search: "",
   query: "",
   cat: "ALL",
   source: "ALL",
@@ -1375,9 +1376,41 @@ function formularyPanel(bb) {
 
 // ---- Registered products on Quest3+ (looked up through your Apps Script, cached in the "Quest3" tab) ----
 const q3Mem = new Map();
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+let q3Vocab = null;
 function q3Query(text) {
-  const t = ingTokens(text, 3)[0];
-  return t && t.length >= 5 ? t : "";
+  let t = ingTokens(text, 3)[0];
+  if (!t || t.length < 5) return "";
+  // complete a clipped word (e.g. "chlorhexida" -> "chlorhexidine") from the formulary vocabulary
+  if (!q3Vocab && formulary.ready) {
+    q3Vocab = new Set();
+    for (const r of formulary.items) for (const w of String(r.n).toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/)) if (w.length >= 5) q3Vocab.add(w);
+  }
+  if (q3Vocab && !q3Vocab.has(t)) {
+    // 1) a correctly spelled ingredient word elsewhere in the text (e.g. inside the brackets)
+    const all = canonDrug(text).replace(STRENGTH_RE, " ").replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w.length >= 5 && q3Vocab.has(w) && !GENERIC_WORDS.has(w));
+    if (all.length) t = all[0];
+    else {
+      // 2) closest formulary word (clipped or misspelled, e.g. "chlorhexida")
+      let best = "", bd = 3;
+      for (const w of q3Vocab) {
+        if (w[0] !== t[0] || Math.abs(w.length - t.length) > 3) continue;
+        const d = w.startsWith(t) ? 0 : editDistance(w, t);
+        if (d < bd || (d === bd && best && w.length < best.length)) { bd = d; best = w; }
+      }
+      if (best) t = best;
+    }
+  }
+  return t;
 }
 
 function q3Box(text, force) {
@@ -1613,6 +1646,18 @@ function bbRefCard(bb, idx) {
   });
 }
 
+function formularyRefCard(r, idx) {
+  const uid = "FM-" + String(r.mdc || r.n).replace(/\W+/g, "") + "-" + idx;
+  const bb = formularyAsIndication({ rec: r, level: "exact" });
+  const detailHtml = `${formularyPanel(bb)}${q3Box(r.n, true)}
+      <div class="panel panel-contract"><strong>Status:</strong> None (not in current Contract, APPL or Local records)</div>
+      ${linksPanel(r.sg.join(" > ") || "Check FUKKM Portal")}`;
+  return renderCompactCard({
+    uid, titleHtml: escapeHtml(r.n), mfrType: "Not in local lists", statusLabel: "MOH Formulary only" + (bb.category ? " • " + bb.category : ""),
+    simpleIndication: toSimpleIndication(r.ind || "") || "See More Info", codeLabel: r.mdc || "Formulary", detailHtml
+  });
+}
+
 function render() {
   const q = normalizeQuery(state.query);
   renderWhatsNew();
@@ -1682,7 +1727,33 @@ function render() {
 
   const visible = entries.slice(0, state.limit);
   const html = visible.map((e, i) => (e.kind === "p" ? productCard(e.x, i, terms) : contractCard(e.x, i, terms))).join("");
-  els.resultsList.innerHTML = html + bbDirectMatches.slice(0, 10).map(bbRefCard).join("");
+  // MOH Formulary entries that have no Contract / APPL / Local record (e.g. mirtazapine)
+  let fmCards = "";
+  const fmWanted = state.source === "ALL" && !isContractTab && (state.cat === "ALL" || state.cat === "Farmaseutikal");
+  let fmCount = 0;
+  if (fmWanted && formulary.ready) {
+    const fm = formulary.items.filter((r) => {
+      const hay = canonDrug(r.n).toLowerCase();
+      if (!terms.every((t) => hay.includes(t))) return false;
+      const w = ingTokens(r.n, 1)[0];
+      return !(w && entries.some((e) => (e.x._search || "").includes(w)));
+    });
+    fmCount = fm.length;
+    if (fm.length) {
+      fmCards = `<div class="fm-heading">In MOH Formulary only (no Contract / APPL / Local record): ${fm.length}</div>` +
+        fm.slice(0, 8).map(formularyRefCard).join("") +
+        (fm.length > 8 ? `<div class="detail-meta">${fm.length - 8} more. Add strength or form to the search to narrow down.</div>` : "");
+    }
+  }
+  if (total === 0 && fmCount) els.statusDesc.textContent = "Not in Local, Contract or APPL lists. Found in the MOH Formulary (reference only).";
+  let q3Card = "";
+  const q3q = terms.length === 1 ? terms[0] : "";
+  if (total === 0 && !fmCount && !bbDirectMatches.length && q3q.length >= 5 && getLiveConfig().scriptUrl) {
+    q3Card = state.q3Search === q3q
+      ? `<div class="fm-heading">Quest3+ lookup</div><div class="card"><div class="card-main">${q3Box(q3q, true)}</div></div>`
+      : `<div class="fm-heading">Nothing found in the lists above.</div><button type="button" class="btn btn-secondary q3-search-btn" data-q="${escapeHtml(q3q)}">Search Quest3+ for “${escapeHtml(q3q)}”</button>`;
+  }
+  els.resultsList.innerHTML = html + fmCards + bbDirectMatches.slice(0, 10).map(bbRefCard).join("") + q3Card;
   hydrateQ3();
 
   if (total > visible.length) {
@@ -1695,6 +1766,8 @@ function render() {
 // Events
 // ---------------------------------------------------------------------
 els.resultsList.addEventListener("click", (e) => {
+  const qb = e.target.closest(".q3-search-btn");
+  if (qb) { state.q3Search = qb.dataset.q; render(); return; }
   const cp = e.target.closest(".q3-copy");
   if (cp) {
     const box = cp.closest(".q3-box");

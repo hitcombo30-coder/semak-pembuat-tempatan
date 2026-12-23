@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine &amp; Consumable Search</title>
+  <link rel="stylesheet" href="style.css?v=67" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <h1>Medicine &amp; Consumable Search</h1>
+          <p class="subtitle">Local Manufacturers + APPL &amp; Contracts + Indication Reference + FUKKM &amp; NPRA</p>
+        </div>
+        <button id="menuToggleBtn" class="btn btn-secondary menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawerMenu">
+          ☰ Menu
+        </button>
+      </div>
+
+      <div class="search-box">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Drug name, ingredient, strength, MAL/APPL code, supplier..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <div id="suggestBox" class="suggest hidden" role="listbox"></div>
+        </div>
+        <button id="searchBtn" class="btn btn-primary" type="button">Search</button>
+        <button id="clearBtn" class="btn btn-secondary hidden" type="button">Clear</button>
+      </div>
+
+      <div class="filters" id="catFilterGroup">
+        <button class="chip active" data-cat="ALL" type="button">All Categories</button>
+        <button class="chip" data-cat="Farmaseutikal" type="button">Pharmaceutical</button>
+        <button class="chip" data-cat="Peralatan Perubatan" type="button">Medical Devices</button>
+        <button class="chip" data-cat="Peralatan Pergigian" type="button">Dental Devices</button>
+        <button class="chip" data-cat="Reagen" type="button">Reagents</button>
+        <button class="chip" data-cat="Konsumabel" type="button">Consumables</button>
+        <button class="chip" data-cat="APPL_KONTRAK" type="button">APPL &amp; Contracts</button>
+      </div>
+      <div class="filters source-filters" id="sourceFilterGroup" aria-label="Filter by source">
+        <span class="filter-label">Source:</span>
+        <button class="chip chip-source active" data-source="ALL" type="button">All</button>
+        <button class="chip chip-source" data-source="LOCAL" type="button">Local</button>
+        <button class="chip chip-source" data-source="KONTRAK" type="button">Contract</button>
+        <button class="chip chip-source" data-source="APPL" type="button">APPL</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawerMenu" class="drawer-panel hidden" aria-label="Data &amp; Sync Menu">
+    <div class="drawer-header">
+      <h2>Data, Sync &amp; Status</h2>
+      <button id="closeDrawerBtn" class="btn btn-secondary btn-sm" type="button">✕ Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-actions">
+        <button id="liveSheetBtn" class="btn btn-secondary" type="button">⟳ Sync Live Google Sheet</button>
+        <button id="importContractBtn" class="btn btn-primary" type="button">+ Import Contract (CSV/JSON)</button>
+        <input id="contractFileInput" type="file" accept=".csv,.json,.txt" class="hidden" />
+      </div>
+      <div class="drawer-pills">
+        <span id="contractPill" class="pill">Contracts &amp; APPL: 0 records loaded</span>
+        <span id="formularyPill" class="pill hidden"></span>
+        <span id="bbPill" class="pill ok">Indication reference: Ready</span>
+        <span id="bbCachePill" class="pill">Indication cache: 0 drugs</span>
+        <span id="bbStatPill" class="pill hidden"></span>
+        <span id="liveSyncPill" class="pill">Live Sheet: not synced yet</span>
+        <span id="kontrakPill" class="pill">Contract tab: -</span>
+        <span id="applPill" class="pill">APPL tab: -</span>
+      </div>
+      <details class="cfg-box">
+        <summary>Google Sheet settings</summary>
+        <label class="cfg-label" for="cfgSheetId">Sheet ID (or paste the full URL)</label>
+        <input id="cfgSheetId" class="cfg-input" type="text" autocomplete="off" />
+        <label class="cfg-label" for="cfgKontrakGid">Contract tab GID (column "Item")</label>
+        <input id="cfgKontrakGid" class="cfg-input" type="text" autocomplete="off" />
+        <label class="cfg-label" for="cfgApplGid">APPL tab GID (header on row 7, column "Deskripsi Produk")</label>
+        <input id="cfgApplGid" class="cfg-input" type="text" autocomplete="off" />
+        <label class="cfg-label" for="cfgScriptUrl">Shared indication cache: Apps Script web app URL (optional)</label>
+        <input id="cfgScriptUrl" class="cfg-input" type="text" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button id="saveCfgBtn" class="btn btn-primary" type="button">Save &amp; Sync</button>
+        <button id="testScriptBtn" class="btn btn-secondary btn-sm" type="button">Test shared cache &amp; send my saved drugs</button>
+        <p id="testScriptMsg" class="drawer-note"></p>
+      </details>
+      <button id="clearCacheBtn" class="btn btn-secondary btn-sm" type="button">Clear saved data on this device</button>
+      <p class="drawer-note">Live data refreshes when the app opens, when you return to it after 10+ minutes, and every 10 minutes while open. The last successful sync is saved on this device so results appear instantly.</p>
+    </div>
+  </aside>
+
+  <main class="container main">
+    <section id="whatsNew" class="whats-new hidden" aria-label="What's new">
+      <div class="wn-head"><strong>What's new</strong> <span id="wnSub" class="wn-sub"></span></div>
+      <ul id="wnList" class="wn-list"></ul>
+      <button id="wnMore" class="link-btn hidden" type="button"></button>
+    </section>
+
+    <section id="statusBanner" class="status-banner">
+      <div class="status-title" id="statusTitle">Ready to search</div>
+      <div class="status-desc" id="statusDesc">Loading data...</div>
+    </section>
+
+    <section id="resultsList" class="results-list"></section>
+    <button id="showMoreBtn" class="btn btn-secondary show-more hidden" type="button">Show more</button>
+  </main>
+
+  <script src="app.js?v=67"></script>
+</body>
+</html>
